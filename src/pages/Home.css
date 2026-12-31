@@ -91,6 +91,10 @@
   z-index: 2;
 }
 
+.hero__curve--mobile {
+  display: none;
+}
+
 /* Full-width balanced 50/50 editorial layout */
 .hero__inner {
   position: relative;
@@ -386,145 +390,192 @@
   }
 }
 
-/* Portrait tablet & mobile stacked layout (768x1024, 390x844, 320x700) */
+/* Portrait tablet & mobile stacked layout (matches mobile reference) */
 @media (max-width: 860px) {
+  .hero__decor {
+    z-index: 2;
+  }
+
   .hero__inner {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    gap: clamp(16px, 3svh, 32px);
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(16px, 2.8svh, 28px);
   }
 
   .hero__content {
-    align-self: stretch;
-    padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 36px) 8px;
-    max-width: 640px;
+    position: relative;
+    z-index: 3;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 560px;
+    padding: clamp(28px, 5vw, 44px) clamp(20px, 5vw, 36px) 0;
+    text-align: center;
   }
 
   .hero__eyebrow {
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
     margin-bottom: 14px;
+    font-size: clamp(0.74rem, 1.8vw, 0.84rem);
   }
 
   .hero__title {
-    font-size: clamp(2.15rem, 6.2vw, 3.4rem);
+    font-size: clamp(2.15rem, 6.6vw, 3.35rem);
+    line-height: 1.08;
     margin-bottom: 16px;
+    text-align: center;
   }
 
   .hero__copy {
-    margin-bottom: 22px;
-    font-size: 0.96rem;
+    margin: 0 auto 24px;
+    max-width: 40ch;
+    font-size: clamp(0.95rem, 2.4vw, 1.05rem);
     line-height: 1.56;
+    text-align: center;
+  }
+
+  .hero__actions {
+    width: 100%;
+    max-width: 340px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero__btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 24px;
+    font-size: 0.96rem;
   }
 
   .hero__media {
-    flex: 0 0 auto;
-    height: auto;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero__image {
     position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
     width: 100%;
     height: auto;
-    max-height: 58svh;
-    object-fit: cover;
-    object-position: 86% bottom;
-    /* Gentle bottom fade only; top lid & flowers stay 100% sharp on #FAF3EA */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 88%,
-      transparent 100%
-    );
-    -webkit-mask-composite: source-over;
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 88%,
-      transparent 100%
-    );
-    mask-composite: add;
+    margin-top: auto;
+    align-items: flex-end;
+    justify-content: center;
   }
 
   .hero__curve--top-right {
     display: none;
   }
 
-  .hero__curve--bottom-left {
-    width: 220px;
-    opacity: 0.45;
-  }
-
-  .hero__petals {
-    width: clamp(110px, 26vw, 155px);
-    opacity: 0.65;
-  }
-}
-
-/* Small phones (390x844 & 320x700 safe, fits first viewport) */
-@media (max-width: 480px) {
-  .hero__petals {
-    width: 96px;
-    opacity: 0.45;
-  }
-
-  .home {
-    --header-height: 77px;
-  }
-
-  .hero__inner {
-    gap: 12px;
-  }
-
-  .hero__content {
-    padding: 20px 16px 6px;
-  }
-
-  .hero__eyebrow {
-    gap: 8px;
-    letter-spacing: 0.14em;
-    font-size: 0.76rem;
-    margin-bottom: 10px;
-  }
-
-  .hero__eyebrow-line {
-    width: 16px;
-  }
-
-  .hero__title {
-    font-size: clamp(1.78rem, 8.2vw, 2.45rem);
-    line-height: 1.08;
-    margin-bottom: 12px;
-  }
-
-  .hero__copy {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin-bottom: 16px;
-  }
-
-  .hero__actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .hero__btn {
-    width: 100%;
-    min-height: 44px;
-    padding: 0 18px;
-    font-size: 0.88rem;
+  .hero__curve--mobile {
+    display: block;
+    position: absolute;
+    top: -12%;
+    left: 2%;
+    width: clamp(220px, 68vw, 420px);
+    height: auto;
+    opacity: 0.72;
+    z-index: 0;
   }
 
   .hero__image {
+    position: relative;
+    top: 0;
+    left: 0;
     width: 100%;
     height: auto;
     max-height: none;
     object-fit: contain;
     object-position: center bottom;
+    /* Keep lid & flowers crisp; gentle bottom fade only if needed */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 94%,
+      transparent 100%
+    );
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 94%,
+      transparent 100%
+    );
+    mask-composite: add;
+  }
+
+  .hero__curve--bottom-left {
+    display: none;
+  }
+
+  .hero__petals {
+    left: -10px;
+    bottom: -10px;
+    width: clamp(92px, 24vw, 150px);
+    opacity: 0.78;
+  }
+}
+
+/* Small phones (390x844 & 320x700 safe, fits first viewport) */
+@media (max-width: 480px) {
+  .home {
+    --header-height: 77px;
+  }
+
+  .hero__inner {
+    gap: 18px;
+  }
+
+  .hero__content {
+    padding: 24px 16px 0;
+  }
+
+  .hero__eyebrow {
+    gap: 10px;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    margin-bottom: 12px;
+  }
+
+  .hero__eyebrow-line {
+    width: 22px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.78rem, 8.2vw, 2.55rem);
+    line-height: 1.09;
+    margin-bottom: 14px;
+  }
+
+  .hero__copy {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    max-width: 34ch;
+  }
+
+  .hero__actions {
+    max-width: 310px;
+    gap: 11px;
+  }
+
+  .hero__btn {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 0.92rem;
+  }
+
+  .hero__curve--mobile {
+    top: -10%;
+    left: 0;
+    width: 72vw;
+  }
+
+  .hero__petals {
+    width: clamp(78px, 22vw, 108px);
+    opacity: 0.72;
   }
 }
 

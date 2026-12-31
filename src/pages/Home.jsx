@@ -114,6 +114,22 @@ function Home() {
           </div>
 
           <div className="hero__media">
+            {/* Delicate curved gold arc shown above left edge of image on mobile */}
+            <svg
+              className="hero__curve hero__curve--mobile"
+              viewBox="0 0 360 150"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M6 144C26 52 94 12 184 18c54 4 110 22 170 52"
+                stroke="var(--gold)"
+                strokeWidth="1.1"
+                strokeLinecap="round"
+              />
+            </svg>
+
             <img
               src={heroHamperImg}
               alt="Open luxury cream linen gift hamper with watercolor botanical artwork, lit lavender candle, cotton pouch, lavender jar, floral tea tin, stationery boxes, pink hydrangeas, and a warm glowing votive candle on draped ivory silk"
