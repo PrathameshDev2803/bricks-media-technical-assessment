@@ -5,6 +5,7 @@ import heroPetalsImg from '../assets/hero-petals.webp'
 import festiveImg from '../assets/category-festive.webp'
 import corporateImg from '../assets/category-corporate.webp'
 import weddingsImg from '../assets/category-weddings.webp'
+import bespokeImg from '../assets/category-bespoke.webp'
 import './Home.css'
 
 function LotusIcon() {
@@ -125,9 +126,9 @@ const GIFTING_CATEGORIES = [
     id: 'bespoke',
     title: 'Bespoke Gift Hampers',
     description: 'Custom, brand-aligned gifts for every need.',
-    image: heroHamperImg,
-    alt: 'Custom open botanical gift hamper with lavender candle, tea tin, cotton pouch, stationery boxes, and pink hydrangeas',
-    imagePosition: '96% 70%',
+    image: bespokeImg,
+    alt: 'Open cream linen bespoke gift hamper with blush plaid scarf, fluted reed diffuser, matte gold tea caddy, honey jar, wax-sealed handmade stationery, vintage brass scissors, and champagne ribbon',
+    imagePosition: '28% center',
     Icon: GiftBoxIcon,
   },
 ]
@@ -411,9 +412,7 @@ function CategoriesSection() {
                     height="560"
                     loading="lazy"
                     style={{ objectPosition: imagePosition }}
-                    className={`categories__card-img${
-                      id === 'bespoke' ? ' categories__card-img--bespoke' : ''
-                    }`}
+                    className="categories__card-img"
                   />
                   <CardWaveVertical />
                   <CardWaveHorizontal />
