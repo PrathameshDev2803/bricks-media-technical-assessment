@@ -164,6 +164,7 @@
    ========================================================================= */
 .polka-btn--secondary {
   background: transparent;
+  border-width: 2px;
   border-color: var(--btn-ink);
   color: var(--btn-ink);
 }
