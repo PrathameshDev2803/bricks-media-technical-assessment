@@ -297,8 +297,8 @@
 .corporate-gifting__card {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
   padding: clamp(16px, 1.8vw, 20px) clamp(16px, 1.8vw, 22px);
   border-radius: 20px;
@@ -342,8 +342,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background: rgba(245, 198, 216, 0.42);
   color: var(--cg-gold-deep);
@@ -352,8 +352,8 @@
 
 .corporate-gifting__icon {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
 }
 
 .corporate-gifting__card-text {
@@ -420,13 +420,13 @@
   }
 
   .corporate-gifting__icon-badge {
-    width: 38px;
-    height: 38px;
+    width: 48px;
+    height: 48px;
   }
 
   .corporate-gifting__icon {
-    width: 21px;
-    height: 21px;
+    width: 27px;
+    height: 27px;
   }
 }
 
@@ -544,8 +544,13 @@
   }
 
   .corporate-gifting__icon-badge {
-    width: 42px;
-    height: 42px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .corporate-gifting__icon {
+    width: 29px;
+    height: 29px;
   }
 
   .corporate-gifting__cta .polka-btn {
