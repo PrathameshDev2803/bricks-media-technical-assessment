@@ -1,0 +1,273 @@
+/* Reusable Polka Collective Button — standalone tokens */
+.polka-btn {
+  --btn-teal: #1b5e63;
+  --btn-teal-hover: #14494d;
+  --btn-gold: #c9a227;
+  --btn-gold-deep: #8a6a0c;
+  --btn-cream: #faf3ea;
+  --btn-ink: #241c14;
+  --btn-white: #ffffff;
+  --btn-sans: var(--sans, 'Montserrat', 'Helvetica Neue', Arial, sans-serif);
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--btn-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  transition:
+    transform 380ms var(--btn-ease),
+    background-color 380ms var(--btn-ease),
+    border-color 380ms var(--btn-ease),
+    color 380ms var(--btn-ease),
+    box-shadow 380ms var(--btn-ease);
+}
+
+.polka-btn__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.polka-btn__arrow {
+  display: inline-block;
+  transition: transform 380ms var(--btn-ease);
+}
+
+/* Circular click-origin ripple layer */
+.polka-btn__ripple {
+  position: absolute;
+  top: var(--ripple-y, 50%);
+  left: var(--ripple-x, 50%);
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.polka-btn__ripple--active {
+  animation: polkaBtnRipple 420ms var(--btn-ease) forwards;
+}
+
+@keyframes polkaBtnRipple {
+  0% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(12);
+  }
+}
+
+/* Shared pressed return state (140ms pulse from JS, zero navigation delay) */
+.polka-btn--pressed:not(.polka-btn--disabled),
+.polka-btn:active:not(.polka-btn--disabled) {
+  transform: translateY(1px);
+  transition-duration: 120ms;
+}
+
+/* =========================================================================
+   VARIANT 1: PRIMARY (Teal pill + fine gold shimmer sweep on hover)
+   ========================================================================= */
+.polka-btn--primary {
+  background: var(--btn-teal);
+  border-color: var(--btn-teal);
+  color: var(--btn-white);
+  box-shadow: 0 8px 20px rgba(27, 94, 99, 0.2);
+}
+
+/* Fine gold shimmer sweeping left to right on hover */
+.polka-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(201, 162, 39, 0.34) 48%,
+    rgba(255, 240, 190, 0.48) 52%,
+    rgba(201, 162, 39, 0.24) 56%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 720ms var(--btn-ease);
+}
+
+.polka-btn--primary .polka-btn__ripple {
+  background: radial-gradient(
+    circle,
+    rgba(255, 243, 200, 0.65) 0%,
+    rgba(201, 162, 39, 0.35) 55%,
+    transparent 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .polka-btn--primary:hover:not(.polka-btn--disabled) {
+    background: var(--btn-teal-hover);
+    border-color: var(--btn-teal-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(27, 94, 99, 0.3);
+  }
+
+  .polka-btn--primary:hover:not(.polka-btn--disabled)::after {
+    transform: translateX(115%);
+  }
+
+  .polka-btn--primary:hover:not(.polka-btn--disabled) .polka-btn__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.polka-btn--primary:focus-visible {
+  outline: 2px solid var(--btn-gold-deep);
+  outline-offset: 3px;
+}
+
+.polka-btn--primary:focus-visible .polka-btn__arrow {
+  transform: translateX(4px);
+}
+
+.polka-btn--primary.polka-btn--pressed:not(.polka-btn--disabled),
+.polka-btn--primary:active:not(.polka-btn--disabled) {
+  background: var(--btn-teal-hover);
+  box-shadow: 0 4px 10px rgba(27, 94, 99, 0.22);
+}
+
+/* =========================================================================
+   VARIANT 2: SECONDARY (Transparent cream + left-to-right gold fill on hover)
+   ========================================================================= */
+.polka-btn--secondary {
+  background: transparent;
+  border-color: var(--btn-ink);
+  color: var(--btn-ink);
+}
+
+/* Smooth left-to-right gold fill (deep gold gradient preserves WCAG contrast) */
+.polka-btn--secondary::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    var(--btn-gold) 0%,
+    var(--btn-gold-deep) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms var(--btn-ease);
+}
+
+.polka-btn--secondary .polka-btn__ripple {
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 39, 0.52) 0%,
+    rgba(138, 106, 12, 0.28) 58%,
+    transparent 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .polka-btn--secondary:hover:not(.polka-btn--disabled) {
+    color: var(--btn-white);
+    border-color: var(--btn-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(138, 106, 12, 0.24);
+  }
+
+  .polka-btn--secondary:hover:not(.polka-btn--disabled)::before {
+    transform: scaleX(1);
+  }
+
+  .polka-btn--secondary:hover:not(.polka-btn--disabled) .polka-btn__ripple {
+    background: radial-gradient(
+      circle,
+      rgba(255, 246, 212, 0.6) 0%,
+      rgba(201, 162, 39, 0.3) 58%,
+      transparent 100%
+    );
+  }
+
+  .polka-btn--secondary:hover:not(.polka-btn--disabled) .polka-btn__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.polka-btn--secondary:focus-visible {
+  outline: 2px solid var(--btn-teal);
+  outline-offset: 3px;
+}
+
+.polka-btn--secondary:focus-visible .polka-btn__arrow {
+  transform: translateX(4px);
+}
+
+.polka-btn--secondary.polka-btn--pressed:not(.polka-btn--disabled),
+.polka-btn--secondary:active:not(.polka-btn--disabled) {
+  box-shadow: 0 4px 10px rgba(138, 106, 12, 0.2);
+}
+
+/* =========================================================================
+   DISABLED STATE
+   ========================================================================= */
+.polka-btn--disabled,
+.polka-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* =========================================================================
+   REDUCED MOTION
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .polka-btn,
+  .polka-btn__arrow,
+  .polka-btn--primary::after,
+  .polka-btn--secondary::before {
+    transition: none;
+  }
+
+  .polka-btn--primary::after,
+  .polka-btn__ripple--active {
+    animation: none;
+    opacity: 0;
+  }
+
+  .polka-btn:hover,
+  .polka-btn:active,
+  .polka-btn--pressed,
+  .polka-btn:hover .polka-btn__arrow,
+  .polka-btn:focus-visible .polka-btn__arrow {
+    transform: none;
+  }
+}
