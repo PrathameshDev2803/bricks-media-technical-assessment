@@ -182,6 +182,9 @@
   width: clamp(114px, 11vw, 140px);
   height: clamp(114px, 11vw, 140px);
   filter: drop-shadow(0 8px 18px rgba(138, 106, 12, 0.1));
+  transition:
+    transform 450ms ease-out,
+    filter 450ms ease-out;
 }
 
 .corporate-gifting__badge-seal {
@@ -190,6 +193,10 @@
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.corporate-gifting__badge-seal path {
+  transition: stroke 450ms ease-out;
 }
 
 .corporate-gifting__badge-inner {
@@ -209,6 +216,8 @@
   width: clamp(22px, 2.2vw, 28px);
   height: clamp(22px, 2.2vw, 28px);
   color: var(--cg-gold-deep);
+  transform-origin: center center;
+  transition: transform 450ms ease-out;
 }
 
 .corporate-gifting__badge-text {
@@ -218,6 +227,24 @@
   line-height: 1.15;
   letter-spacing: 0.005em;
   color: var(--cg-ink);
+}
+
+/* Luxury Seal Reveal hover (pointer devices only; touch stays static) */
+@media (hover: hover) and (pointer: fine) {
+  .corporate-gifting__badge:hover {
+    transform: translateY(-3px);
+    filter:
+      drop-shadow(0 12px 24px rgba(201, 162, 39, 0.24))
+      drop-shadow(0 4px 10px rgba(138, 106, 12, 0.1));
+  }
+
+  .corporate-gifting__badge:hover .corporate-gifting__badge-seal path {
+    stroke: var(--cg-gold);
+  }
+
+  .corporate-gifting__badge:hover .corporate-gifting__icon {
+    transform: scale(1.08);
+  }
 }
 
 /* =========================================================================
@@ -683,11 +710,16 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .corporate-gifting__card {
+  .corporate-gifting__card,
+  .corporate-gifting__badge,
+  .corporate-gifting__badge-seal path,
+  .corporate-gifting__badge .corporate-gifting__icon {
     transition: none;
   }
 
-  .corporate-gifting__card:hover {
+  .corporate-gifting__card:hover,
+  .corporate-gifting__badge:hover,
+  .corporate-gifting__badge:hover .corporate-gifting__icon {
     transform: none;
   }
 }
