@@ -104,7 +104,7 @@
   z-index: 2;
 }
 
-/* Full-width two-column editorial layout */
+/* Full-width balanced 50/50 editorial layout */
 .hero__inner {
   position: relative;
   z-index: 1;
@@ -113,7 +113,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+  grid-template-columns: minmax(0, 50%) minmax(0, 50%);
   align-items: stretch;
 }
 
@@ -276,7 +276,7 @@
   outline-offset: 3px;
 }
 
-/* Right visual column — full height & flush right edge on desktop */
+/* Right visual column — occupies right 50%, blended seamlessly into #FAF3EA */
 .hero__media {
   position: relative;
   z-index: 1;
@@ -287,37 +287,82 @@
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
+  box-shadow: none;
+}
+
+/* Cream atmospheric veil eliminates faint studio wall shadow on left/top edges */
+.hero__media::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16%;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      var(--bg) 0%,
+      rgba(250, 243, 234, 0.88) 7%,
+      rgba(250, 243, 234, 0.42) 16%,
+      rgba(250, 243, 234, 0) 26%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      rgba(250, 243, 234, 0.4) 5%,
+      rgba(250, 243, 234, 0) 14%
+    );
 }
 
 .hero__image {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: -16%;
+  z-index: 1;
   display: block;
-  width: 100%;
+  width: 116%;
   height: 100%;
   object-fit: cover;
-  object-position: 96% 92%;
+  object-position: 95% 92%;
+  box-shadow: none;
   filter: saturate(1.16) contrast(1.04) sepia(0.06) brightness(0.99);
-  /* Soft, natural left & top cream fade with no visible rectangular boundary */
+  /* Gradual multi-stop left & top mask; hamper itself stays sharp & un-faded */
   -webkit-mask-image:
     linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 14%,
-      #000 32%,
+      rgba(0, 0, 0, 0.14) 7%,
+      rgba(0, 0, 0, 0.58) 16%,
+      #000 26%,
       #000 100%
     ),
-    linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.48) 6%,
+      #000 16%,
+      #000 100%
+    );
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 14%,
-      #000 32%,
+      rgba(0, 0, 0, 0.14) 7%,
+      rgba(0, 0, 0, 0.58) 16%,
+      #000 26%,
       #000 100%
     ),
-    linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.48) 6%,
+      #000 16%,
+      #000 100%
+    );
   mask-composite: intersect;
 }
 
@@ -355,8 +400,13 @@
     align-items: center;
   }
 
+  .hero__media::before {
+    display: none;
+  }
+
   .hero__image {
     position: relative;
+    left: 0;
     width: 100%;
     height: auto;
     max-height: calc(100svh - var(--header-height));
