@@ -181,90 +181,12 @@
   color: var(--body);
 }
 
-/* CTA button group */
+/* CTA button group (visual styles & animations live in Button.css) */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-}
-
-.hero__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 0 28px;
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero__btn--primary {
-  background: var(--teal);
-  border: 1.5px solid var(--teal);
-  color: var(--surface-white);
-  box-shadow: 0 8px 20px rgba(27, 94, 99, 0.22);
-}
-
-.hero__btn--primary:hover {
-  background: var(--teal-hover);
-  border-color: var(--teal-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(27, 94, 99, 0.28);
-}
-
-.hero__btn--primary:active {
-  transform: translateY(1px);
-  box-shadow: 0 4px 10px rgba(27, 94, 99, 0.2);
-}
-
-.hero__btn--primary:focus-visible {
-  outline: 2px solid var(--gold-deep);
-  outline-offset: 3px;
-}
-
-.hero__btn-arrow {
-  display: inline-block;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero__btn--primary:hover .hero__btn-arrow,
-.hero__btn--primary:focus-visible .hero__btn-arrow {
-  transform: translateX(4px);
-}
-
-.hero__btn--secondary {
-  background: transparent;
-  border: 2px solid var(--ink);
-  color: var(--ink);
-}
-
-.hero__btn--secondary:hover {
-  background: rgba(36, 28, 20, 0.05);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(36, 28, 20, 0.08);
-}
-
-.hero__btn--secondary:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-
-.hero__btn--secondary:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 3px;
 }
 
 /* Right visual column — occupies right 50%, blended seamlessly into #FAF3EA */
@@ -321,7 +243,7 @@
     font-size: clamp(2rem, 3.85vw, 3.1rem);
   }
 
-  .hero__btn {
+  .hero__actions .polka-btn {
     min-height: 46px;
     padding: 0 22px;
     font-size: 0.88rem;
@@ -421,7 +343,7 @@
     gap: 12px;
   }
 
-  .hero__btn {
+  .hero__actions .polka-btn {
     width: 100%;
     min-height: 50px;
     padding: 0 24px;
@@ -537,7 +459,7 @@
     gap: 12px;
   }
 
-  .hero__btn {
+  .hero__actions .polka-btn {
     min-height: 50px;
     padding: 0 22px;
     font-size: 0.94rem;
@@ -561,13 +483,5 @@
   .hero__petals {
     width: clamp(78px, 22vw, 108px);
     opacity: 0.72;
-  }
-}
-
-/* Respect reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .hero__btn,
-  .hero__btn-arrow {
-    transition: none;
   }
 }

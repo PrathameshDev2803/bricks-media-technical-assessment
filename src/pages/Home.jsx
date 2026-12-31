@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Button from '../components/Button/Button.jsx'
 import heroHamperImg from '../assets/hero-hamper.jpg'
 import heroPetalsImg from '../assets/hero-petals.webp'
 import './Home.css'
@@ -94,22 +94,13 @@ function Home() {
             </p>
 
             <div className="hero__actions">
-              <Link
-                to="/our-collection"
-                className="hero__btn hero__btn--primary"
-              >
-                <span>Explore Our Collection</span>
-                <span className="hero__btn-arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
+              <Button variant="primary" to="/our-collection" arrow>
+                Explore Our Collection
+              </Button>
 
-              <Link
-                to="/enquire-now"
-                className="hero__btn hero__btn--secondary"
-              >
+              <Button variant="secondary" to="/enquire-now">
                 Let&apos;s Create Together
-              </Link>
+              </Button>
             </div>
           </div>
 
