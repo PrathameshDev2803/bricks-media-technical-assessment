@@ -290,7 +290,7 @@
   box-shadow: none;
 }
 
-/* Cream atmospheric veil matches image's cooler left/top wall directly to #FAF3EA */
+/* Cream atmospheric veil dissolves left & top-right wall shadows seamlessly into #FAF3EA */
 .hero__media::before {
   content: '';
   position: absolute;
@@ -301,6 +301,13 @@
   z-index: 2;
   pointer-events: none;
   background:
+    radial-gradient(
+      ellipse 56% 36% at 96% 0%,
+      var(--bg) 0%,
+      rgba(250, 243, 234, 0.78) 42%,
+      rgba(250, 243, 234, 0.28) 72%,
+      rgba(250, 243, 234, 0) 100%
+    ),
     linear-gradient(
       to right,
       var(--bg) 0%,
@@ -311,8 +318,9 @@
     linear-gradient(
       to bottom,
       var(--bg) 0%,
-      rgba(250, 243, 234, 0.65) 8%,
-      rgba(250, 243, 234, 0) 22%
+      rgba(250, 243, 234, 0.85) 8%,
+      rgba(250, 243, 234, 0.35) 18%,
+      rgba(250, 243, 234, 0) 28%
     );
 }
 
@@ -343,8 +351,9 @@
     linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(0, 0, 0, 0.48) 6%,
-      #000 16%,
+      rgba(0, 0, 0, 0.24) 7%,
+      rgba(0, 0, 0, 0.7) 15%,
+      #000 24%,
       #000 100%
     );
   -webkit-mask-composite: source-in;
@@ -360,8 +369,9 @@
     linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(0, 0, 0, 0.48) 6%,
-      #000 16%,
+      rgba(0, 0, 0, 0.24) 7%,
+      rgba(0, 0, 0, 0.7) 15%,
+      #000 24%,
       #000 100%
     );
   mask-composite: intersect;
