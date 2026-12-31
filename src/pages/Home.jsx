@@ -6,6 +6,9 @@ import festiveImg from '../assets/category-festive.webp'
 import corporateImg from '../assets/category-corporate.webp'
 import weddingsImg from '../assets/category-weddings.webp'
 import bespokeImg from '../assets/category-bespoke.webp'
+import happinessImg from '../assets/philosophy-happiness.webp'
+import mindfulnessImg from '../assets/philosophy-mindfulness.webp'
+import pausingImg from '../assets/philosophy-pausing.webp'
 import './Home.css'
 
 function LotusIcon() {
@@ -415,6 +418,296 @@ function CategoriesSection() {
   )
 }
 
+function PauseIcon() {
+  return (
+    <svg
+      className="philosophy__icon"
+      viewBox="0 0 36 36"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="18" cy="18" r="12.5" />
+      <path d="M14.5 13v10" />
+      <path d="M21.5 13v10" />
+    </svg>
+  )
+}
+
+const PHILOSOPHY_PILLARS = [
+  {
+    id: 'happiness',
+    title: 'Happiness',
+    description:
+      'Thoughtful gifts that create joyful moments and lasting smiles.',
+    image: happinessImg,
+    alt: 'Floral-wrapped cream gift box tied with a champagne satin ribbon bow beside soft pink hydrangeas and eucalyptus',
+    Icon: GiftBoxIcon,
+  },
+  {
+    id: 'mindfulness',
+    title: 'Mindfulness',
+    description: 'Gifts chosen with intention, care and a sense of balance.',
+    image: mindfulnessImg,
+    alt: 'Handcrafted speckled stoneware teacup of golden herbal tea on rumpled ivory linen beside a glowing candle and sunlit greenery',
+    Icon: LotusIcon,
+  },
+  {
+    id: 'pausing',
+    title: 'The Art of Pausing',
+    description:
+      'An invitation to slow down, be present and cherish what truly matters.',
+    image: pausingImg,
+    alt: 'Open blank cream journal with a brushed-gold pen, delicate purple lavender stems, and a warm glowing fluted candle',
+    Icon: PauseIcon,
+  },
+]
+
+function PhilosophyDecor() {
+  return (
+    <div className="philosophy__decor" aria-hidden="true">
+      {/* Top-right soft lavender pastel accent */}
+      <svg
+        className="philosophy__purple"
+        viewBox="0 0 180 120"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M28 0c6 34 30 62 72 72 28 7 54 20 80 42V0H28Z"
+          fill="var(--purple)"
+          opacity="0.58"
+        />
+      </svg>
+
+      {/* Top-left delicate gold curve & botanical sprig */}
+      <svg
+        className="philosophy__curve philosophy__curve--top-left"
+        viewBox="0 0 280 120"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M-6 96C68 82 142 54 248 0"
+          stroke="var(--gold)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <svg
+        className="philosophy__sprig philosophy__sprig--top-left"
+        viewBox="0 0 160 120"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M12 108C40 72 74 42 112 14"
+          stroke="var(--gold)"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+        />
+        <path
+          d="M36 80c-16-20-16-42-4-56 16 14 18 36 4 56Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M66 56c-14-18-10-38 4-50 14 14 10 34-4 50Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M44 76c20-12 42-12 60-2-16 14-40 14-60 2Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Top-right botanical leaf sprig */}
+      <svg
+        className="philosophy__sprig philosophy__sprig--top-right"
+        viewBox="0 0 150 120"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M142 104C116 70 86 40 52 14"
+          stroke="var(--gold)"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+        />
+        <path
+          d="M114 70c14-18 14-38 2-52-14 14-16 34-2 52Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M90 50c-18-10-38-10-56 0 18 12 40 12 56 0Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M118 76c-20-8-40-4-56 10 20 8 42 4 56-10Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Soft pink foreground petals peeking at lower-left */}
+      <img
+        src={heroPetalsImg}
+        alt=""
+        width="420"
+        height="471"
+        className="philosophy__petals"
+      />
+
+      {/* Flowing gold decorative lines along bottom edges */}
+      <svg
+        className="philosophy__curve philosophy__curve--bottom-left"
+        viewBox="0 0 420 70"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M-10 46C62 12 138 14 218 42c64 22 128 24 196 18"
+          stroke="var(--gold)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <svg
+        className="philosophy__curve philosophy__curve--bottom-right"
+        viewBox="0 0 440 76"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M0 68C118 52 224 22 332 16c42-2 82 2 118 10"
+          stroke="var(--gold)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  )
+}
+
+function PhilosophySection() {
+  return (
+    <section
+      className="philosophy"
+      aria-labelledby="philosophy-heading"
+    >
+      <PhilosophyDecor />
+
+      <div className="philosophy__inner">
+        <header className="philosophy__intro">
+          <p className="philosophy__eyebrow">
+            <span className="philosophy__eyebrow-line" aria-hidden="true" />
+            <span>The Polka Philosophy</span>
+            <span className="philosophy__eyebrow-line" aria-hidden="true" />
+          </p>
+
+          <h2 id="philosophy-heading" className="philosophy__title">
+            Gifting with a Deeper{' '}
+            <span className="philosophy__title-accent">
+              Purpose
+              <svg
+                className="philosophy__underline"
+                viewBox="0 0 210 20"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M4 15C56 5 128 3 206 11"
+                  stroke="var(--gold)"
+                  strokeWidth="3.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <p className="philosophy__copy">
+            At Polka Collective, we believe gifts can do more than delight. They
+            can bring joy, intention and a much-needed pause in the everyday
+            rush.
+          </p>
+        </header>
+
+        <div className="philosophy__grid">
+          {PHILOSOPHY_PILLARS.map(({ id, title, description, image, alt, Icon }) => (
+            <article key={id} className="philosophy__card">
+              <div className="philosophy__card-media">
+                <img
+                  src={image}
+                  alt={alt}
+                  width="720"
+                  height="720"
+                  loading="lazy"
+                  className="philosophy__card-img"
+                />
+
+                {/* Smooth organic arched transition from photo into card body */}
+                <svg
+                  className="philosophy__card-wave"
+                  viewBox="0 0 360 92"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M0 92V76C68 58 106 8 180 8s112 50 180 68v16H0Z"
+                    fill="var(--bg)"
+                  />
+                </svg>
+
+                <span className="philosophy__icon-wrap" aria-hidden="true">
+                  <Icon />
+                </span>
+              </div>
+
+              <div className="philosophy__card-body">
+                <h3 className="philosophy__card-title">{title}</h3>
+                <p className="philosophy__card-desc">{description}</p>
+                <svg
+                  className="philosophy__card-dash"
+                  viewBox="0 0 88 12"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M4 7.5C28 3 60 3 84 7.5"
+                    stroke="var(--gold)"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function HeroDecor() {
   return (
     <div className="hero__decor" aria-hidden="true">
@@ -545,6 +838,8 @@ function Home() {
       </section>
 
       <CategoriesSection />
+
+      <PhilosophySection />
     </main>
   )
 }
