@@ -316,10 +316,10 @@ function CorporateGifting() {
               />
             </div>
 
-            {/* Silk ribbon tail anchored directly to photo's real ribbon exit */}
+            {/* Silk ribbon tail matched to photo's real champagne colour & width */}
             <svg
               className="corporate-gifting__tail"
-              viewBox="0 0 360 150"
+              viewBox="0 0 380 165"
               fill="none"
               aria-hidden="true"
               focusable="false"
@@ -330,12 +330,13 @@ function CorporateGifting() {
                   x1="0"
                   y1="0"
                   x2="1"
-                  y2="0.85"
+                  y2="0.72"
                 >
-                  <stop offset="0%" stopColor="#d8ba93" stopOpacity="0" />
-                  <stop offset="8%" stopColor="#e2c8a4" stopOpacity="0.92" />
-                  <stop offset="22%" stopColor="#e5cfb0" stopOpacity="0.9" />
-                  <stop offset="68%" stopColor="#d6b47c" stopOpacity="0.72" />
+                  <stop offset="0%" stopColor="#cdb39c" stopOpacity="0" />
+                  <stop offset="10%" stopColor="#ddceba" stopOpacity="0.94" />
+                  <stop offset="28%" stopColor="#ebe1ce" stopOpacity="0.96" />
+                  <stop offset="52%" stopColor="#d4be9f" stopOpacity="0.88" />
+                  <stop offset="78%" stopColor="#c9a227" stopOpacity="0.45" />
                   <stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
                 </linearGradient>
                 <linearGradient
@@ -343,20 +344,22 @@ function CorporateGifting() {
                   x1="0"
                   y1="0"
                   x2="1"
-                  y2="0.8"
+                  y2="0.72"
                 >
                   <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
-                  <stop offset="30%" stopColor="#c9a227" stopOpacity="0.45" />
-                  <stop offset="85%" stopColor="#c9a227" stopOpacity="0.9" />
+                  <stop offset="40%" stopColor="#c9a227" stopOpacity="0" />
+                  <stop offset="68%" stopColor="#c9a227" stopOpacity="0.6" />
                   <stop offset="100%" stopColor="#c9a227" stopOpacity="0.9" />
                 </linearGradient>
               </defs>
+              {/* Broad satin ribbon tapering smoothly from photo's exact width to fine line */}
               <path
-                d="M14 2C48 56 122 108 232 126c48 8 88 8 124 2-44 12-94 14-146 4C112 114 48 64 2 6Z"
+                d="M36 0C68 58 142 122 266 142c44 7 82 6 112 2-46 10-96 12-146 2C118 122 48 64 2 8Z"
                 fill="url(#cg-photo-tail)"
               />
+              {/* Fine golden ribbon line emerging gently once silk narrows */}
               <path
-                d="M14 4C54 62 132 118 260 132c38 4 72 2 98-2"
+                d="M110 92C162 124 224 144 300 146c32 1 58-1 80-4"
                 stroke="url(#cg-photo-tail-line)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
