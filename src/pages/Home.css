@@ -399,21 +399,23 @@
   .hero__inner {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-    gap: clamp(16px, 2.8svh, 28px);
+    gap: 0;
   }
 
   .hero__content {
     position: relative;
     z-index: 3;
+    flex: 1 0 auto;
     align-self: center;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     width: 100%;
     max-width: 560px;
-    padding: clamp(28px, 5vw, 44px) clamp(20px, 5vw, 36px) 0;
+    padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 36px) clamp(12px, 2svh, 24px);
     text-align: center;
   }
 
@@ -460,9 +462,9 @@
     flex: 0 0 auto;
     width: 100%;
     height: auto;
-    margin-top: auto;
+    margin-top: clamp(-28px, -2svh, -8px);
     align-items: flex-end;
-    justify-content: center;
+    justify-content: flex-end;
   }
 
   .hero__curve--top-right {
@@ -472,7 +474,7 @@
   .hero__curve--mobile {
     display: block;
     position: absolute;
-    top: -12%;
+    top: 4%;
     left: 2%;
     width: clamp(220px, 68vw, 420px);
     height: auto;
@@ -484,11 +486,13 @@
     position: relative;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 122%;
+    max-width: none;
     height: auto;
     max-height: none;
-    object-fit: contain;
-    object-position: center bottom;
+    margin-left: 0;
+    object-fit: cover;
+    object-position: right bottom;
     /* Keep lid & flowers crisp; gentle bottom fade only if needed */
     -webkit-mask-image: linear-gradient(
       to bottom,
@@ -525,50 +529,59 @@
   }
 
   .hero__inner {
-    gap: 18px;
+    gap: 0;
   }
 
   .hero__content {
-    padding: 24px 16px 0;
+    padding: 32px 18px 8px;
   }
 
   .hero__eyebrow {
     gap: 10px;
     letter-spacing: 0.16em;
-    font-size: 0.72rem;
-    margin-bottom: 12px;
-  }
-
-  .hero__eyebrow-line {
-    width: 22px;
-  }
-
-  .hero__title {
-    font-size: clamp(1.78rem, 8.2vw, 2.55rem);
-    line-height: 1.09;
+    font-size: 0.74rem;
     margin-bottom: 14px;
   }
 
+  .hero__eyebrow-line {
+    width: 24px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.78rem, 8.6vw, 2.75rem);
+    line-height: 1.08;
+    margin-bottom: 16px;
+  }
+
   .hero__copy {
-    font-size: 0.92rem;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    max-width: 34ch;
+    font-size: 0.94rem;
+    line-height: 1.52;
+    margin-bottom: 22px;
+    max-width: 39ch;
   }
 
   .hero__actions {
-    max-width: 310px;
-    gap: 11px;
+    max-width: 320px;
+    gap: 12px;
   }
 
   .hero__btn {
-    min-height: 48px;
-    padding: 0 20px;
-    font-size: 0.92rem;
+    min-height: 50px;
+    padding: 0 22px;
+    font-size: 0.94rem;
+  }
+
+  .hero__media {
+    margin-top: -16px;
+  }
+
+  .hero__image {
+    width: 134%;
+    margin-left: 0;
   }
 
   .hero__curve--mobile {
-    top: -10%;
+    top: 2%;
     left: 0;
     width: 72vw;
   }
