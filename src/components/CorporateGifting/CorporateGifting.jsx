@@ -179,49 +179,6 @@ function SectionDecor() {
         className="corporate-gifting__petals corporate-gifting__petals--right"
       />
 
-      {/* Continuous sweeping golden ribbon line through center to right */}
-      <svg
-        className="corporate-gifting__ribbon"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        fill="none"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient
-            id="cg-ribbon-fade"
-            x1="0"
-            y1="0"
-            x2="1"
-            y2="0"
-          >
-            <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
-            <stop offset="22%" stopColor="#c9a227" stopOpacity="0" />
-            <stop offset="32%" stopColor="#c9a227" stopOpacity="0.88" />
-            <stop offset="82%" stopColor="#c9a227" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#e3d2ae" stopOpacity="0.25" />
-          </linearGradient>
-        </defs>
-
-        <path
-          d="M280 96C400 104 490 96 580 86c120-14 218-48 358-28 128 18 232 46 376 14 52-12 96-22 140-18"
-          stroke="url(#cg-ribbon-fade)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-
-        {/* Delicate companion shimmer hairline near center-right */}
-        <path
-          d="M520 96c108-10 198-44 334-32 118 10 226 42 362 20"
-          stroke="#c9a227"
-          strokeWidth="0.75"
-          strokeOpacity="0.32"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-
       {/* Bottom-right champagne bow & tilted gift tag */}
       <div className="corporate-gifting__tag-wrap">
         <svg
@@ -315,56 +272,6 @@ function CorporateGifting() {
                 className="corporate-gifting__photo"
               />
             </div>
-
-            {/* Silk ribbon tail matched to photo's real champagne colour & width */}
-            <svg
-              className="corporate-gifting__tail"
-              viewBox="0 0 380 165"
-              fill="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <linearGradient
-                  id="cg-photo-tail"
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="0.72"
-                >
-                  <stop offset="0%" stopColor="#cdb39c" stopOpacity="0" />
-                  <stop offset="10%" stopColor="#ddceba" stopOpacity="0.94" />
-                  <stop offset="28%" stopColor="#ebe1ce" stopOpacity="0.96" />
-                  <stop offset="52%" stopColor="#d4be9f" stopOpacity="0.88" />
-                  <stop offset="78%" stopColor="#c9a227" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient
-                  id="cg-photo-tail-line"
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="0.72"
-                >
-                  <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
-                  <stop offset="40%" stopColor="#c9a227" stopOpacity="0" />
-                  <stop offset="68%" stopColor="#c9a227" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#c9a227" stopOpacity="0.9" />
-                </linearGradient>
-              </defs>
-              {/* Broad satin ribbon tapering smoothly from photo's exact width to fine line */}
-              <path
-                d="M36 0C68 58 142 122 266 142c44 7 82 6 112 2-46 10-96 12-146 2C118 122 48 64 2 8Z"
-                fill="url(#cg-photo-tail)"
-              />
-              {/* Fine golden ribbon line emerging gently once silk narrows */}
-              <path
-                d="M110 92C162 124 224 144 300 146c32 1 58-1 80-4"
-                stroke="url(#cg-photo-tail-line)"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
 
             <div className="corporate-gifting__badge">
               <GiftIcon />
