@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
+import CorporateGifting from '../components/CorporateGifting/CorporateGifting.jsx'
 import heroHamperImg from '../assets/hero-hamper.jpg'
 import heroPetalsImg from '../assets/hero-petals.webp'
 import festiveImg from '../assets/category-festive.webp'
@@ -840,6 +841,8 @@ function Home() {
       <CategoriesSection />
 
       <PhilosophySection />
+
+      <CorporateGifting />
     </main>
   )
 }
