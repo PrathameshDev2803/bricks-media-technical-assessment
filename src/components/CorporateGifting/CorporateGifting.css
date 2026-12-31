@@ -186,6 +186,18 @@
   pointer-events: none;
   z-index: 0;
   display: block;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    transparent 82%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    transparent 82%
+  );
 }
 
 .corporate-gifting__photo-wrap {

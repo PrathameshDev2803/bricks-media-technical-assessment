@@ -278,9 +278,10 @@ function CorporateGifting() {
                   y2="0"
                 >
                   <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
-                  <stop offset="16%" stopColor="#c9a227" stopOpacity="0.18" />
-                  <stop offset="40%" stopColor="#c9a227" stopOpacity="0.72" />
-                  <stop offset="76%" stopColor="#c9a227" stopOpacity="0.98" />
+                  <stop offset="18%" stopColor="#c9a227" stopOpacity="0" />
+                  <stop offset="38%" stopColor="#c9a227" stopOpacity="0.28" />
+                  <stop offset="62%" stopColor="#c9a227" stopOpacity="0.78" />
+                  <stop offset="84%" stopColor="#c9a227" stopOpacity="0.98" />
                   <stop offset="100%" stopColor="#c9a227" stopOpacity="1" />
                 </linearGradient>
               </defs>
