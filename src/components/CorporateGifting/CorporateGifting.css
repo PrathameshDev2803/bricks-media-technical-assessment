@@ -244,6 +244,18 @@
   object-position: center 62%;
 }
 
+/* Flowing champagne silk tail anchored directly to photo's ribbon tip */
+.corporate-gifting__tail {
+  position: absolute;
+  left: 33%;
+  top: 86%;
+  width: 82%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
 /* Overlapping circular badge on top-right shoulder of the gold arch gate */
 .corporate-gifting__badge {
   position: absolute;
@@ -537,7 +549,8 @@
     justify-content: center;
   }
 
-  .corporate-gifting__tag-wrap {
+  .corporate-gifting__tag-wrap,
+  .corporate-gifting__tail {
     display: none;
   }
 }

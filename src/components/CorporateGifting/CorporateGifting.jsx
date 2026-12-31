@@ -179,7 +179,7 @@ function SectionDecor() {
         className="corporate-gifting__petals corporate-gifting__petals--right"
       />
 
-      {/* Flowing champagne ribbon tail transitioning into golden line across bottom */}
+      {/* Continuous sweeping golden ribbon line through center to right */}
       <svg
         className="corporate-gifting__ribbon"
         viewBox="0 0 1440 120"
@@ -195,34 +195,16 @@ function SectionDecor() {
             x2="1"
             y2="0"
           >
-            <stop offset="0%" stopColor="#e6d2b0" stopOpacity="0" />
-            <stop offset="16%" stopColor="#e6d2b0" stopOpacity="0.92" />
-            <stop offset="28%" stopColor="#c9a227" stopOpacity="0.88" />
+            <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
+            <stop offset="22%" stopColor="#c9a227" stopOpacity="0" />
+            <stop offset="32%" stopColor="#c9a227" stopOpacity="0.88" />
             <stop offset="82%" stopColor="#c9a227" stopOpacity="0.72" />
             <stop offset="100%" stopColor="#e3d2ae" stopOpacity="0.25" />
           </linearGradient>
-          <linearGradient
-            id="cg-ribbon-tail"
-            x1="0"
-            y1="0"
-            x2="1"
-            y2="0.4"
-          >
-            <stop offset="0%" stopColor="#e8d6b8" stopOpacity="0.95" />
-            <stop offset="65%" stopColor="#dcc193" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
-          </linearGradient>
         </defs>
 
-        {/* Soft silk tail emerging from beneath the left hamper photo */}
         <path
-          d="M196 14C268 48 342 84 446 92c46 4 86-6 122-18-38 22-86 34-142 28-92-10-168-42-246-72Z"
-          fill="url(#cg-ribbon-tail)"
-        />
-
-        {/* Continuous sweeping golden ribbon line through center to right */}
-        <path
-          d="M180 18C276 62 384 102 522 92c138-10 232-56 382-36 132 18 242 46 392 14 58-12 108-22 154-18"
+          d="M280 96C400 104 490 96 580 86c120-14 218-48 358-28 128 18 232 46 376 14 52-12 96-22 140-18"
           stroke="url(#cg-ribbon-fade)"
           strokeWidth="1.5"
           strokeLinecap="round"
@@ -231,7 +213,7 @@ function SectionDecor() {
 
         {/* Delicate companion shimmer hairline near center-right */}
         <path
-          d="M490 98c112-8 202-46 340-34 118 10 226 42 362 20"
+          d="M520 96c108-10 198-44 334-32 118 10 226 42 362 20"
           stroke="#c9a227"
           strokeWidth="0.75"
           strokeOpacity="0.32"
@@ -333,6 +315,52 @@ function CorporateGifting() {
                 className="corporate-gifting__photo"
               />
             </div>
+
+            {/* Silk ribbon tail anchored directly to photo's real ribbon exit */}
+            <svg
+              className="corporate-gifting__tail"
+              viewBox="0 0 360 150"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient
+                  id="cg-photo-tail"
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="0.85"
+                >
+                  <stop offset="0%" stopColor="#d8ba93" stopOpacity="0.92" />
+                  <stop offset="22%" stopColor="#e5cfb0" stopOpacity="0.9" />
+                  <stop offset="68%" stopColor="#d6b47c" stopOpacity="0.72" />
+                  <stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient
+                  id="cg-photo-tail-line"
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="0.8"
+                >
+                  <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
+                  <stop offset="30%" stopColor="#c9a227" stopOpacity="0.45" />
+                  <stop offset="85%" stopColor="#c9a227" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#c9a227" stopOpacity="0.9" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M14 2C48 56 122 108 232 126c48 8 88 8 124 2-44 12-94 14-146 4C112 114 48 64 2 6Z"
+                fill="url(#cg-photo-tail)"
+              />
+              <path
+                d="M14 4C54 62 132 118 260 132c38 4 72 2 98-2"
+                stroke="url(#cg-photo-tail-line)"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
 
             <div className="corporate-gifting__badge">
               <GiftIcon />
