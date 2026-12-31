@@ -1,7 +1,7 @@
 /* Reusable Polka Collective Button — standalone tokens */
 .polka-btn {
-  --btn-teal: #1b5e63;
-  --btn-teal-hover: #14494d;
+  --btn-teal: #14494d;
+  --btn-teal-hover: #0f383b;
   --btn-gold: #c9a227;
   --btn-gold-deep: #8a6a0c;
   --btn-cream: #faf3ea;
