@@ -430,31 +430,45 @@
   }
 }
 
-/* Portrait tablet & narrow screens: stack image first, center intro & CTA */
+/* Portrait tablet & mobile: intro → arched image → 2-col benefit grid → CTA */
 @media (max-width: 860px) {
   .corporate-gifting {
-    padding: 56px 24px 68px;
+    padding: 52px 24px 64px;
   }
 
   .corporate-gifting__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    max-width: 640px;
-  }
-
-  .corporate-gifting__frame {
-    width: min(100%, 340px);
-  }
-
-  .corporate-gifting__badge {
-    top: 1%;
-    right: -6%;
-    width: 112px;
-    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    max-width: 660px;
   }
 
   .corporate-gifting__content {
+    display: contents;
+  }
+
+  .corporate-gifting__intro {
+    order: 1;
+    width: 100%;
     text-align: center;
+  }
+
+  .corporate-gifting__visual {
+    order: 2;
+    width: 100%;
+    padding-top: 18px;
+  }
+
+  .corporate-gifting__frame {
+    width: min(100%, 350px);
+  }
+
+  .corporate-gifting__badge {
+    top: 2%;
+    right: -2%;
+    width: 108px;
+    height: 108px;
   }
 
   .corporate-gifting__eyebrow {
@@ -462,8 +476,15 @@
   }
 
   .corporate-gifting__copy {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
+  }
+
+  .corporate-gifting__grid {
+    order: 3;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 16px;
   }
 
   .corporate-gifting__card {
@@ -471,31 +492,42 @@
   }
 
   .corporate-gifting__cta {
+    order: 4;
+    width: 100%;
     justify-content: center;
+    margin-top: 4px;
   }
 }
 
-/* Mobile: 1-column service cards, safe down to 320px */
+/* Mobile: compact 2-column benefit grid, safe down to 320px */
 @media (max-width: 640px) {
   .corporate-gifting {
-    padding: 48px 18px 60px;
+    padding: 44px 16px 56px;
+  }
+
+  .corporate-gifting__inner {
+    gap: 26px;
+  }
+
+  .corporate-gifting__visual {
+    padding-top: 22px;
   }
 
   .corporate-gifting__frame {
-    width: min(100%, 272px);
+    width: min(88%, 310px);
   }
 
   .corporate-gifting__ring {
-    inset: -26px -18px -2%;
-    width: calc(100% + 36px);
+    inset: -26px -16px -2%;
+    width: calc(100% + 32px);
     height: calc(100% + 28px);
   }
 
   .corporate-gifting__badge {
-    top: -3%;
-    right: -7%;
-    width: 98px;
-    height: 98px;
+    top: -1%;
+    right: -4%;
+    width: 94px;
+    height: 94px;
   }
 
   .corporate-gifting__badge-inner {
@@ -504,18 +536,19 @@
   }
 
   .corporate-gifting__badge .corporate-gifting__icon {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 
   .corporate-gifting__badge-text {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
   }
 
   .corporate-gifting__eyebrow {
     gap: 10px;
     letter-spacing: 0.16em;
     font-size: 0.72rem;
+    margin-bottom: 12px;
   }
 
   .corporate-gifting__eyebrow-line {
@@ -523,55 +556,128 @@
   }
 
   .corporate-gifting__title {
-    font-size: clamp(1.66rem, 7.2vw, 2.25rem);
+    font-size: clamp(1.62rem, 7.2vw, 2.25rem);
+    margin-bottom: 16px;
   }
 
   .corporate-gifting__copy {
-    font-size: 0.92rem;
+    max-width: 38ch;
+    font-size: 0.9rem;
     line-height: 1.54;
-    margin-bottom: 24px;
   }
 
   .corporate-gifting__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .corporate-gifting__card {
-    padding: 15px 16px;
-    gap: 13px;
-    border-radius: 18px;
+    padding: 13px 11px;
+    gap: 10px;
+    border-radius: 16px;
+    align-items: center;
+  }
+
+  .corporate-gifting__card-accent {
+    width: 52px;
+    height: 40px;
+    top: -14px;
+    right: -14px;
   }
 
   .corporate-gifting__icon-badge {
-    width: 52px;
-    height: 52px;
+    width: 38px;
+    height: 38px;
   }
 
   .corporate-gifting__icon {
-    width: 29px;
-    height: 29px;
+    width: 21px;
+    height: 21px;
+  }
+
+  .corporate-gifting__card-title {
+    font-size: clamp(0.86rem, 3.2vw, 0.98rem);
+    line-height: 1.18;
+    margin-bottom: 3px;
+    overflow-wrap: break-word;
+  }
+
+  .corporate-gifting__card-desc {
+    font-size: clamp(0.7rem, 2.55vw, 0.78rem);
+    line-height: 1.38;
   }
 
   .corporate-gifting__cta .polka-btn {
     width: 100%;
-    max-width: 310px;
+    max-width: 300px;
     min-height: 48px;
   }
 
   .corporate-gifting__sprig {
-    width: 82px;
-    opacity: 0.56;
+    width: 78px;
+    opacity: 0.54;
   }
 
   .corporate-gifting__petals--left {
-    width: 76px;
-    opacity: 0.56;
+    width: 72px;
+    opacity: 0.54;
   }
 
   .corporate-gifting__petals--right {
-    width: 68px;
-    opacity: 0.48;
+    width: 64px;
+    opacity: 0.46;
+  }
+}
+
+/* Very narrow phones (320px–375px): extra breathing room in 2-col cards */
+@media (max-width: 380px) {
+  .corporate-gifting {
+    padding: 40px 12px 50px;
+  }
+
+  .corporate-gifting__frame {
+    width: min(86%, 260px);
+  }
+
+  .corporate-gifting__badge {
+    right: -6%;
+    width: 82px;
+    height: 82px;
+  }
+
+  .corporate-gifting__badge-text {
+    font-size: 0.58rem;
+  }
+
+  .corporate-gifting__grid {
+    gap: 8px;
+  }
+
+  .corporate-gifting__card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .corporate-gifting__icon-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  .corporate-gifting__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .corporate-gifting__card-title {
+    font-size: 0.84rem;
+  }
+
+  .corporate-gifting__card-desc {
+    font-size: 0.69rem;
+    line-height: 1.36;
   }
 }
 

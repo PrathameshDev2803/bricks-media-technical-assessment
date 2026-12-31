@@ -281,7 +281,8 @@ function CorporateGifting() {
 
         {/* Right column (~58%): intro, 2×2 service cards, CTA */}
         <div className="corporate-gifting__content">
-          <p className="corporate-gifting__eyebrow">
+          <div className="corporate-gifting__intro">
+            <p className="corporate-gifting__eyebrow">
             <span
               className="corporate-gifting__eyebrow-line"
               aria-hidden="true"
@@ -324,6 +325,7 @@ function CorporateGifting() {
             create gifting experiences that reflect your brand and make every
             occasion special.
           </p>
+          </div>
 
           <div className="corporate-gifting__grid">
             {SERVICES.map(({ id, title, description, Icon, accent }) => (
