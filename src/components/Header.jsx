@@ -634,8 +634,8 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
             >
               <path
                 d="M28 5h156c6 0 10 5 11 10 1 5 6 8 11 9 5 1 5 9 0 10-5 1-10 4-11 9-1 5-5 10-11 10H28c-6 0-10-5-11-10-1-5-6-8-11-9-5-1-5-9 0-10 5-1 10-4 11-9 1-5 5-10 11-10Z"
-                fill="var(--gold)"
-                stroke="var(--gold-deep)"
+                fill="var(--teal)"
+                stroke="var(--gold)"
                 strokeWidth="1.6"
               />
             </svg>
@@ -740,8 +740,8 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
               >
                 <path
                   d="M28 5h156c6 0 10 5 11 10 1 5 6 8 11 9 5 1 5 9 0 10-5 1-10 4-11 9-1 5-5 10-11 10H28c-6 0-10-5-11-10-1-5-6-8-11-9-5-1-5-9 0-10 5-1 10-4 11-9 1-5 5-10 11-10Z"
-                  fill="var(--gold)"
-                  stroke="var(--gold-deep)"
+                  fill="var(--teal)"
+                  stroke="var(--gold)"
                   strokeWidth="1.6"
                 />
               </svg>
