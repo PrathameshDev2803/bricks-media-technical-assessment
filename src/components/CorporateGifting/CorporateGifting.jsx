@@ -285,7 +285,7 @@ function CorporateGifting() {
                 </linearGradient>
               </defs>
               <path
-                d="M46 474C22 368 18 258 44 172 80 56 172 10 264 10c102 0 186 58 214 172 20 82 14 168-8 250"
+                d="M46 474C22 368 18 258 44 172 80 56 174 10 272 10c116 0 206 58 232 172 20 86 14 170-6 252"
                 stroke="url(#cg-arch-orbit)"
                 strokeWidth="1.9"
                 strokeLinecap="round"

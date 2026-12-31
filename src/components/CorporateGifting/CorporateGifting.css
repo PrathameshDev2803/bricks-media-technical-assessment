@@ -184,7 +184,7 @@
   width: calc(100% + 56px);
   height: calc(100% + 48px);
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
   display: block;
 }
 
