@@ -56,29 +56,17 @@
   z-index: 0;
 }
 
-.hero__blob {
+.hero__petals {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(28px);
+  left: -6px;
+  bottom: -6px;
+  display: block;
+  width: clamp(160px, 16vw, 240px);
+  height: auto;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
   pointer-events: none;
-}
-
-.hero__blob--pink {
-  width: 175px;
-  height: 140px;
-  bottom: -64px;
-  left: -68px;
-  background: var(--pink);
-  opacity: 0.44;
-}
-
-.hero__blob--purple {
-  width: 155px;
-  height: 125px;
-  bottom: -52px;
-  left: 22px;
-  background: var(--purple);
-  opacity: 0.34;
+  user-select: none;
 }
 
 .hero__curve {
@@ -471,22 +459,19 @@
     opacity: 0.45;
   }
 
-  .hero__blob--pink {
-    width: 130px;
-    height: 110px;
-    opacity: 0.55;
-  }
-
-  .hero__blob--purple {
-    width: 115px;
-    height: 95px;
-    left: 20px;
-    opacity: 0.45;
+  .hero__petals {
+    width: clamp(110px, 26vw, 155px);
+    opacity: 0.65;
   }
 }
 
 /* Small phones (390x844 & 320x700 safe, fits first viewport) */
 @media (max-width: 480px) {
+  .hero__petals {
+    width: 96px;
+    opacity: 0.45;
+  }
+
   .home {
     --header-height: 77px;
   }

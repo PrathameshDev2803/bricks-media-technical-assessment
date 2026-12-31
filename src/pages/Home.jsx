@@ -1,13 +1,19 @@
 import { Link } from 'react-router-dom'
 import heroHamperImg from '../assets/hero-hamper.jpg'
+import heroPetalsImg from '../assets/hero-petals.webp'
 import './Home.css'
 
 function HeroDecor() {
   return (
     <div className="hero__decor" aria-hidden="true">
-      {/* Soft pastel floral accents in lower-left corner */}
-      <span className="hero__blob hero__blob--pink" />
-      <span className="hero__blob hero__blob--purple" />
+      {/* Out-of-focus pink floral petals peeking from lower-left corner */}
+      <img
+        src={heroPetalsImg}
+        alt=""
+        width="420"
+        height="471"
+        className="hero__petals"
+      />
 
       {/* Delicate sweeping gold curve in lower-left corner */}
       <svg
