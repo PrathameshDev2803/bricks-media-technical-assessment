@@ -246,7 +246,7 @@ function CategoriesDecor() {
 function CardWaveVertical() {
   return (
     <svg
-      className="categories__wave categories__wave--desktop"
+      className="categories__wave"
       viewBox="0 0 60 300"
       preserveAspectRatio="none"
       fill="none"
@@ -259,31 +259,6 @@ function CardWaveVertical() {
       />
       <path
         d="M28 0C56 42 48 86 26 128 8 164 18 202 40 242c12 24 8 44-14 58"
-        stroke="var(--gold)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  )
-}
-
-function CardWaveHorizontal() {
-  return (
-    <svg
-      className="categories__wave categories__wave--mobile"
-      viewBox="0 0 360 44"
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M0 18C68 4 128 34 198 22c60-10 116 12 162-6v30H0V18Z"
-        fill="var(--bg)"
-      />
-      <path
-        d="M0 18C68 4 128 34 198 22c60-10 116 12 162-6"
         stroke="var(--gold)"
         strokeWidth="2.4"
         strokeLinecap="round"
@@ -415,7 +390,6 @@ function CategoriesSection() {
                     className="categories__card-img"
                   />
                   <CardWaveVertical />
-                  <CardWaveHorizontal />
                 </div>
 
                 <div className="categories__card-body">
