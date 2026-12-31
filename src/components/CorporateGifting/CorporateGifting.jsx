@@ -1,6 +1,5 @@
 import Button from '../Button/Button.jsx'
 import showcaseImg from '../../assets/corporate-gifting-showcase.webp'
-import ribbonTagImg from '../../assets/corporate-ribbon-tag.webp'
 import heroPetalsImg from '../../assets/hero-petals.webp'
 import './CorporateGifting.css'
 
@@ -179,42 +178,6 @@ function SectionDecor() {
         height="471"
         className="corporate-gifting__petals corporate-gifting__petals--right"
       />
-
-      {/* Bottom-right photorealistic champagne bow & blank cardstock gift tag with crisp text */}
-      <div className="corporate-gifting__tag-wrap">
-        <img
-          src={ribbonTagImg}
-          alt=""
-          width="580"
-          height="376"
-          loading="lazy"
-          className="corporate-gifting__tag-img"
-        />
-
-        <div className="corporate-gifting__tag">
-          <span className="corporate-gifting__tag-text">
-            For Your
-            <br />
-            Team, Clients
-            <br />
-            &amp; Occasions
-          </span>
-          <svg
-            className="corporate-gifting__tag-lotus"
-            viewBox="0 0 24 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            focusable="false"
-          >
-            <path d="M12 2c-2 3-2.6 5.4-2.6 7.4 0 2 1.2 3.2 2.6 3.2s2.6-1.2 2.6-3.2C14.6 7.4 14 5 12 2Z" />
-            <path d="M9.4 9.6C7 9 5 7 4.4 4.2c2.8 0 4.8 1.4 6 3.4" />
-            <path d="M14.6 9.6C17 9 19 7 19.6 4.2c-2.8 0-4.8 1.4-6 3.4" />
-          </svg>
-        </div>
-      </div>
     </div>
   )
 }
