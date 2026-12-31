@@ -242,6 +242,115 @@ function CategoriesDecor() {
   )
 }
 
+function CardWaveVertical() {
+  return (
+    <svg
+      className="categories__wave categories__wave--desktop"
+      viewBox="0 0 60 300"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M28 0C56 42 48 86 26 128 8 164 18 202 40 242c12 24 8 44-14 58H62V0H28Z"
+        fill="var(--bg)"
+      />
+      <path
+        d="M28 0C56 42 48 86 26 128 8 164 18 202 40 242c12 24 8 44-14 58"
+        stroke="var(--gold)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
+function CardWaveHorizontal() {
+  return (
+    <svg
+      className="categories__wave categories__wave--mobile"
+      viewBox="0 0 360 44"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M0 18C68 4 128 34 198 22c60-10 116 12 162-6v30H0V18Z"
+        fill="var(--bg)"
+      />
+      <path
+        d="M0 18C68 4 128 34 198 22c60-10 116 12 162-6"
+        stroke="var(--gold)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
+function CardDecor() {
+  return (
+    <div className="categories__card-decor" aria-hidden="true">
+      {/* Soft pink organic corner accent at top-right */}
+      <svg
+        className="categories__card-pink"
+        viewBox="0 0 120 90"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M22 0c8 26 28 40 56 48 18 5 32 18 42 36V0H22Z"
+          fill="#f5c6d8"
+          opacity="0.72"
+        />
+      </svg>
+
+      {/* Delicate gold botanical leaf sprig at bottom-right */}
+      <svg
+        className="categories__card-sprig"
+        viewBox="0 0 120 96"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="M110 92C88 68 62 46 34 28"
+          stroke="var(--gold)"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M66 48c-20-2-36-12-46-26 20-2 38 6 46 26Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M90 66c6-20 2-38-10-50-10 18-6 38 10 50Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M72 60c-18 8-38 8-54-2 16-10 38-10 54 2Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M94 74c-20 10-42 10-60 0 18-10 42-10 60 0Z"
+          stroke="var(--gold)"
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  )
+}
+
 function CategoriesSection() {
   return (
     <section
@@ -304,12 +413,17 @@ function CategoriesSection() {
                     style={{ objectPosition: imagePosition }}
                     className="categories__card-img"
                   />
+                  <CardWaveVertical />
+                  <CardWaveHorizontal />
                 </div>
 
                 <div className="categories__card-body">
-                  <Icon />
-                  <h3 className="categories__card-title">{title}</h3>
-                  <p className="categories__card-desc">{description}</p>
+                  <CardDecor />
+                  <div className="categories__card-content">
+                    <Icon />
+                    <h3 className="categories__card-title">{title}</h3>
+                    <p className="categories__card-desc">{description}</p>
+                  </div>
                 </div>
               </Link>
             )

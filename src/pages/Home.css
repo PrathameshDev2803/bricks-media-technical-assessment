@@ -674,30 +674,31 @@
 }
 
 .categories__card {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
   align-items: stretch;
   min-width: 0;
   border-radius: 22px;
   border: 1px solid var(--line);
-  background: var(--card-bg);
+  background: var(--bg);
+  box-shadow: 0 6px 20px rgba(91, 80, 68, 0.05);
   text-decoration: none;
   color: inherit;
   overflow: hidden;
+  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
   transition:
     transform 360ms var(--ease),
     border-color 340ms var(--ease),
-    box-shadow 360ms var(--ease),
-    background-color 340ms var(--ease);
+    box-shadow 360ms var(--ease);
 }
 
 .categories__card-media {
   position: relative;
   min-width: 0;
-  min-height: 240px;
+  min-height: 248px;
   overflow: hidden;
-  border-radius: 21px;
   background: #f0e6d8;
 }
 
@@ -706,17 +707,74 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 620ms var(--ease);
+  transition: transform 380ms var(--ease);
+}
+
+/* Organic wavy curved divider with thin gold accent */
+.categories__wave {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.categories__wave--desktop {
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  width: 44px;
+  height: calc(100% + 2px);
+}
+
+.categories__wave--mobile {
+  display: none;
 }
 
 .categories__card-body {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   min-width: 0;
-  padding: clamp(20px, 2.4vw, 30px) clamp(18px, 2.2vw, 28px);
+  padding: clamp(22px, 2.5vw, 32px) clamp(20px, 2.4vw, 30px)
+    clamp(22px, 2.5vw, 32px) clamp(12px, 1.4vw, 20px);
+  background: var(--bg);
   text-align: left;
+  overflow: hidden;
+}
+
+/* Card-level soft pink corner + delicate bottom-right gold botanical sprig */
+.categories__card-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.categories__card-pink {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: clamp(72px, 7.5vw, 108px);
+  height: auto;
+  display: block;
+}
+
+.categories__card-sprig {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: clamp(68px, 6.8vw, 96px);
+  height: auto;
+  opacity: 0.68;
+  display: block;
+}
+
+.categories__card-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
 .categories__icon {
@@ -730,7 +788,7 @@
 .categories__card-title {
   margin: 0 0 10px;
   font-family: var(--serif);
-  font-size: clamp(1.22rem, 1.65vw, 1.62rem);
+  font-size: clamp(1.2rem, 1.62vw, 1.6rem);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.012em;
@@ -740,7 +798,7 @@
 .categories__card-desc {
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  font-size: clamp(0.88rem, 0.98vw, 0.96rem);
   font-weight: 400;
   line-height: 1.5;
   color: var(--body);
@@ -748,14 +806,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .categories__card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: var(--gold);
-    background: rgba(255, 252, 247, 0.92);
-    box-shadow: 0 14px 32px rgba(91, 80, 68, 0.09);
+    box-shadow: 0 10px 24px rgba(91, 80, 68, 0.08);
   }
 
   .categories__card:hover .categories__card-img {
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
 }
 
@@ -793,7 +850,7 @@
   }
 
   .categories__card {
-    grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+    grid-template-columns: minmax(0, 52%) minmax(0, 48%);
   }
 
   .categories__card-media {
@@ -835,11 +892,31 @@
   .categories__card-media {
     aspect-ratio: 3 / 2;
     min-height: 0;
-    border-radius: 19px 19px 14px 14px;
+  }
+
+  .categories__wave--desktop {
+    display: none;
+  }
+
+  .categories__wave--mobile {
+    display: block;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    width: calc(100% + 2px);
+    height: 28px;
   }
 
   .categories__card-body {
-    padding: 20px 20px 22px;
+    padding: 10px 22px 24px;
+  }
+
+  .categories__card-pink {
+    width: 84px;
+  }
+
+  .categories__card-sprig {
+    width: 74px;
   }
 
   .categories__icon {
