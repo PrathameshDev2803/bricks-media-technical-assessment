@@ -177,12 +177,12 @@
   aspect-ratio: 4 / 4.55;
 }
 
-/* Organic, slightly asymmetric gold arch framing the doorway gate */
+/* Orbital gold arc: wider float over the top dome, close fade along lower sides */
 .corporate-gifting__ring {
   position: absolute;
-  inset: -20px -22px 2%;
-  width: calc(100% + 44px);
-  height: calc(100% + 18px);
+  inset: -42px -28px -4%;
+  width: calc(100% + 56px);
+  height: calc(100% + 48px);
   pointer-events: none;
   z-index: 2;
   display: block;
@@ -530,9 +530,9 @@
   }
 
   .corporate-gifting__ring {
-    inset: -14px -16px 2%;
-    width: calc(100% + 32px);
-    height: calc(100% + 12px);
+    inset: -26px -18px -2%;
+    width: calc(100% + 36px);
+    height: calc(100% + 28px);
   }
 
   .corporate-gifting__badge {

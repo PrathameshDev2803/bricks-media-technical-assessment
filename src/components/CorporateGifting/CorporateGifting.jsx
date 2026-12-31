@@ -261,31 +261,33 @@ function CorporateGifting() {
         {/* Left column (~42%): organically circular-framed hamper photo + badge */}
         <div className="corporate-gifting__visual">
           <div className="corporate-gifting__frame">
-            {/* Organic, slightly asymmetric hand-drawn gold arch over the gate */}
+            {/* Orbital gold arc: fades in from bottom, arches high at top, sweeps close & fades out */}
             <svg
               className="corporate-gifting__ring"
-              viewBox="0 0 500 540"
+              viewBox="0 0 540 580"
               fill="none"
               aria-hidden="true"
               focusable="false"
             >
               <defs>
                 <linearGradient
-                  id="cg-arch-fade"
+                  id="cg-arch-orbit"
                   x1="0"
-                  y1="0"
+                  y1="1"
                   x2="0"
-                  y2="1"
+                  y2="0"
                 >
-                  <stop offset="0%" stopColor="#c9a227" stopOpacity="0.95" />
-                  <stop offset="56%" stopColor="#c9a227" stopOpacity="0.82" />
-                  <stop offset="86%" stopColor="#c9a227" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
+                  <stop offset="16%" stopColor="#c9a227" stopOpacity="0.18" />
+                  <stop offset="40%" stopColor="#c9a227" stopOpacity="0.72" />
+                  <stop offset="76%" stopColor="#c9a227" stopOpacity="0.98" />
+                  <stop offset="100%" stopColor="#c9a227" stopOpacity="1" />
                 </linearGradient>
               </defs>
               <path
-                d="M22 456C10 342 8 242 26 174 56 64 148 16 258 22c112 6 196 68 214 190 12 78 6 154-10 232"
-                stroke="url(#cg-arch-fade)"
-                strokeWidth="1.8"
+                d="M46 474C22 368 18 258 44 172 80 56 172 10 264 10c102 0 186 58 214 172 20 82 14 168-8 250"
+                stroke="url(#cg-arch-orbit)"
+                strokeWidth="1.9"
                 strokeLinecap="round"
               />
             </svg>
