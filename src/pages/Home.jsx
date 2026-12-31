@@ -310,12 +310,6 @@ function CategoriesSection() {
                   <Icon />
                   <h3 className="categories__card-title">{title}</h3>
                   <p className="categories__card-desc">{description}</p>
-                  <span
-                    className="categories__card-arrow"
-                    aria-hidden="true"
-                  >
-                    <span className="categories__card-arrow-glyph">→</span>
-                  </span>
                 </div>
               </Link>
             )
