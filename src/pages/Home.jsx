@@ -59,23 +59,25 @@ function Home() {
             <h1 id="hero-heading" className="hero__title">
               Happiness,
               <br />
-              beautifully{' '}
-              <span className="hero__title-accent">
-                boxed.
-                <svg
-                  className="hero__underline"
-                  viewBox="0 0 210 20"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M4 15C56 5 128 3 206 11"
-                    stroke="var(--gold)"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <span className="hero__title-line">
+                beautifully{' '}
+                <span className="hero__title-accent">
+                  boxed.
+                  <svg
+                    className="hero__underline"
+                    viewBox="0 0 210 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M4 15C56 5 128 3 206 11"
+                      stroke="var(--gold)"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
               </span>
             </h1>
 
