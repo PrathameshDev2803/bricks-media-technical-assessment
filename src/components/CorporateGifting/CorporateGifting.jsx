@@ -1,5 +1,6 @@
 import Button from '../Button/Button.jsx'
 import showcaseImg from '../../assets/corporate-gifting-showcase.webp'
+import ribbonTagImg from '../../assets/corporate-ribbon-tag.webp'
 import heroPetalsImg from '../../assets/hero-petals.webp'
 import './CorporateGifting.css'
 
@@ -179,49 +180,18 @@ function SectionDecor() {
         className="corporate-gifting__petals corporate-gifting__petals--right"
       />
 
-      {/* Bottom-right champagne bow & tilted gift tag */}
+      {/* Bottom-right photorealistic champagne bow & blank cardstock gift tag with crisp text */}
       <div className="corporate-gifting__tag-wrap">
-        <svg
-          className="corporate-gifting__bow"
-          viewBox="0 0 160 66"
-          fill="none"
-          focusable="false"
-        >
-          <path
-            d="M80 34C56 8 24 6 12 24c-8 12 10 26 42 20 12-2 20-6 26-10Z"
-            fill="#ead7b7"
-            stroke="#c9a227"
-            strokeWidth="1"
-            strokeOpacity="0.55"
-          />
-          <path
-            d="M80 34C104 8 136 6 148 24c8 12-10 26-42 20-12-2-20-6-26-10Z"
-            fill="#e3cca4"
-            stroke="#c9a227"
-            strokeWidth="1"
-            strokeOpacity="0.55"
-          />
-          <path
-            d="M72 38C56 48 40 56 26 62M88 38c16 10 32 18 46 24"
-            stroke="#c9a227"
-            strokeWidth="1.15"
-            strokeOpacity="0.5"
-            strokeLinecap="round"
-          />
-          <ellipse
-            cx="80"
-            cy="34"
-            rx="10"
-            ry="7.5"
-            fill="#dfc394"
-            stroke="#c9a227"
-            strokeWidth="1"
-            strokeOpacity="0.65"
-          />
-        </svg>
+        <img
+          src={ribbonTagImg}
+          alt=""
+          width="580"
+          height="376"
+          loading="lazy"
+          className="corporate-gifting__tag-img"
+        />
 
         <div className="corporate-gifting__tag">
-          <span className="corporate-gifting__tag-hole" />
           <span className="corporate-gifting__tag-text">
             For Your
             <br />

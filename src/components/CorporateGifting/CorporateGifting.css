@@ -85,67 +85,49 @@
   opacity: 0.62;
 }
 
-/* Bottom-right champagne bow & tilted gift tag */
+/* Bottom-right photorealistic champagne bow & tilted gift tag */
 .corporate-gifting__tag-wrap {
   position: absolute;
-  right: clamp(24px, 6.5vw, 108px);
-  bottom: clamp(8px, 1.8vw, 22px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: rotate(9deg);
+  right: clamp(-24px, -1vw, 12px);
+  bottom: clamp(-18px, -1vw, 0px);
+  width: clamp(230px, 24vw, 355px);
   pointer-events: none;
   z-index: 0;
+  user-select: none;
 }
 
-.corporate-gifting__bow {
-  position: relative;
-  z-index: 2;
-  width: clamp(92px, 9vw, 126px);
-  height: auto;
-  margin-bottom: -14px;
+.corporate-gifting__tag-img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .corporate-gifting__tag {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 70%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  width: clamp(96px, 9vw, 122px);
-  padding: 16px 10px 11px;
-  border-radius: 6px;
-  clip-path: polygon(16% 0%, 84% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%);
-  background: linear-gradient(160deg, #faf3ea 0%, #f0e3cb 100%);
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  box-shadow: 0 10px 22px rgba(91, 80, 68, 0.14);
+  gap: 4px;
+  width: 34%;
+  transform: translate(-50%, -50%) rotate(17deg);
   text-align: center;
-}
-
-.corporate-gifting__tag-hole {
-  position: absolute;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cg-bg);
-  border: 1px solid rgba(201, 162, 39, 0.55);
 }
 
 .corporate-gifting__tag-text {
   font-family: var(--cg-serif);
-  font-size: clamp(0.62rem, 0.72vw, 0.72rem);
-  font-weight: 500;
+  font-size: clamp(0.6rem, 0.72vw, 0.78rem);
+  font-weight: 600;
   line-height: 1.24;
   color: var(--cg-ink);
 }
 
 .corporate-gifting__tag-lotus {
-  width: 18px;
-  height: 12px;
+  width: clamp(14px, 1.5vw, 19px);
+  height: auto;
   color: var(--cg-gold-deep);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* Main two-column editorial grid (~42% left / ~58% right) */
