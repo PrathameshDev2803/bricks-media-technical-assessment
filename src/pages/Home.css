@@ -291,12 +291,22 @@
   right: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    to right,
-    var(--bg) 0%,
-    rgba(250, 243, 234, 0.72) 6%,
-    rgba(250, 243, 234, 0) 16%
-  );
+  background:
+    radial-gradient(
+      ellipse 38% 58% at 0% 66%,
+      var(--bg) 0%,
+      rgba(250, 243, 234, 0.9) 34%,
+      rgba(250, 243, 234, 0.42) 66%,
+      rgba(250, 243, 234, 0) 100%
+    ),
+    linear-gradient(
+      to right,
+      var(--bg) 0%,
+      rgba(250, 243, 234, 0.88) 8%,
+      rgba(250, 243, 234, 0.45) 18%,
+      rgba(250, 243, 234, 0.12) 26%,
+      rgba(250, 243, 234, 0) 34%
+    );
 }
 
 .hero__image {
@@ -310,22 +320,26 @@
   object-fit: cover;
   object-position: 95% 92%;
   box-shadow: none;
-  /* Image background already matches #FAF3EA; keep gentle natural richness without shifting cream */
-  filter: saturate(1.08) contrast(1.02);
-  /* Left-only feather so the open hamper lid and flowers stay 100% sharp & untouched */
+  /* Image background already matches #FAF3EA; keep natural silk brightness */
+  filter: saturate(1.06);
+  /* Wide curved left-only feather dissolves silk horizon before the gifts; lid stays crisp */
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.5) 8%,
-    #000 18%,
+    rgba(0, 0, 0, 0.08) 8%,
+    rgba(0, 0, 0, 0.42) 17%,
+    rgba(0, 0, 0, 0.82) 24%,
+    #000 30%,
     #000 100%
   );
   -webkit-mask-composite: source-over;
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.5) 8%,
-    #000 18%,
+    rgba(0, 0, 0, 0.08) 8%,
+    rgba(0, 0, 0, 0.42) 17%,
+    rgba(0, 0, 0, 0.82) 24%,
+    #000 30%,
     #000 100%
   );
   mask-composite: add;
