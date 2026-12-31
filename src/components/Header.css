@@ -334,10 +334,12 @@
   width: 196px;
   height: 52px;
   text-decoration: none;
-  color: var(--surface-white);
+  color: var(--ink);
   border-radius: 999px;
   flex-shrink: 0;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Golden shimmer masked strictly inside the scalloped plaque shape */
@@ -350,9 +352,9 @@
   background-image: linear-gradient(
     112deg,
     transparent 28%,
-    rgba(246, 224, 146, 0.08) 40%,
-    rgba(246, 224, 146, 0.36) 50%,
-    rgba(246, 224, 146, 0.08) 60%,
+    rgba(255, 250, 232, 0.1) 40%,
+    rgba(255, 250, 232, 0.44) 50%,
+    rgba(255, 250, 232, 0.1) 60%,
     transparent 72%
   );
   background-size: 300% 100%;
@@ -402,9 +404,9 @@
   transform: translate(-50%, -50%) scale(0);
   background: radial-gradient(
     circle,
-    rgba(201, 162, 39, 0.52) 0%,
-    rgba(201, 162, 39, 0.24) 45%,
-    rgba(201, 162, 39, 0) 72%
+    rgba(255, 248, 220, 0.5) 0%,
+    rgba(255, 248, 220, 0.22) 45%,
+    rgba(255, 248, 220, 0) 72%
   );
 }
 
@@ -429,7 +431,7 @@
   z-index: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 14px rgba(27, 94, 99, 0.24));
+  filter: drop-shadow(0 6px 14px rgba(138, 106, 12, 0.24));
   pointer-events: none;
   transition: filter 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -437,7 +439,7 @@
 .polka-header__cta-plaque path {
   transition:
     stroke 380ms cubic-bezier(0.22, 1, 0.36, 1),
-    fill 130ms cubic-bezier(0.22, 1, 0.36, 1);
+    fill 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .polka-header__cta-label {
@@ -468,6 +470,11 @@
   transform: translate(-50%, -2px);
 }
 
+.polka-header__cta:hover,
+.polka-header__cta:focus-visible {
+  color: var(--surface-white);
+}
+
 .polka-header__cta:hover::after,
 .polka-header__cta:focus-visible::after {
   animation: polka-cta-shimmer 750ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
@@ -476,13 +483,14 @@
 .polka-header__cta:hover .polka-header__cta-plaque,
 .polka-header__cta:focus-visible .polka-header__cta-plaque {
   filter:
-    drop-shadow(0 10px 20px rgba(27, 94, 99, 0.3))
-    drop-shadow(0 2px 6px rgba(201, 162, 39, 0.2));
+    drop-shadow(0 10px 20px rgba(138, 106, 12, 0.34))
+    drop-shadow(0 2px 6px rgba(201, 162, 39, 0.22));
 }
 
 .polka-header__cta:hover .polka-header__cta-plaque path,
 .polka-header__cta:focus-visible .polka-header__cta-plaque path {
-  stroke: #e2be47;
+  fill: var(--gold-deep);
+  stroke: var(--gold);
 }
 
 .polka-header__cta:hover .polka-header__cta-arrow,
@@ -495,14 +503,20 @@
   outline-offset: 4px;
 }
 
+.polka-header__cta--active {
+  color: var(--surface-white);
+}
+
 .polka-header__cta--active .polka-header__cta-plaque path {
-  stroke: #e2be47;
+  fill: var(--gold-deep);
+  stroke: var(--gold);
 }
 
 /* Tactile click / press feedback (120–170ms) */
 .polka-header__cta-wrap--pressed .polka-header__cta,
 .polka-header__cta-wrap:hover .polka-header__cta:active,
 .polka-header__cta-wrap:focus-within .polka-header__cta:active {
+  color: var(--surface-white);
   transform: translateY(1.5px);
   transition-duration: 120ms;
 }
@@ -515,13 +529,15 @@
 
 .polka-header__cta-wrap--pressed .polka-header__cta-plaque,
 .polka-header__cta:active .polka-header__cta-plaque {
-  filter: drop-shadow(0 2px 6px rgba(27, 94, 99, 0.24));
+  filter: drop-shadow(0 2px 6px rgba(138, 106, 12, 0.28));
   transition-duration: 120ms;
 }
 
 .polka-header__cta-wrap--pressed .polka-header__cta-plaque path,
 .polka-header__cta:active .polka-header__cta-plaque path {
-  fill: var(--teal-hover);
+  fill: #735709;
+  stroke: var(--gold);
+  transition-duration: 130ms;
 }
 
 .polka-header__cta-wrap--pressed .polka-header__cta-arrow,
@@ -805,13 +821,32 @@
   width: 212px;
   height: 56px;
   text-decoration: none;
-  color: var(--surface-white);
+  color: var(--ink);
   border-radius: 999px;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polka-header__mobile-cta:hover,
+.polka-header__mobile-cta:focus-visible,
+.polka-header__mobile-cta:active {
+  color: var(--surface-white);
+}
+
+.polka-header__mobile-cta:hover .polka-header__cta-plaque path,
+.polka-header__mobile-cta:focus-visible .polka-header__cta-plaque path {
+  fill: var(--gold-deep);
+  stroke: var(--gold);
 }
 
 .polka-header__mobile-cta:active {
   transform: translateY(1.5px);
+}
+
+.polka-header__mobile-cta:active .polka-header__cta-plaque path {
+  fill: #735709;
+  stroke: var(--gold);
 }
 
 .polka-header__mobile-cta:focus:not(:focus-visible) {
@@ -823,8 +858,13 @@
   outline-offset: 4px;
 }
 
+.polka-header__mobile-cta--active {
+  color: var(--surface-white);
+}
+
 .polka-header__mobile-cta--active .polka-header__cta-plaque path {
-  stroke: #e2be47;
+  fill: var(--gold-deep);
+  stroke: var(--gold);
 }
 
 /* Compact desktop tuning (fits strictly on one row down to 1025px) */
