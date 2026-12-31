@@ -695,7 +695,7 @@ function PhilosophySection() {
                   <path
                     d="M4 7.5C28 3 60 3 84 7.5"
                     stroke="var(--gold)"
-                    strokeWidth="2.4"
+                    strokeWidth="3.8"
                     strokeLinecap="round"
                   />
                 </svg>
