@@ -1,0 +1,157 @@
+/* =========================================================================
+   FINAL HOMEPAGE CTA SECTION — LUXURY GIFT INVITATION
+   Full-width cream silk gifting flat-lay framing the reusable InvitationPanel
+   ========================================================================= */
+.invitation-cta {
+  --cta-bg: #faf3ea;
+  --cta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  padding: clamp(92px, 9.5vw, 138px) clamp(20px, 5vw, 72px)
+    clamp(88px, 8.8vw, 128px);
+  background: var(--cta-bg);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.invitation-cta *,
+.invitation-cta *::before,
+.invitation-cta *::after {
+  box-sizing: border-box;
+}
+
+/* Framing flat-lay backdrop with soft top/bottom cream edge transitions */
+.invitation-cta__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 800ms ease-out;
+}
+
+.invitation-cta__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--cta-bg) 0%,
+    rgba(250, 243, 234, 0.25) 11%,
+    transparent 24%,
+    transparent 80%,
+    rgba(250, 243, 234, 0.3) 92%,
+    var(--cta-bg) 100%
+  );
+}
+
+.invitation-cta__bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.invitation-cta__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Gentle one-time scroll-in fade-and-rise (no continuous motion) */
+.invitation-cta__panel {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 680ms var(--cta-ease),
+    transform 680ms var(--cta-ease);
+}
+
+.invitation-cta--visible .invitation-cta__backdrop {
+  opacity: 1;
+}
+
+.invitation-cta--visible .invitation-cta__panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================================
+   TABLET (<= 1024px)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .invitation-cta {
+    padding: 78px clamp(20px, 4.5vw, 48px) 76px;
+  }
+
+  .invitation-cta__backdrop::after {
+    background:
+      radial-gradient(
+        ellipse 68% 64% at 50% 50%,
+        rgba(250, 243, 234, 0.38) 0%,
+        transparent 72%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--cta-bg) 0%,
+        transparent 18%,
+        transparent 84%,
+        var(--cta-bg) 100%
+      );
+  }
+}
+
+/* =========================================================================
+   MOBILE (<= 640px): Vertically balanced invitation card
+   ========================================================================= */
+@media (max-width: 640px) {
+  .invitation-cta {
+    padding: 68px 18px 66px;
+  }
+
+  .invitation-cta__bg-img {
+    object-position: 18% center;
+  }
+
+  .invitation-cta__backdrop::after {
+    background:
+      radial-gradient(
+        ellipse 76% 62% at 50% 50%,
+        rgba(250, 243, 234, 0.56) 0%,
+        rgba(250, 243, 234, 0.24) 68%,
+        rgba(250, 243, 234, 0.14) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--cta-bg) 0%,
+        rgba(250, 243, 234, 0.2) 10%,
+        transparent 22%,
+        transparent 82%,
+        var(--cta-bg) 100%
+      );
+  }
+}
+
+@media (max-width: 380px) {
+  .invitation-cta {
+    padding: 58px 14px 56px;
+  }
+}
+
+/* =========================================================================
+   REDUCED MOTION
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .invitation-cta__backdrop,
+  .invitation-cta__panel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
