@@ -778,9 +778,10 @@
 }
 
 .categories__icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 14px;
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 2px;
   color: var(--gold);
   flex-shrink: 0;
 }
@@ -920,9 +921,9 @@
   }
 
   .categories__icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 10px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 2px;
   }
 
   .categories__cta .polka-btn {
