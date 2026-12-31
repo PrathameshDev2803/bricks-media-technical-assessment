@@ -1223,14 +1223,14 @@
   flex-direction: column;
   min-width: 0;
   border-radius: 220px 220px 56px 56px;
-  border: 1px solid var(--line);
+  border: none;
   background: var(--bg);
-  box-shadow: 0 8px 24px rgba(91, 80, 68, 0.05);
+  box-shadow:
+    0 10px 28px rgba(201, 162, 39, 0.14),
+    0 2px 8px rgba(138, 106, 12, 0.08);
   overflow: hidden;
   isolation: isolate;
-  transition:
-    border-color 360ms var(--ease),
-    box-shadow 360ms var(--ease);
+  transition: box-shadow 360ms var(--ease);
 }
 
 .philosophy__card-media {
@@ -1294,7 +1294,11 @@
   align-items: center;
   padding: 2px clamp(18px, 2.2vw, 26px) clamp(16px, 1.9vw, 22px);
   background: var(--bg);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-top: none;
+  border-radius: 0 0 56px 56px;
   text-align: center;
+  transition: border-color 360ms var(--ease);
 }
 
 .philosophy__card-title {
@@ -1329,8 +1333,13 @@
 /* Restrained informational hover (no clickability, no arrows) */
 @media (hover: hover) and (pointer: fine) {
   .philosophy__card:hover {
+    box-shadow:
+      0 14px 34px rgba(201, 162, 39, 0.22),
+      0 4px 12px rgba(138, 106, 12, 0.1);
+  }
+
+  .philosophy__card:hover .philosophy__card-body {
     border-color: var(--gold);
-    box-shadow: 0 12px 28px rgba(91, 80, 68, 0.08);
   }
 
   .philosophy__card:hover .philosophy__card-img {
@@ -1424,6 +1433,7 @@
 
   .philosophy__card-body {
     padding: 2px 20px 20px;
+    border-radius: 0 0 46px 46px;
   }
 
   .philosophy__card-title {
