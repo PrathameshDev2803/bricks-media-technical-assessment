@@ -281,32 +281,9 @@
   box-shadow: none;
 }
 
-/* Subtle left-only cream feather blends silk fold edge into #FAF3EA without touching the box lid */
+/* Photo left edge is pre-feathered cleanly into #FAF3EA; no overlay veil needed */
 .hero__media::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -16%;
-  right: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 38% 58% at 0% 66%,
-      var(--bg) 0%,
-      rgba(250, 243, 234, 0.9) 34%,
-      rgba(250, 243, 234, 0.42) 66%,
-      rgba(250, 243, 234, 0) 100%
-    ),
-    linear-gradient(
-      to right,
-      var(--bg) 0%,
-      rgba(250, 243, 234, 0.88) 8%,
-      rgba(250, 243, 234, 0.45) 18%,
-      rgba(250, 243, 234, 0.12) 26%,
-      rgba(250, 243, 234, 0) 34%
-    );
+  display: none;
 }
 
 .hero__image {
@@ -320,29 +297,10 @@
   object-fit: cover;
   object-position: 95% 92%;
   box-shadow: none;
-  /* Image background already matches #FAF3EA; keep natural silk brightness */
-  filter: saturate(1.06);
-  /* Wide curved left-only feather dissolves silk horizon before the gifts; lid stays crisp */
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.08) 8%,
-    rgba(0, 0, 0, 0.42) 17%,
-    rgba(0, 0, 0, 0.82) 24%,
-    #000 30%,
-    #000 100%
-  );
-  -webkit-mask-composite: source-over;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.08) 8%,
-    rgba(0, 0, 0, 0.42) 17%,
-    rgba(0, 0, 0, 0.82) 24%,
-    #000 30%,
-    #000 100%
-  );
-  mask-composite: add;
+  /* Keep exact #FAF3EA cream without filter shifts so no rectangular edge appears on ultrawide screens */
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 /* Landscape tablet / compact desktop (matches 1024px hamburger header height) */
