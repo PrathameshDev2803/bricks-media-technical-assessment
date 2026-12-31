@@ -100,7 +100,7 @@ const GIFTING_CATEGORIES = [
     description: 'Celebrate meaningful moments all year round.',
     image: festiveImg,
     alt: 'Floral gift box with cream satin ribbon beside a glowing brass diya, saffron laddoos, and marigold petals',
-    imagePosition: 'center center',
+    imagePosition: '88% center',
     Icon: LotusIcon,
   },
   {
@@ -109,7 +109,7 @@ const GIFTING_CATEGORIES = [
     description: 'Thoughtful gifts to appreciate and inspire.',
     image: corporateImg,
     alt: 'Deep teal luxury corporate gift hamper with cream tumbler, amber honey and nut jars, and linen pouch',
-    imagePosition: 'center center',
+    imagePosition: '92% center',
     Icon: BriefcaseIcon,
   },
   {
@@ -118,7 +118,7 @@ const GIFTING_CATEGORIES = [
     description: "Curated gifting for life's big and beautiful moments.",
     image: weddingsImg,
     alt: 'Blush floral drawstring potli bag with silk tassels beside a matching octagonal wedding favour box on a brass tray',
-    imagePosition: 'center center',
+    imagePosition: '78% center',
     Icon: RingsIcon,
   },
   {
@@ -127,7 +127,7 @@ const GIFTING_CATEGORIES = [
     description: 'Custom, brand-aligned gifts for every need.',
     image: heroHamperImg,
     alt: 'Custom open botanical gift hamper with lavender candle, tea tin, cotton pouch, stationery boxes, and pink hydrangeas',
-    imagePosition: '76% 68%',
+    imagePosition: '96% 70%',
     Icon: GiftBoxIcon,
   },
 ]
@@ -411,7 +411,9 @@ function CategoriesSection() {
                     height="560"
                     loading="lazy"
                     style={{ objectPosition: imagePosition }}
-                    className="categories__card-img"
+                    className={`categories__card-img${
+                      id === 'bespoke' ? ' categories__card-img--bespoke' : ''
+                    }`}
                   />
                   <CardWaveVertical />
                   <CardWaveHorizontal />

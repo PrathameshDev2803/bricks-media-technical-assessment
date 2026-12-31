@@ -710,6 +710,13 @@
   transition: transform 380ms var(--ease);
 }
 
+/* Trim empty left cream wall in hamper photo so box & flowers sit cleanly left of wave */
+.categories__card-img--bespoke {
+  width: 116%;
+  max-width: none;
+  margin-left: -16%;
+}
+
 /* Organic wavy curved divider with thin gold accent */
 .categories__wave {
   position: absolute;
@@ -893,6 +900,11 @@
   .categories__card-media {
     aspect-ratio: 3 / 2;
     min-height: 0;
+  }
+
+  .categories__card-img--bespoke {
+    width: 100%;
+    margin-left: 0;
   }
 
   .categories__wave--desktop {
