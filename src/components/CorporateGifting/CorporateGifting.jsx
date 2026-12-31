@@ -179,22 +179,133 @@ function SectionDecor() {
         className="corporate-gifting__petals corporate-gifting__petals--right"
       />
 
-      {/* Flowing gold ribbon-like line along the bottom */}
+      {/* Flowing champagne ribbon tail transitioning into golden line across bottom */}
       <svg
         className="corporate-gifting__ribbon"
-        viewBox="0 0 1440 90"
+        viewBox="0 0 1440 120"
         preserveAspectRatio="none"
         fill="none"
         focusable="false"
       >
+        <defs>
+          <linearGradient
+            id="cg-ribbon-fade"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="0"
+          >
+            <stop offset="0%" stopColor="#e6d2b0" stopOpacity="0" />
+            <stop offset="16%" stopColor="#e6d2b0" stopOpacity="0.92" />
+            <stop offset="28%" stopColor="#c9a227" stopOpacity="0.88" />
+            <stop offset="82%" stopColor="#c9a227" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#e3d2ae" stopOpacity="0.25" />
+          </linearGradient>
+          <linearGradient
+            id="cg-ribbon-tail"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="0.4"
+          >
+            <stop offset="0%" stopColor="#e8d6b8" stopOpacity="0.95" />
+            <stop offset="65%" stopColor="#dcc193" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft silk tail emerging from beneath the left hamper photo */}
         <path
-          d="M-20 56C160 18 320 82 510 58c190-24 310-62 500-22 160 34 310 38 450-10"
-          stroke="var(--cg-gold)"
-          strokeWidth="1.15"
+          d="M196 14C268 48 342 84 446 92c46 4 86-6 122-18-38 22-86 34-142 28-92-10-168-42-246-72Z"
+          fill="url(#cg-ribbon-tail)"
+        />
+
+        {/* Continuous sweeping golden ribbon line through center to right */}
+        <path
+          d="M180 18C276 62 384 102 522 92c138-10 232-56 382-36 132 18 242 46 392 14 58-12 108-22 154-18"
+          stroke="url(#cg-ribbon-fade)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+
+        {/* Delicate companion shimmer hairline near center-right */}
+        <path
+          d="M490 98c112-8 202-46 340-34 118 10 226 42 362 20"
+          stroke="#c9a227"
+          strokeWidth="0.75"
+          strokeOpacity="0.32"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
+
+      {/* Bottom-right champagne bow & tilted gift tag */}
+      <div className="corporate-gifting__tag-wrap">
+        <svg
+          className="corporate-gifting__bow"
+          viewBox="0 0 160 66"
+          fill="none"
+          focusable="false"
+        >
+          <path
+            d="M80 34C56 8 24 6 12 24c-8 12 10 26 42 20 12-2 20-6 26-10Z"
+            fill="#ead7b7"
+            stroke="#c9a227"
+            strokeWidth="1"
+            strokeOpacity="0.55"
+          />
+          <path
+            d="M80 34C104 8 136 6 148 24c8 12-10 26-42 20-12-2-20-6-26-10Z"
+            fill="#e3cca4"
+            stroke="#c9a227"
+            strokeWidth="1"
+            strokeOpacity="0.55"
+          />
+          <path
+            d="M72 38C56 48 40 56 26 62M88 38c16 10 32 18 46 24"
+            stroke="#c9a227"
+            strokeWidth="1.15"
+            strokeOpacity="0.5"
+            strokeLinecap="round"
+          />
+          <ellipse
+            cx="80"
+            cy="34"
+            rx="10"
+            ry="7.5"
+            fill="#dfc394"
+            stroke="#c9a227"
+            strokeWidth="1"
+            strokeOpacity="0.65"
+          />
+        </svg>
+
+        <div className="corporate-gifting__tag">
+          <span className="corporate-gifting__tag-hole" />
+          <span className="corporate-gifting__tag-text">
+            For Your
+            <br />
+            Team, Clients
+            <br />
+            &amp; Occasions
+          </span>
+          <svg
+            className="corporate-gifting__tag-lotus"
+            viewBox="0 0 24 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            focusable="false"
+          >
+            <path d="M12 2c-2 3-2.6 5.4-2.6 7.4 0 2 1.2 3.2 2.6 3.2s2.6-1.2 2.6-3.2C14.6 7.4 14 5 12 2Z" />
+            <path d="M9.4 9.6C7 9 5 7 4.4 4.2c2.8 0 4.8 1.4 6 3.4" />
+            <path d="M14.6 9.6C17 9 19 7 19.6 4.2c-2.8 0-4.8 1.4-6 3.4" />
+          </svg>
+        </div>
+      </div>
     </div>
   )
 }
