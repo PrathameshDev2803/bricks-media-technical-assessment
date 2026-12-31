@@ -157,47 +157,23 @@
 }
 
 /* =========================================================================
-   VARIANT 2: SECONDARY (Transparent cream + left-to-right gold fill on hover)
+   VARIANT 2: SECONDARY (Transparent cream + subtle champagne-gold hover)
    ========================================================================= */
 .polka-btn--secondary {
   background: transparent;
   border-width: 2px;
   border-color: var(--btn-ink);
   color: var(--btn-ink);
-}
-
-/* Flat #C9A227 gold fill sliding smoothly from left to right on hover */
-.polka-btn--secondary::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--btn-gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 380ms var(--btn-ease);
+  transition-duration: 340ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .polka-btn--secondary:hover:not(.polka-btn--disabled) {
-    color: var(--btn-white);
+    background: #f1e5c9;
+    color: var(--btn-ink);
     border-color: var(--btn-gold);
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(201, 162, 39, 0.2);
-  }
-
-  .polka-btn--secondary:hover:not(.polka-btn--disabled)::before {
-    transform: scaleX(1);
-  }
-
-  .polka-btn--secondary:hover:not(.polka-btn--disabled) .polka-btn__ripple {
-    background: radial-gradient(
-      circle,
-      rgba(138, 106, 12, 0.26) 0%,
-      rgba(138, 106, 12, 0.12) 58%,
-      transparent 100%
-    );
+    box-shadow: 0 8px 18px rgba(138, 106, 12, 0.14);
   }
 
   .polka-btn--secondary:hover:not(.polka-btn--disabled) .polka-btn__arrow {
@@ -237,8 +213,7 @@
 @media (prefers-reduced-motion: reduce) {
   .polka-btn,
   .polka-btn__arrow,
-  .polka-btn--primary::after,
-  .polka-btn--secondary::before {
+  .polka-btn--primary::after {
     transition: none;
   }
 
