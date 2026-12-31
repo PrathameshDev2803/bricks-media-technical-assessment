@@ -74,7 +74,7 @@ function Home() {
                     <path
                       d="M4 15C56 5 128 3 206 11"
                       stroke="var(--gold)"
-                      strokeWidth="2.1"
+                      strokeWidth="3.8"
                       strokeLinecap="round"
                     />
                   </svg>
