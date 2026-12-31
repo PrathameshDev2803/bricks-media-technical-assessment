@@ -177,28 +177,15 @@
   aspect-ratio: 4 / 4.55;
 }
 
-/* Tall editorial gold arch-gate frame (open bottom so plinth emerges cleanly) */
+/* Organic, slightly asymmetric gold arch framing the doorway gate */
 .corporate-gifting__ring {
   position: absolute;
-  inset: -14px -14px 8%;
-  border-radius: 999px 999px 0 0;
-  border: 1.5px solid var(--cg-gold);
-  border-bottom: none;
-  opacity: 0.88;
+  inset: -20px -22px 2%;
+  width: calc(100% + 44px);
+  height: calc(100% + 18px);
   pointer-events: none;
-  z-index: 0;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 72%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 72%,
-    transparent 100%
-  );
+  z-index: 2;
+  display: block;
 }
 
 .corporate-gifting__photo-wrap {
@@ -543,7 +530,9 @@
   }
 
   .corporate-gifting__ring {
-    inset: -10px -10px 8%;
+    inset: -14px -16px 2%;
+    width: calc(100% + 32px);
+    height: calc(100% + 12px);
   }
 
   .corporate-gifting__badge {
