@@ -19,22 +19,7 @@ function HeroDecor() {
         <path
           d="M-12 162C46 92 128 52 214 68c84 16 146 66 238 66 42 0 78-10 108-26"
           stroke="var(--gold)"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Delicate curved gold line arching gently above the hero image */}
-      <svg
-        className="hero__curve hero__curve--top-right"
-        viewBox="0 0 520 220"
-        fill="none"
-        focusable="false"
-      >
-        <path
-          d="M12 198C78 72 204 12 346 28c64 7 120 34 164 74"
-          stroke="var(--gold)"
-          strokeWidth="1.25"
+          strokeWidth="1"
           strokeLinecap="round"
         />
       </svg>
@@ -47,6 +32,22 @@ function Home() {
     <main className="home">
       <section className="hero" aria-labelledby="hero-heading">
         <HeroDecor />
+
+        {/* Delicate curved gold line arching gently above the hero image */}
+        <svg
+          className="hero__curve hero__curve--top-right"
+          viewBox="0 0 520 220"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 198C78 72 204 12 346 28c64 7 120 34 164 74"
+            stroke="var(--gold)"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+        </svg>
 
         <div className="hero__inner">
           <div className="hero__content">
@@ -73,7 +74,7 @@ function Home() {
                     <path
                       d="M4 15C56 5 128 3 206 11"
                       stroke="var(--gold)"
-                      strokeWidth="3.2"
+                      strokeWidth="2.1"
                       strokeLinecap="round"
                     />
                   </svg>
