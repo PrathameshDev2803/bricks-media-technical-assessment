@@ -256,7 +256,7 @@
 
 .hero__btn--secondary {
   background: transparent;
-  border: 1.5px solid var(--ink);
+  border: 2px solid var(--ink);
   color: var(--ink);
 }
 
