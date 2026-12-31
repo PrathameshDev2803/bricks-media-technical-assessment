@@ -1402,14 +1402,14 @@
   }
 }
 
-/* Mobile: vertical stack of full-width arched cards, safe down to 320px */
+/* Mobile: vertical stack of wide-arched cards, safe down to 320px */
 @media (max-width: 640px) {
   .philosophy {
-    padding: 48px 18px 56px;
+    padding: 48px 20px 56px;
   }
 
   .philosophy__intro {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
   }
 
   .philosophy__eyebrow {
@@ -1424,69 +1424,106 @@
   }
 
   .philosophy__title {
-    font-size: clamp(1.66rem, 7.2vw, 2.3rem);
+    font-size: clamp(1.75rem, 7.6vw, 2.35rem);
+    line-height: 1.14;
+    margin-bottom: 16px;
     white-space: normal;
   }
 
   .philosophy__copy {
-    max-width: 38ch;
-    font-size: 0.92rem;
-    line-height: 1.54;
+    max-width: 36ch;
+    font-size: 0.94rem;
+    line-height: 1.56;
   }
 
   .philosophy__grid {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 380px;
+    max-width: 420px;
     margin: 0 auto;
-    gap: 24px;
-    grid-auto-rows: auto;
+    gap: 26px;
+    grid-auto-rows: 1fr;
   }
 
   .philosophy__card {
-    border-radius: 200px 200px 46px 46px;
+    border-radius: 150px 150px 42px 42px;
+    box-shadow:
+      0 8px 22px rgba(201, 162, 39, 0.12),
+      0 2px 6px rgba(138, 106, 12, 0.06);
+  }
+
+  .philosophy__card-media {
+    aspect-ratio: 16 / 10;
   }
 
   .philosophy__card-wave {
-    height: 64px;
+    height: 54px;
   }
 
   .philosophy__icon-wrap {
-    bottom: 8px;
+    bottom: 6px;
   }
 
   .philosophy__icon-wrap .categories__icon,
   .philosophy__icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 
   .philosophy__card-body {
-    padding: 2px 20px 20px;
-    border-radius: 0 0 46px 46px;
+    padding: 2px 22px 18px;
+    border-color: rgba(201, 162, 39, 0.52);
+    border-radius: 0 0 42px 42px;
   }
 
   .philosophy__card-title {
-    font-size: 1.48rem;
+    font-size: clamp(1.32rem, 5.2vw, 1.52rem);
+    margin-bottom: 6px;
   }
 
   .philosophy__card-desc {
-    font-size: 0.92rem;
     max-width: 30ch;
+    margin-bottom: 14px;
+    font-size: clamp(0.86rem, 3.4vw, 0.92rem);
+    line-height: 1.46;
+  }
+
+  .philosophy__card-dash {
+    width: 72px;
   }
 
   .philosophy__sprig--top-left,
   .philosophy__sprig--top-right {
-    width: 72px;
-    opacity: 0.56;
+    width: 70px;
+    opacity: 0.54;
   }
 
   .philosophy__petals {
-    width: 76px;
-    opacity: 0.58;
+    width: 74px;
+    opacity: 0.56;
   }
 
   .philosophy__purple {
-    width: 96px;
+    width: 92px;
+  }
+}
+
+/* Very narrow phones (320px–360px safe) */
+@media (max-width: 360px) {
+  .philosophy {
+    padding: 44px 16px 52px;
+  }
+
+  .philosophy__card {
+    border-radius: 120px 120px 36px 36px;
+  }
+
+  .philosophy__card-wave {
+    height: 48px;
+  }
+
+  .philosophy__card-body {
+    padding: 2px 16px 16px;
+    border-radius: 0 0 36px 36px;
   }
 }
 
