@@ -73,62 +73,6 @@ function HeroBackground() {
         />
       </svg>
 
-      {/* Flowing golden satin ribbon sweeping gracefully across the bottom-left */}
-      <svg
-        className="our-story-hero__ribbon"
-        viewBox="0 0 680 180"
-        fill="none"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient id="osh-ribbon-body" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#8A6A0C" />
-            <stop offset="18%" stopColor="#C9A227" />
-            <stop offset="38%" stopColor="#EBD27C" />
-            <stop offset="56%" stopColor="#C9A227" />
-            <stop offset="76%" stopColor="#F0DB8E" />
-            <stop offset="92%" stopColor="#B88E1A" />
-            <stop offset="100%" stopColor="#8A6A0C" />
-          </linearGradient>
-          <linearGradient id="osh-ribbon-under" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#725608" />
-            <stop offset="52%" stopColor="#A68018" />
-            <stop offset="100%" stopColor="#7C5E09" />
-          </linearGradient>
-          <linearGradient id="osh-ribbon-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FFF6D6" stopOpacity="0" />
-            <stop offset="35%" stopColor="#FFF6D6" stopOpacity="0.65" />
-            <stop offset="68%" stopColor="#FFF6D6" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#FFF6D6" stopOpacity="0" />
-          </linearGradient>
-          <filter id="osh-ribbon-shadow" x="-8%" y="-28%" width="116%" height="175%">
-            <feDropShadow dx="0" dy="7" stdDeviation="6" floodColor="#5B5044" floodOpacity="0.16" />
-          </filter>
-        </defs>
-
-        <g filter="url(#osh-ribbon-shadow)">
-          {/* Single delicate undulating gold satin ribbon hugging the bottom edge */}
-          <path
-            d="M0 184C62 126 148 106 244 120c82 12 154 24 234 2 48-13 94-12 146 14 20 10 38 26 56 48h-44c-16-18-32-30-50-38-44-18-84-16-126-4-84 24-162 12-242 0-76-12-136 2-182 42H0Z"
-            fill="url(#osh-ribbon-body)"
-          />
-          {/* Subtle darker satin twist crease along the dip */}
-          <path
-            d="M244 120c82 12 154 24 234 2-18 12-40 20-66 24-60 9-116 0-168-8-14-2-28-4-42-5 14-5 28-10 42-13Z"
-            fill="url(#osh-ribbon-under)"
-            opacity="0.34"
-          />
-          {/* Delicate satin specular highlight gliding along the upper curve */}
-          <path
-            d="M24 168C86 126 164 114 248 126c80 12 152 24 230 2 44-12 88-11 138 13"
-            stroke="url(#osh-ribbon-sheen)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            opacity="0.72"
-          />
-        </g>
-      </svg>
-
       {/* Subtle gold botanical hairline behind top-left of collage */}
       <svg
         className="our-story-hero__line-accent"
