@@ -1,0 +1,252 @@
+/* =========================================================================
+   POLKA COLLECTIVE — UNIVERSAL SCROLL ANIMATION SYSTEM
+   Elegant Editorial + Creative Gifting Studio
+   GPU-composited transform, opacity, and clip-path transitions only.
+   ========================================================================= */
+
+:root {
+  --reveal-duration: 600ms;
+  --reveal-distance: 30px;
+  --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   BASE REVEAL ELEMENT
+   ========================================================================= */
+.polka-reveal {
+  --_distance: var(--reveal-distance, 30px);
+  --_duration: var(--reveal-duration, 600ms);
+  --_delay: 0ms;
+
+  opacity: 0;
+  transition:
+    opacity var(--_duration) var(--reveal-easing) var(--_delay),
+    transform var(--_duration) var(--reveal-easing) var(--_delay);
+  will-change: opacity, transform;
+}
+
+.polka-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Variant initial transforms */
+.polka-reveal--fade-up:not(.is-visible) {
+  transform: translate3d(0, var(--_distance), 0);
+}
+
+.polka-reveal--fade-down:not(.is-visible) {
+  transform: translate3d(0, calc(var(--_distance) * -1), 0);
+}
+
+.polka-reveal--fade-left:not(.is-visible) {
+  transform: translate3d(var(--_distance), 0, 0);
+}
+
+.polka-reveal--fade-right:not(.is-visible) {
+  transform: translate3d(calc(var(--_distance) * -1), 0, 0);
+}
+
+.polka-reveal--fade:not(.is-visible) {
+  transform: none;
+}
+
+.polka-reveal--zoom-in:not(.is-visible) {
+  transform: scale(0.92);
+}
+
+.polka-reveal--zoom-out:not(.is-visible) {
+  transform: scale(1.06);
+}
+
+/* =========================================================================
+   STAGGER GROUP (single observer on container, sequenced child delays)
+   ========================================================================= */
+.polka-stagger {
+  --_stagger-step: 120ms;
+  --_stagger-base-delay: 0ms;
+  --_duration: var(--reveal-duration, 600ms);
+  --_distance: var(--reveal-distance, 30px);
+}
+
+.polka-stagger__item {
+  opacity: 0;
+  transition:
+    opacity var(--_duration) var(--reveal-easing)
+      calc(var(--_stagger-base-delay) + var(--stagger-index, 0) * var(--_stagger-step)),
+    transform var(--_duration) var(--reveal-easing)
+      calc(var(--_stagger-base-delay) + var(--stagger-index, 0) * var(--_stagger-step));
+  will-change: opacity, transform;
+}
+
+.polka-stagger.is-visible .polka-stagger__item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Variant initial transforms on stagger items */
+.polka-stagger--fade-up:not(.is-visible) .polka-stagger__item {
+  transform: translate3d(0, var(--_distance), 0);
+}
+
+.polka-stagger--fade-down:not(.is-visible) .polka-stagger__item {
+  transform: translate3d(0, calc(var(--_distance) * -1), 0);
+}
+
+.polka-stagger--fade-left:not(.is-visible) .polka-stagger__item {
+  transform: translate3d(var(--_distance), 0, 0);
+}
+
+.polka-stagger--fade-right:not(.is-visible) .polka-stagger__item {
+  transform: translate3d(calc(var(--_distance) * -1), 0, 0);
+}
+
+.polka-stagger--fade:not(.is-visible) .polka-stagger__item {
+  transform: none;
+}
+
+.polka-stagger--zoom-in:not(.is-visible) .polka-stagger__item {
+  transform: scale(0.92);
+}
+
+.polka-stagger--zoom-out:not(.is-visible) .polka-stagger__item {
+  transform: scale(1.06);
+}
+
+/* =========================================================================
+   IMAGE REVEAL (clipping mask + gentle settle scale, zero layout shift)
+   The outer wrapper stays unclipped so IntersectionObserver always measures
+   the real layout box; the inner mask animates clip-path smoothly.
+   ========================================================================= */
+.polka-image-reveal {
+  --_duration: 900ms;
+  --_delay: 0ms;
+  --_scale: 1.08;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.polka-image-reveal__mask {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: clip-path var(--_duration) var(--reveal-easing) var(--_delay);
+  will-change: clip-path;
+}
+
+.polka-image-reveal__mask > img,
+.polka-image-reveal__mask > picture > img {
+  display: block;
+  width: 100%;
+  transition:
+    transform var(--_duration) var(--reveal-easing) var(--_delay),
+    opacity var(--_duration) var(--reveal-easing) var(--_delay);
+  will-change: transform, opacity;
+}
+
+.polka-image-reveal--up:not(.is-visible) .polka-image-reveal__mask {
+  clip-path: inset(100% 0 0 0);
+}
+
+.polka-image-reveal--down:not(.is-visible) .polka-image-reveal__mask {
+  clip-path: inset(0 0 100% 0);
+}
+
+.polka-image-reveal--left:not(.is-visible) .polka-image-reveal__mask {
+  clip-path: inset(0 0 0 100%);
+}
+
+.polka-image-reveal--right:not(.is-visible) .polka-image-reveal__mask {
+  clip-path: inset(0 100% 0 0);
+}
+
+.polka-image-reveal:not(.is-visible) .polka-image-reveal__mask > img,
+.polka-image-reveal:not(.is-visible) .polka-image-reveal__mask > picture > img {
+  transform: scale(var(--_scale));
+  opacity: 0.72;
+}
+
+.polka-image-reveal.is-visible .polka-image-reveal__mask {
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+.polka-image-reveal.is-visible .polka-image-reveal__mask > img,
+.polka-image-reveal.is-visible .polka-image-reveal__mask > picture > img {
+  transform: scale(1);
+  opacity: 1;
+  will-change: auto;
+}
+
+/* =========================================================================
+   PARALLAX IMAGE (subtle GPU translate inside overflow-hidden frame)
+   ========================================================================= */
+.polka-parallax {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.polka-parallax__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, var(--parallax-offset, 0px), 0) scale(1.1);
+  will-change: transform;
+}
+
+/* =========================================================================
+   RESPONSIVE REFINEMENT — CALMER, FASTER MOTION ON TABLET & MOBILE
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .polka-reveal,
+  .polka-stagger {
+    --_distance: calc(var(--reveal-distance, 30px) * 0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  .polka-parallax__img {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .polka-reveal,
+  .polka-stagger {
+    --_distance: 18px;
+  }
+
+  .polka-stagger {
+    --_stagger-step: 75ms;
+  }
+}
+
+/* =========================================================================
+   ACCESSIBILITY — RESPECT PREFERS-REDUCED-MOTION
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .polka-reveal,
+  .polka-reveal.is-visible,
+  .polka-stagger__item,
+  .polka-stagger.is-visible .polka-stagger__item,
+  .polka-image-reveal,
+  .polka-image-reveal.is-visible,
+  .polka-image-reveal__mask,
+  .polka-image-reveal__mask > img,
+  .polka-image-reveal__mask > picture > img,
+  .polka-parallax__img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
