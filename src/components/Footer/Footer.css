@@ -165,7 +165,7 @@
   height: 40px;
   padding: 0;
   border-radius: 50%;
-  border: 1.5px solid var(--ft-gold);
+  border: 2px solid var(--ft-gold);
   background: transparent;
   color: var(--ft-gold);
   cursor: pointer;

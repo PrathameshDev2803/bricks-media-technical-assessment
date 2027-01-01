@@ -17,7 +17,7 @@ function InstagramIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="2.15"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -25,7 +25,7 @@ function InstagramIcon() {
     >
       <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none" />
     </svg>
   )
 }
@@ -36,6 +36,9 @@ function LinkedInIcon() {
       className="polka-footer__social-svg"
       viewBox="0 0 24 24"
       fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="0.35"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
@@ -50,6 +53,9 @@ function PinterestIcon() {
       className="polka-footer__social-svg"
       viewBox="0 0 24 24"
       fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="0.35"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
