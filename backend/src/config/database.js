@@ -12,16 +12,21 @@ export function getPool() {
     throw new Error('DATABASE_URL environment variable is not configured.')
   }
 
-  const isProduction = process.env.NODE_ENV === 'production'
-  const requiresSsl =
-    isProduction && !/localhost|127\.0\.0\.1/i.test(connectionString)
+  const isLocalhost = /localhost|127\.0\.0\.1/i.test(connectionString)
+  const requiresSsl = !isLocalhost
+  const sslConfig = requiresSsl
+    ? {
+        rejectUnauthorized:
+          process.env.DATABASE_SSL_REJECT_UNAUTHORIZED === 'true',
+      }
+    : false
 
   pool = new Pool({
     connectionString,
-    ssl: requiresSsl ? { rejectUnauthorized: true } : false,
+    ssl: sslConfig,
     max: 10,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 10000,
   })
 
   pool.on('error', (error) => {
