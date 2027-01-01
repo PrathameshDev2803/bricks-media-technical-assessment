@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '../Button/Button.jsx'
 import InvitationPanel from '../InvitationPanel/InvitationPanel.jsx'
 import flatlayBgImg from '../../assets/cta-flatlay-bg.webp'
+import flatlayMobileBgImg from '../../assets/cta-flatlay-mobile.webp'
 import './InvitationCTA.css'
 
 function InvitationCTA() {
@@ -39,16 +40,19 @@ function InvitationCTA() {
       className={`invitation-cta${isVisible ? ' invitation-cta--visible' : ''}`}
       aria-labelledby="invitation-cta-heading"
     >
-      {/* Sunlit cream silk & gifting flat-lay framing backdrop */}
+      {/* Sunlit cream silk & gifting flat-lay framing backdrop (responsive art direction) */}
       <div className="invitation-cta__backdrop" aria-hidden="true">
-        <img
-          src={flatlayBgImg}
-          alt=""
-          width="1344"
-          height="756"
-          loading="lazy"
-          className="invitation-cta__bg-img"
-        />
+        <picture className="invitation-cta__picture">
+          <source media="(max-width: 767px)" srcSet={flatlayMobileBgImg} />
+          <img
+            src={flatlayBgImg}
+            alt=""
+            width="1344"
+            height="756"
+            loading="lazy"
+            className="invitation-cta__bg-img"
+          />
+        </picture>
       </div>
 
       <div className="invitation-cta__inner">
