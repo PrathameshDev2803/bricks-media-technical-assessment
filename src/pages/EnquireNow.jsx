@@ -1,12 +1,19 @@
+import { useEffect } from 'react'
+import EnquirySection from '../components/EnquirySection/EnquirySection.jsx'
+
 function EnquireNow() {
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'Enquire Now — Polka Collective'
+    return () => {
+      document.title = previousTitle
+    }
+  }, [])
+
   return (
-    <section>
-      <h1>Let's Create Happier Moments Together</h1>
-      <p>
-        Tell us about your gifting requirements, and our team will help you
-        create something special.
-      </p>
-    </section>
+    <main className="enquire-page">
+      <EnquirySection />
+    </main>
   )
 }
 
