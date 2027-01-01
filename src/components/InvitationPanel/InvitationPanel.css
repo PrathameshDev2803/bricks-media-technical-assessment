@@ -164,8 +164,8 @@
    ========================================================================= */
 .invitation-panel--compact {
   max-width: 720px;
-  min-height: 0;
-  padding: 58px 56px 36px;
+  min-height: 320px;
+  padding: 58px 58px 66px;
 }
 
 .invitation-panel--compact .invitation-panel__frame {
@@ -194,29 +194,29 @@
 }
 
 .invitation-panel--compact .invitation-panel__title-wrap {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .invitation-panel--compact .invitation-panel__title {
   font-size: clamp(1.55rem, 2.35vw, 2.02rem);
-  line-height: 1.14;
+  line-height: 1.15;
 }
 
 .invitation-panel--compact .invitation-panel__underline {
   width: clamp(135px, 34%, 190px);
-  margin-top: 3px;
+  margin-top: 4px;
   margin-left: 0;
 }
 
 .invitation-panel--compact .invitation-panel__description {
   max-width: 50ch;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   font-size: 0.86rem;
-  line-height: 1.5;
+  line-height: 1.52;
 }
 
 .invitation-panel--compact .invitation-panel__actions {
-  gap: 10px 14px;
+  gap: 12px 14px;
 }
 
 /* =========================================================================
@@ -240,7 +240,8 @@
 
   .invitation-panel--compact {
     max-width: 620px;
-    padding: 54px 44px 34px;
+    min-height: 310px;
+    padding: 54px 48px 62px;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
@@ -316,10 +317,11 @@
     width: 100%;
   }
 
-  /* Tighter portrait proportions for compact variant on mobile */
+  /* Tighter portrait proportions for compact variant on mobile, with safe bottom border clearance */
   .invitation-panel--compact {
     max-width: 390px;
-    padding: 58px 28px 38px;
+    min-height: 0;
+    padding: 58px 34px 76px;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
@@ -359,12 +361,16 @@
   }
 
   .invitation-panel--compact {
-    padding: 52px 22px 34px;
+    padding: 54px 26px 70px;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
     top: -14px;
     width: 80px;
+  }
+
+  .invitation-panel--compact .invitation-panel__actions {
+    max-width: 220px;
   }
 
   .invitation-panel__eyebrow {
