@@ -307,16 +307,29 @@
     margin-bottom: 22px;
   }
 
+  .invitation-panel__content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
   .invitation-panel__actions {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    max-width: 100%;
+    max-width: min(88%, 280px);
+    margin: 0 auto;
     gap: 14px;
+    box-sizing: border-box;
   }
 
   .invitation-panel__actions .polka-btn {
     width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    padding-inline: 18px;
   }
 
   /* Compact variant on large mobile (431px–767px): generous curve clearance */
@@ -324,7 +337,7 @@
     width: 90%;
     max-width: 440px;
     min-height: 0;
-    padding: 66px 44px 82px;
+    padding: 66px 44px 86px;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
@@ -375,7 +388,11 @@
   .invitation-panel--compact {
     width: 90%;
     max-width: 400px;
-    padding: 62px 36px 76px;
+    padding: 62px 36px 84px;
+  }
+
+  .invitation-panel--compact .invitation-panel__actions {
+    max-width: 84%;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
@@ -421,7 +438,11 @@
 
   .invitation-panel--compact {
     width: 92%;
-    padding: 54px 30px 72px;
+    padding: 54px 32px 76px;
+  }
+
+  .invitation-panel--compact .invitation-panel__actions {
+    max-width: 86%;
   }
 
   .invitation-panel--compact .invitation-panel__bow {
@@ -460,7 +481,7 @@
 
   .invitation-panel__actions .polka-btn {
     min-height: 46px;
-    padding: 0 18px;
+    padding: 0 14px;
     font-size: 0.85rem;
   }
 }
