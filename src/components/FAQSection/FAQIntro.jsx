@@ -138,8 +138,8 @@ function FAQIntro({ visualSrc = faqHamperImg }) {
           <h2 id="faq-section-heading" className="faq-intro__heading">
             <span className="faq-intro__line faq-intro__line--1">
               Frequently
-            </span>
-            <span className="faq-intro__line faq-intro__line--2">Asked</span>
+            </span>{' '}
+            <span className="faq-intro__line faq-intro__line--2">Asked</span>{' '}
             <span className="faq-intro__line faq-intro__line--3">
               Questions
             </span>
