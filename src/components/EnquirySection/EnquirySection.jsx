@@ -7,6 +7,7 @@ import './EnquirySection.css'
 function EnquirySection({ visualSrc = enquireHamperImg }) {
   return (
     <section
+      id="enquiry-section"
       className="enquire-section"
       aria-labelledby="enquire-section-heading"
     >

@@ -29,6 +29,7 @@
 
   position: relative;
   width: 100%;
+  scroll-margin-top: 96px;
   background: var(--bg);
   color: var(--body);
   font-family: var(--sans);
