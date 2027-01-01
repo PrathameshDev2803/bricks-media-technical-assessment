@@ -1,38 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
 import Button from '../Button/Button.jsx'
 import InvitationPanel from '../InvitationPanel/InvitationPanel.jsx'
+import { useInView } from '../Animations'
 import flatlayBgImg from '../../assets/cta-flatlay-bg.webp'
 import flatlayMobileBgImg from '../../assets/cta-flatlay-mobile.webp'
 import './InvitationCTA.css'
 
 function InvitationCTA() {
-  const sectionRef = useRef(null)
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === 'undefined') return true
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    return prefersReduced || !('IntersectionObserver' in window)
+  const [sectionRef, isVisible] = useInView({
+    threshold: 0.18,
+    rootMargin: '0px',
+    once: true,
   })
-
-  useEffect(() => {
-    if (isVisible) return undefined
-    const node = sectionRef.current
-    if (!node) return undefined
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.18 },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [isVisible])
 
   return (
     <section

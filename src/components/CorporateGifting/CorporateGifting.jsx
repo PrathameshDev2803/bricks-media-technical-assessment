@@ -1,4 +1,5 @@
 import Button from '../Button/Button.jsx'
+import { Reveal, StaggerGroup } from '../Animations'
 import showcaseImg from '../../assets/corporate-gifting-showcase.webp'
 import heroPetalsImg from '../../assets/hero-petals.webp'
 import './CorporateGifting.css'
@@ -192,7 +193,7 @@ function CorporateGifting() {
 
       <div className="corporate-gifting__inner">
         {/* Left column (~42%): organically circular-framed hamper photo + badge */}
-        <div className="corporate-gifting__visual">
+        <Reveal variant="zoom-in" duration={800} className="corporate-gifting__visual">
           <div className="corporate-gifting__frame">
             {/* Orbital gold arc: fades in from bottom, arches high at top, sweeps close & fades out */}
             <svg
@@ -277,11 +278,11 @@ function CorporateGifting() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right column (~58%): intro, 2×2 service cards, CTA */}
         <div className="corporate-gifting__content">
-          <div className="corporate-gifting__intro">
+          <Reveal variant="fade-left" className="corporate-gifting__intro">
             <p className="corporate-gifting__eyebrow">
             <span
               className="corporate-gifting__eyebrow-line"
@@ -325,9 +326,13 @@ function CorporateGifting() {
             create gifting experiences that reflect your brand and make every
             occasion special.
           </p>
-          </div>
+          </Reveal>
 
-          <div className="corporate-gifting__grid">
+          <StaggerGroup
+            variant="fade-up"
+            staggerDelay={100}
+            className="corporate-gifting__grid"
+          >
             {SERVICES.map(({ id, title, description, Icon, accent }) => (
               <article key={id} className="corporate-gifting__card">
                 <span
@@ -346,13 +351,13 @@ function CorporateGifting() {
                 </div>
               </article>
             ))}
-          </div>
+          </StaggerGroup>
 
-          <div className="corporate-gifting__cta">
+          <Reveal variant="fade-up" delay={160} className="corporate-gifting__cta">
             <Button variant="primary" to="/enquire-now" arrow>
               Let&apos;s Create Together
             </Button>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

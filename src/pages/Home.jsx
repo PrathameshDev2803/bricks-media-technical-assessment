@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
 import CorporateGifting from '../components/CorporateGifting/CorporateGifting.jsx'
 import InvitationCTA from '../components/InvitationCTA/InvitationCTA.jsx'
+import { Reveal, StaggerGroup } from '../components/Animations'
 import heroHamperImg from '../assets/hero-hamper.jpg'
 import heroPetalsImg from '../assets/hero-petals.webp'
 import festiveImg from '../assets/category-festive.webp'
@@ -341,7 +342,7 @@ function CategoriesSection() {
       <CategoriesDecor />
 
       <div className="categories__inner">
-        <header className="categories__intro">
+        <Reveal as="header" variant="fade-up" className="categories__intro">
           <p className="categories__eyebrow">
             <span className="categories__eyebrow-line" aria-hidden="true" />
             <span>The Gifting Collective</span>
@@ -374,9 +375,13 @@ function CategoriesSection() {
             creative design and beautiful packaging to make every occasion
             memorable.
           </p>
-        </header>
+        </Reveal>
 
-        <div className="categories__grid">
+        <StaggerGroup
+          variant="fade-up"
+          staggerDelay={110}
+          className="categories__grid"
+        >
           {GIFTING_CATEGORIES.map(
             ({ id, title, description, image, alt, imagePosition, Icon }) => (
               <Link
@@ -408,13 +413,13 @@ function CategoriesSection() {
               </Link>
             )
           )}
-        </div>
+        </StaggerGroup>
 
-        <div className="categories__cta">
+        <Reveal variant="fade-up" delay={120} className="categories__cta">
           <Button variant="primary" to="/our-collection" arrow>
             Discover Our Collection
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -616,7 +621,7 @@ function PhilosophySection() {
       <PhilosophyDecor />
 
       <div className="philosophy__inner">
-        <header className="philosophy__intro">
+        <Reveal as="header" variant="fade-up" className="philosophy__intro">
           <p className="philosophy__eyebrow">
             <span className="philosophy__eyebrow-line" aria-hidden="true" />
             <span>The Polka Philosophy</span>
@@ -649,9 +654,13 @@ function PhilosophySection() {
             can bring joy, intention and a much-needed pause in the everyday
             rush.
           </p>
-        </header>
+        </Reveal>
 
-        <div className="philosophy__grid">
+        <StaggerGroup
+          variant="fade-up"
+          staggerDelay={130}
+          className="philosophy__grid"
+        >
           {PHILOSOPHY_PILLARS.map(({ id, title, description, image, alt, Icon }) => (
             <article key={id} className="philosophy__card">
               <div className="philosophy__card-media">
@@ -704,7 +713,7 @@ function PhilosophySection() {
               </div>
             </article>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   )
@@ -764,54 +773,69 @@ function Home() {
 
         <div className="hero__inner">
           <div className="hero__content">
-            <p className="hero__eyebrow">
-              <span className="hero__eyebrow-line" aria-hidden="true" />
-              <span>The Gifting Collective</span>
-              <span className="hero__eyebrow-line" aria-hidden="true" />
-            </p>
+            <Reveal variant="fade-down" threshold={0.01} rootMargin="0px" delay={40}>
+              <p className="hero__eyebrow">
+                <span className="hero__eyebrow-line" aria-hidden="true" />
+                <span>The Gifting Collective</span>
+                <span className="hero__eyebrow-line" aria-hidden="true" />
+              </p>
+            </Reveal>
 
-            <h1 id="hero-heading" className="hero__title">
-              Happiness,
-              <br />
-              <span className="hero__title-line">
-                beautifully{' '}
-                <span className="hero__title-accent">
-                  boxed.
-                  <svg
-                    className="hero__underline"
-                    viewBox="0 0 210 20"
-                    fill="none"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M4 15C56 5 128 3 206 11"
-                      stroke="var(--gold)"
-                      strokeWidth="3.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+            <Reveal variant="fade-up" threshold={0.01} rootMargin="0px" delay={120}>
+              <h1 id="hero-heading" className="hero__title">
+                Happiness,
+                <br />
+                <span className="hero__title-line">
+                  beautifully{' '}
+                  <span className="hero__title-accent">
+                    boxed.
+                    <svg
+                      className="hero__underline"
+                      viewBox="0 0 210 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M4 15C56 5 128 3 206 11"
+                        stroke="var(--gold)"
+                        strokeWidth="3.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
                 </span>
-              </span>
-            </h1>
+              </h1>
+            </Reveal>
 
-            <p className="hero__copy">
-              Thoughtful gifting, thoughtfully created. We bring people closer
-              through meaningful gifts and memorable experiences.
-            </p>
+            <Reveal variant="fade-up" threshold={0.01} rootMargin="0px" delay={210}>
+              <p className="hero__copy">
+                Thoughtful gifting, thoughtfully created. We bring people closer
+                through meaningful gifts and memorable experiences.
+              </p>
+            </Reveal>
 
-            <div className="hero__actions">
-              <Button variant="primary" to="/our-collection" arrow>
-                Explore Our Collection
-              </Button>
+            <Reveal variant="fade-up" threshold={0.01} rootMargin="0px" delay={300}>
+              <div className="hero__actions">
+                <Button variant="primary" to="/our-collection" arrow>
+                  Explore Our Collection
+                </Button>
 
-              <Button variant="secondary" to="/enquire-now">
-                Let&apos;s Create Together
-              </Button>
-            </div>
+                <Button variant="secondary" to="/enquire-now">
+                  Let&apos;s Create Together
+                </Button>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="hero__media">
+          <Reveal
+            variant="zoom-out"
+            duration={850}
+            threshold={0.01}
+            rootMargin="0px"
+            delay={140}
+            className="hero__media"
+          >
             {/* Delicate curved gold arc shown above left edge of image on mobile */}
             <svg
               className="hero__curve hero__curve--mobile"
@@ -835,7 +859,7 @@ function Home() {
               height="832"
               className="hero__image"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 

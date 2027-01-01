@@ -71,6 +71,9 @@
 }
 
 .polka-stagger__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   opacity: 0;
   transition:
     opacity var(--_duration) var(--reveal-easing)
@@ -78,6 +81,11 @@
     transform var(--_duration) var(--reveal-easing)
       calc(var(--_stagger-base-delay) + var(--stagger-index, 0) * var(--_stagger-step));
   will-change: opacity, transform;
+}
+
+.polka-stagger__item > * {
+  flex: 1;
+  min-width: 0;
 }
 
 .polka-stagger.is-visible .polka-stagger__item {
