@@ -384,13 +384,14 @@
   }
 
   .invitation-panel--compact .invitation-panel__eyebrow {
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    gap: 7px;
+    font-size: 0.57rem;
+    letter-spacing: 0.09em;
+    gap: 6px;
+    white-space: nowrap;
   }
 
   .invitation-panel--compact .invitation-panel__eyebrow-line {
-    width: 14px;
+    width: 10px;
   }
 
   .invitation-panel--compact .invitation-panel__title {
@@ -430,14 +431,15 @@
 
   .invitation-panel__eyebrow,
   .invitation-panel--compact .invitation-panel__eyebrow {
-    font-size: 0.56rem;
-    letter-spacing: 0.1em;
-    gap: 6px;
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .invitation-panel__eyebrow-line,
   .invitation-panel--compact .invitation-panel__eyebrow-line {
-    width: 10px;
+    width: 8px;
   }
 
   .invitation-panel--compact .invitation-panel__title {
