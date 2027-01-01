@@ -315,6 +315,7 @@ function CtaBow() {
 
 function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
   const { pathname } = useLocation()
+  const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isMenuPinned, setIsMenuPinned] = useState(false)
   const navRef = useRef(null)
@@ -482,6 +483,35 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
   }, [isMenuPinned, isMenuOpen])
 
   useEffect(() => {
+    let rafId = null
+
+    function updateScrollState() {
+      rafId = null
+      const y = window.scrollY || window.pageYOffset || 0
+      setIsScrolled((prev) => {
+        if (!prev && y > 92) return true
+        if (prev && y < 40) return false
+        return prev
+      })
+    }
+
+    function handleScroll() {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateScrollState)
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     return () => {
       if (pressTimerRef.current) {
         window.clearTimeout(pressTimerRef.current)
@@ -551,8 +581,10 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
   return (
     <header
       className={`polka-header${
-        isMenuPinned ? ' polka-header--menu-pinned' : ''
-      }${isMenuOpen ? ' polka-header--menu-open' : ''}`}
+        isScrolled ? ' polka-header--scrolled' : ''
+      }${isMenuPinned ? ' polka-header--menu-pinned' : ''}${
+        isMenuOpen ? ' polka-header--menu-open' : ''
+      }`}
     >
       <DecorativeAccents />
 
