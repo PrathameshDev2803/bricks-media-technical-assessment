@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { label: 'Home', to: '/', Icon: HomeIcon },
   { label: 'Our Story', to: '/our-story', Icon: LeafIcon },
   { label: 'Our Collection', to: '/our-collection', Icon: GiftIcon },
-  { label: 'Experience', to: '/experience', Icon: SparklesIcon },
 ]
 
 function isRouteActive(pathname, target) {
@@ -73,26 +72,6 @@ function GiftIcon() {
       <path d="M12 8v13" />
       <path d="M12 8C10.5 5 8 4 6.5 5.2S7.5 8 12 8Z" />
       <path d="M12 8c1.5-3 4-4 5.5-2.8S16.5 8 12 8Z" />
-    </svg>
-  )
-}
-
-function SparklesIcon() {
-  return (
-    <svg
-      className="polka-header__icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12 4l1.3 3.7L17 9l-3.7 1.3L12 14l-1.3-3.7L7 9l3.7-1.3L12 4Z" />
-      <path d="M6 15l.7 1.8L8.5 17.5l-1.8.7L6 20l-.7-1.8-1.8-.7 1.8-.7L6 15Z" />
-      <path d="M18.5 14l.6 1.5 1.4.5-1.4.6-.6 1.4-.5-1.4-1.5-.6 1.5-.5.5-1.5Z" />
     </svg>
   )
 }
