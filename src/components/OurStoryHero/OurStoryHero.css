@@ -206,14 +206,15 @@
 }
 
 .our-story-hero__copy {
-  max-width: 36ch;
+  max-width: 42ch;
   margin: 0 0 clamp(26px, 3vw, 36px);
   font-family: var(--sans);
-  font-size: clamp(0.95rem, 1.08vw, 1.05rem);
-  font-weight: 400;
-  line-height: 1.7;
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.66;
   letter-spacing: 0.005em;
   color: var(--body);
+  text-wrap: pretty;
   opacity: 0;
   transform: translate3d(0, 16px, 0);
   animation: oshFadeUp 780ms var(--osh-ease) 260ms forwards;
@@ -615,10 +616,10 @@
   }
 
   .our-story-hero__copy {
-    max-width: 36ch;
+    max-width: 38ch;
     margin-bottom: 24px;
-    font-size: 0.94rem;
-    line-height: 1.65;
+    font-size: 1.02rem;
+    line-height: 1.62;
   }
 
   .our-story-hero__cta {
