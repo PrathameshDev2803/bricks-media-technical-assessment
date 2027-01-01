@@ -52,9 +52,13 @@ function EnquirySection({ visualSrc = enquireHamperImg }) {
             <Reveal variant="fade-up" duration={560}>
               <div className="enquire-editorial__intro">
                 <div className="enquire-editorial__eyebrow">
+                  <span
+                    className="enquire-editorial__eyebrow-line enquire-editorial__eyebrow-line--left"
+                    aria-hidden="true"
+                  />
                   <span>EXPLORE WITH POLKA</span>
                   <span
-                    className="enquire-editorial__eyebrow-line"
+                    className="enquire-editorial__eyebrow-line enquire-editorial__eyebrow-line--right"
                     aria-hidden="true"
                   />
                 </div>
