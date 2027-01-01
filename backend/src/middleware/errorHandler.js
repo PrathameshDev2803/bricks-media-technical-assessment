@@ -22,6 +22,13 @@ export function errorHandler(err, _req, res, _next) {
     })
   }
 
+  if (err?.code === 'CORS_ORIGIN_DENIED' || err?.status === 403) {
+    return res.status(403).json({
+      success: false,
+      message: 'Origin is not allowed by CORS policy.',
+    })
+  }
+
   // Never log complete personal data or expose SQL / stack traces to clients
   const summary = err?.code || err?.name || 'INTERNAL_ERROR'
   if (process.env.NODE_ENV !== 'test') {
