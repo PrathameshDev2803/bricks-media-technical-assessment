@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../Button/Button.jsx'
 import InvitationPanel from '../InvitationPanel/InvitationPanel.jsx'
-import flatlayBgImg from '../../assets/cta-flatlay-bg.webp'
 import './InvitationCTA.css'
 
 function InvitationCTA() {
@@ -26,7 +25,7 @@ function InvitationCTA() {
           observer.disconnect()
         }
       },
-      { threshold: 0.16 },
+      { threshold: 0.18 },
     )
 
     observer.observe(node)
@@ -39,38 +38,17 @@ function InvitationCTA() {
       className={`invitation-cta${isVisible ? ' invitation-cta--visible' : ''}`}
       aria-labelledby="invitation-cta-heading"
     >
-      {/* Sunlit cream silk & gifting flat-lay framing backdrop */}
-      <div className="invitation-cta__backdrop" aria-hidden="true">
-        <img
-          src={flatlayBgImg}
-          alt=""
-          width="1344"
-          height="756"
-          loading="lazy"
-          className="invitation-cta__bg-img"
-        />
-      </div>
-
       <div className="invitation-cta__inner">
         <InvitationPanel
+          variant="compact"
           className="invitation-cta__panel"
           headingId="invitation-cta-heading"
-          eyebrow="READY TO CREATE SOMETHING SPECIAL?"
-          title={
-            <>
-              Let&apos;s Make Gifting
-              <br />
-              More Meaningful.
-            </>
-          }
+          eyebrow="HAVE A GIFTING IDEA IN MIND?"
+          title="Let's Create Something Meaningful."
           description="Whether it's for your team, clients or a special occasion, we'd love to bring your gifting idea to life."
         >
           <Button variant="primary" to="/enquire-now" arrow>
             Let&apos;s Create Together
-          </Button>
-
-          <Button variant="secondary" to="/enquire-now">
-            Enquire Now
           </Button>
         </InvitationPanel>
       </div>
