@@ -24,24 +24,38 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--ink);
   font-family: var(--sans);
   box-shadow: 0 0 0 rgba(36, 28, 20, 0);
   border-bottom: 1px solid transparent;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   transition:
-    background-color 750ms var(--sticky-ease),
     box-shadow 850ms var(--sticky-ease),
     border-bottom-color 700ms var(--sticky-ease);
   box-sizing: border-box;
   text-align: left;
 }
 
+/* Surface + subtle backdrop blur live on ::before so <header> never creates
+   a containing block that traps the full-screen mobile drawer (position: fixed). */
+.polka-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 750ms var(--sticky-ease);
+}
+
 /* Scrolled sticky state — subtle frosted cream bar, delicate line & soft shadow */
-.polka-header--scrolled:not(.polka-header--menu-open) {
+.polka-header--scrolled:not(.polka-header--menu-open)::before {
   background-color: rgba(250, 243, 234, 0.94);
+}
+
+.polka-header--scrolled:not(.polka-header--menu-open) {
   border-bottom-color: var(--line);
   box-shadow: 0 5px 24px rgba(36, 28, 20, 0.07);
 }
@@ -706,6 +720,7 @@
   background: var(--bg);
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 96px 24px 48px;
   opacity: 0;
   visibility: hidden;
@@ -1026,20 +1041,15 @@
 
 /* Mobile & narrow tablet collapse */
 @media (max-width: 1024px) {
-  .polka-header--menu-pinned {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
+  /* Stay position: sticky (never switch to fixed) so document flow & scroll
+     position never shift when opening or closing the mobile drawer. */
+  .polka-header--menu-open::before {
+    background-color: var(--bg);
   }
 
   .polka-header--menu-open {
-    background: var(--bg);
     box-shadow: none;
     border-bottom-color: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .polka-header__decor {
@@ -1141,6 +1151,7 @@
 /* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .polka-header,
+  .polka-header::before,
   .polka-header__inner,
   .polka-header__logo-img,
   .polka-header__brand-divider,

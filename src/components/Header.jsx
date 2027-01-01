@@ -417,7 +417,7 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
 
     setIsMenuOpen(false)
     if (restoreFocus) {
-      toggleRef.current?.focus()
+      toggleRef.current?.focus({ preventScroll: true })
     }
 
     const prefersReduced =
@@ -445,21 +445,17 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
     }
   }
 
+  // Lock background scroll once for the entire open + close animation lifecycle.
+  // Keeping this keyed solely on isMenuPinned prevents overflow thrashing when X is tapped.
   useEffect(() => {
     if (!isMenuPinned) {
       return undefined
     }
 
-    const previousBodyOverflow = document.body.style.overflow
+    // Lock scrolling on <html> ONLY (never <body>): setting overflow:hidden on
+    // <body> breaks position:sticky inside <header> and shifts the X button off-screen.
     const previousHtmlOverflow = document.documentElement.style.overflow
-    document.body.style.overflow = 'hidden'
     document.documentElement.style.overflow = 'hidden'
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape' && isMenuOpen) {
-        closeMenu({ restoreFocus: true })
-      }
-    }
 
     function handleResizeClose() {
       if (window.innerWidth > 1024) {
@@ -472,21 +468,36 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('resize', handleResizeClose)
     return () => {
-      document.body.style.overflow = previousBodyOverflow
       document.documentElement.style.overflow = previousHtmlOverflow
-      window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('resize', handleResizeClose)
     }
-  }, [isMenuPinned, isMenuOpen])
+  }, [isMenuPinned])
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return undefined
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        closeMenu({ restoreFocus: true })
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMenuOpen])
 
   useEffect(() => {
     let rafId = null
 
     function updateScrollState() {
       rafId = null
+      if (isMenuPinned) return
       const y = window.scrollY || window.pageYOffset || 0
       setIsScrolled((prev) => {
         if (!prev && y > 92) return true
@@ -509,7 +520,7 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
         window.cancelAnimationFrame(rafId)
       }
     }
-  }, [])
+  }, [isMenuPinned])
 
   useEffect(() => {
     return () => {
