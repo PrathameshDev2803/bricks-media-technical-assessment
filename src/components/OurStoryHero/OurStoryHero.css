@@ -160,8 +160,8 @@
   gap: 16px;
   margin: 0 0 clamp(18px, 2vw, 24px);
   font-family: var(--sans);
-  font-size: clamp(0.76rem, 0.92vw, 0.86rem);
-  font-weight: 600;
+  font-size: clamp(0.8rem, 1.05vw, 0.96rem);
+  font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold-deep);
@@ -579,6 +579,12 @@
   }
 }
 
+@media (max-width: 860px) {
+  .our-story-hero__eyebrow {
+    font-size: clamp(0.74rem, 1.8vw, 0.84rem);
+  }
+}
+
 /* =========================================================================
    MOBILE (≤ 640px, down to 320px)
    ========================================================================= */
@@ -595,7 +601,6 @@
   .our-story-hero__eyebrow {
     gap: 12px;
     margin-bottom: 14px;
-    font-size: 0.72rem;
     letter-spacing: 0.24em;
   }
 
@@ -713,6 +718,13 @@
     width: 108%;
     bottom: 32%;
     left: 34%;
+  }
+}
+
+/* Small phones (≤ 480px) */
+@media (max-width: 480px) {
+  .our-story-hero__eyebrow {
+    font-size: 0.74rem;
   }
 }
 
