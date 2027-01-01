@@ -1,9 +1,10 @@
+import OurStoryHero from '../components/OurStoryHero/OurStoryHero.jsx'
+
 function OurStory() {
   return (
-    <section>
-      <h1>Our Story</h1>
-      <p>A new chapter. A brighter tomorrow.</p>
-    </section>
+    <main className="our-story-page">
+      <OurStoryHero />
+    </main>
   )
 }
 

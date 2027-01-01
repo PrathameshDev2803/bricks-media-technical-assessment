@@ -1,0 +1,802 @@
+/* =========================================================================
+   POLKA COLLECTIVE — OUR STORY HERO SECTION
+   Concept: A Journey in Thoughtful Gifting
+   ========================================================================= */
+
+.our-story-hero {
+  /* Strict Polka Collective Brand Tokens */
+  --bg: #faf3ea;
+  --body: #5b5044;
+  --gold: #c9a227;
+  --gold-deep: #8a6a0c;
+  --ink: #241c14;
+  --line: #e3d2ae;
+  --pink: #f5c6d8;
+  --purple: #d8b9ec;
+  --teal: #1b5e63;
+  --teal-hover: #14494d;
+  --surface-paper: #ffffff;
+
+  /* Typography */
+  --sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --hand: 'Caveat', 'Playfair Display', Georgia, serif;
+
+  /* Motion */
+  --osh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 113px;
+
+  position: relative;
+  width: 100%;
+  min-height: clamp(580px, calc(100svh - var(--header-height)), 780px);
+  display: flex;
+  align-items: center;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+  overflow-x: clip;
+  isolation: isolate;
+  text-align: left;
+}
+
+.our-story-hero *,
+.our-story-hero *::before,
+.our-story-hero *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   LAYER 1 — ATMOSPHERIC BACKGROUND
+   ========================================================================= */
+.our-story-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.our-story-hero__sunlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 56% 72% at 24% 48%,
+      rgba(255, 251, 244, 0.72) 0%,
+      rgba(250, 243, 234, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 44% 52% at 72% 24%,
+      rgba(227, 210, 174, 0.16) 0%,
+      rgba(250, 243, 234, 0) 72%
+    );
+}
+
+.our-story-hero__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.our-story-hero__shape {
+  position: absolute;
+  display: block;
+}
+
+.our-story-hero__shape--top-left {
+  top: 0;
+  left: 0;
+  width: clamp(220px, 31vw, 440px);
+  height: auto;
+}
+
+.our-story-hero__shape--left-edge {
+  top: 10%;
+  left: 0;
+  width: clamp(90px, 12vw, 180px);
+  height: 82%;
+}
+
+.our-story-hero__shape--bottom-right {
+  right: 0;
+  bottom: 0;
+  width: clamp(260px, 38vw, 540px);
+  height: auto;
+}
+
+.our-story-hero__ribbon {
+  position: absolute;
+  left: clamp(24px, 8vw, 150px);
+  bottom: -6px;
+  width: clamp(320px, 46vw, 660px);
+  height: auto;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(-18px, 14px, 0);
+  animation: oshFadeSlideIn 950ms var(--osh-ease) 460ms forwards;
+}
+
+.our-story-hero__line-accent {
+  position: absolute;
+  top: 6%;
+  right: 16%;
+  width: clamp(200px, 26vw, 380px);
+  height: auto;
+}
+
+/* =========================================================================
+   INNER ASYMMETRIC EDITORIAL LAYOUT
+   ========================================================================= */
+.our-story-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(44px, 5vw, 72px) clamp(24px, 3.6vw, 64px)
+    clamp(54px, 6vw, 84px) clamp(32px, 5.4vw, 88px);
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+/* =========================================================================
+   LAYER 2 — EXPRESSIVE TEXT COMPOSITION
+   ========================================================================= */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  padding-bottom: clamp(24px, 3.5vw, 56px);
+}
+
+.our-story-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 clamp(18px, 2vw, 24px);
+  font-family: var(--sans);
+  font-size: clamp(0.76rem, 0.92vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: oshFadeUp 700ms var(--osh-ease) 60ms forwards;
+}
+
+.our-story-hero__eyebrow-line {
+  width: clamp(36px, 4vw, 58px);
+  height: 1.25px;
+  background: var(--gold);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.our-story-hero__title {
+  margin: 0 0 clamp(18px, 2.2vw, 26px);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.45rem, 4.15vw, 4.15rem);
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  animation: oshFadeUp 820ms var(--osh-ease) 150ms forwards;
+}
+
+.our-story-hero__title-top {
+  display: block;
+}
+
+.our-story-hero__title-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-deep);
+  padding-right: 0.08em;
+  white-space: nowrap;
+}
+
+.our-story-hero__copy {
+  max-width: 36ch;
+  margin: 0 0 clamp(26px, 3vw, 36px);
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.08vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: var(--body);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: oshFadeUp 780ms var(--osh-ease) 260ms forwards;
+}
+
+.our-story-hero__cta-wrap {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  animation: oshFadeUp 740ms var(--osh-ease) 360ms forwards;
+}
+
+/* Scope exact brand --teal (#1B5E63) onto the shared Button component */
+.our-story-hero__cta-wrap .our-story-hero__cta {
+  --btn-teal: var(--teal);
+  --btn-teal-hover: var(--teal-hover);
+  min-height: 52px;
+  padding: 0 32px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================================
+   LAYER 3 — ART-DIRECTED SCRAPBOOK COLLAGE
+   ========================================================================= */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  justify-self: end;
+  aspect-ratio: 1.32 / 1;
+  min-width: 0;
+}
+
+/* Soft lavender crescent peeking out between the two overlapping photos */
+.our-story-hero__collage-accent {
+  position: absolute;
+  top: 38%;
+  left: 9%;
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--purple);
+  opacity: 0;
+  z-index: 1;
+  animation: oshSoftFade 900ms var(--osh-ease) 300ms forwards;
+}
+
+/* Delicate baby's breath sprig behind upper-left edge of main photo */
+.our-story-hero__babys-breath {
+  position: absolute;
+  top: 1%;
+  left: 2%;
+  width: 23%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-8px, 10px, 0) rotate(-6deg);
+  animation: oshSprigIn 900ms var(--osh-ease) 440ms forwards;
+}
+
+/* Shared photo figure resets */
+.our-story-hero__photo {
+  position: absolute;
+  margin: 0;
+}
+
+.our-story-hero__frame {
+  background: var(--surface-paper);
+  overflow: hidden;
+  transition:
+    transform 560ms var(--osh-ease),
+    box-shadow 560ms var(--osh-ease);
+}
+
+.our-story-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--osh-ease);
+}
+
+/* Primary framed print — main curated gift box */
+.our-story-hero__photo--main {
+  top: 6%;
+  left: 16.5%;
+  width: 57%;
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.97) rotate(-3.2deg);
+  animation: oshMainPhotoIn 950ms var(--osh-ease) 180ms forwards;
+}
+
+.our-story-hero__frame--main {
+  padding: clamp(7px, 0.95vw, 13px);
+  aspect-ratio: 4 / 3;
+  box-shadow:
+    0 24px 52px rgba(36, 28, 20, 0.14),
+    0 6px 18px rgba(36, 28, 20, 0.08);
+}
+
+/* Secondary overlapping Polaroid-style close-up photo */
+.our-story-hero__photo--polaroid {
+  bottom: 4%;
+  left: 2.5%;
+  width: 32%;
+  z-index: 4;
+  opacity: 0;
+  transform: translate3d(-12px, 24px, 0) scale(0.95) rotate(-8.5deg);
+  animation: oshPolaroidIn 920ms var(--osh-ease) 360ms forwards;
+}
+
+.our-story-hero__frame--polaroid {
+  padding: clamp(6px, 0.72vw, 10px) clamp(6px, 0.72vw, 10px)
+    clamp(18px, 2.1vw, 28px);
+  aspect-ratio: 1 / 1.08;
+  box-shadow:
+    0 20px 42px rgba(36, 28, 20, 0.18),
+    0 4px 12px rgba(36, 28, 20, 0.1);
+}
+
+.our-story-hero__frame--polaroid .our-story-hero__img {
+  aspect-ratio: 1 / 1;
+}
+
+/* Decorative deckle-edged paper card */
+.our-story-hero__paper-card {
+  position: absolute;
+  top: 28%;
+  right: 0.5%;
+  width: 30%;
+  aspect-ratio: 0.65 / 1;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 18px 26px rgba(36, 28, 20, 0.13))
+    drop-shadow(0 4px 8px rgba(36, 28, 20, 0.07));
+  opacity: 0;
+  transform: translate3d(16px, 18px, 0) rotate(5.2deg);
+  transition: transform 560ms var(--osh-ease);
+  animation: oshPaperIn 920ms var(--osh-ease) 440ms forwards;
+}
+
+.our-story-hero__paper-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.our-story-hero__paper-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 15% 12% 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 14px);
+  text-align: center;
+}
+
+.our-story-hero__paper-sketch {
+  width: 62%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.our-story-hero__paper-text {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: clamp(1.3rem, 2.35vw, 2.25rem);
+  font-weight: 500;
+  line-height: 0.96;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.our-story-hero__paper-underline {
+  width: 48%;
+  height: auto;
+  margin-top: -2px;
+}
+
+/* Embossed gold wax seal & dried botanical sprig */
+.our-story-hero__seal {
+  position: absolute;
+  top: 7%;
+  right: 17.5%;
+  width: 15%;
+  aspect-ratio: 1 / 1;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.84) rotate(-8deg);
+  animation: oshSealIn 780ms var(--osh-ease) 560ms forwards;
+}
+
+.our-story-hero__dried-sprig {
+  position: absolute;
+  bottom: 34%;
+  left: 38%;
+  width: 145%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: bottom left;
+}
+
+.our-story-hero__seal-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 16px rgba(36, 28, 20, 0.24))
+    drop-shadow(0 2px 4px rgba(107, 80, 7, 0.26));
+}
+
+/* =========================================================================
+   HOVER MICRO-INTERACTIONS
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .our-story-hero__photo--main:hover .our-story-hero__frame--main {
+    transform: translate3d(0, -5px, 0) scale(1.012);
+    box-shadow:
+      0 30px 60px rgba(36, 28, 20, 0.17),
+      0 10px 22px rgba(36, 28, 20, 0.09);
+  }
+
+  .our-story-hero__photo--main:hover .our-story-hero__img {
+    transform: scale(1.03);
+  }
+
+  .our-story-hero__photo--polaroid:hover .our-story-hero__frame--polaroid {
+    transform: translate3d(0, -6px, 0) rotate(2deg) scale(1.022);
+    box-shadow:
+      0 26px 48px rgba(36, 28, 20, 0.21),
+      0 8px 16px rgba(36, 28, 20, 0.11);
+  }
+
+  .our-story-hero__photo--polaroid:hover .our-story-hero__img {
+    transform: scale(1.04);
+  }
+
+  .our-story-hero__paper-card:hover {
+    transform: translate3d(0, -4px, 0) rotate(3.8deg);
+  }
+}
+
+/* =========================================================================
+   KEYFRAMES — STAGGERED ENTRANCE CHOREOGRAPHY
+   ========================================================================= */
+@keyframes oshFadeUp {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oshFadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oshSoftFade {
+  to {
+    opacity: 0.72;
+  }
+}
+
+@keyframes oshSprigIn {
+  to {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+}
+
+@keyframes oshMainPhotoIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(-3.2deg);
+  }
+}
+
+@keyframes oshPolaroidIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(-8.5deg);
+  }
+}
+
+@keyframes oshPaperIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(5.2deg);
+  }
+}
+
+@keyframes oshSealIn {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* =========================================================================
+   TABLET (≤ 1024px)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .our-story-hero {
+    min-height: auto;
+  }
+
+  .our-story-hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 48px clamp(24px, 5vw, 56px) 72px;
+    gap: 36px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 580px;
+    justify-self: start;
+    padding-bottom: 0;
+  }
+
+  .our-story-hero__title {
+    font-size: clamp(2.5rem, 6.2vw, 3.85rem);
+  }
+
+  .our-story-hero__copy {
+    max-width: 44ch;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 650px;
+    justify-self: center;
+    aspect-ratio: 1.36 / 1;
+  }
+
+  .our-story-hero__paper-text {
+    font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  }
+
+  .our-story-hero__ribbon {
+    left: -12px;
+    width: min(58vw, 420px);
+  }
+
+  .our-story-hero__line-accent {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   MOBILE (≤ 640px, down to 320px)
+   ========================================================================= */
+@media (max-width: 640px) {
+  .our-story-hero__inner {
+    padding: 36px 20px 64px;
+    gap: 30px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .our-story-hero__eyebrow {
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+  }
+
+  .our-story-hero__eyebrow-line {
+    width: 32px;
+  }
+
+  .our-story-hero__title {
+    margin-bottom: 16px;
+    font-size: clamp(2.05rem, 9.8vw, 2.85rem);
+    line-height: 1.09;
+  }
+
+  .our-story-hero__copy {
+    max-width: 36ch;
+    margin-bottom: 24px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .our-story-hero__cta {
+    min-height: 48px;
+    padding: 0 26px;
+    font-size: 0.9rem;
+  }
+
+  /* Deliberately composed mobile scrapbook cluster */
+  .hero-visual {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1.06;
+  }
+
+  .our-story-hero__shape--left-edge {
+    display: none;
+  }
+
+  .our-story-hero__shape--top-left {
+    width: 68vw;
+    max-width: 280px;
+  }
+
+  .our-story-hero__shape--bottom-right {
+    width: 72vw;
+    max-width: 300px;
+  }
+
+  .our-story-hero__ribbon {
+    left: -18px;
+    bottom: -4px;
+    width: 60vw;
+    max-width: 230px;
+  }
+
+  .our-story-hero__collage-accent {
+    top: 40%;
+    left: 2%;
+    width: 26%;
+  }
+
+  .our-story-hero__babys-breath {
+    top: 2%;
+    left: 1%;
+    width: 21%;
+  }
+
+  .our-story-hero__photo--main {
+    top: 6%;
+    left: 12%;
+    width: 72%;
+  }
+
+  .our-story-hero__frame--main {
+    padding: 7px;
+  }
+
+  .our-story-hero__photo--polaroid {
+    bottom: 6%;
+    left: 2%;
+    width: 43%;
+  }
+
+  .our-story-hero__frame--polaroid {
+    padding: 6px 6px 18px;
+  }
+
+  .our-story-hero__paper-card {
+    top: auto;
+    bottom: 2%;
+    right: 1%;
+    width: 40%;
+    aspect-ratio: 0.72 / 1;
+  }
+
+  .our-story-hero__paper-content {
+    padding: 12% 10%;
+    gap: 5px;
+  }
+
+  .our-story-hero__paper-sketch {
+    width: 54%;
+  }
+
+  .our-story-hero__paper-text {
+    font-size: clamp(1.05rem, 5vw, 1.45rem);
+  }
+
+  .our-story-hero__seal {
+    top: 0%;
+    right: 9%;
+    width: 19%;
+  }
+
+  .our-story-hero__dried-sprig {
+    width: 108%;
+    bottom: 32%;
+    left: 34%;
+  }
+}
+
+/* Extra-small phones (320px - 375px) */
+@media (max-width: 375px) {
+  .our-story-hero__inner {
+    padding: 32px 16px 56px;
+  }
+
+  .our-story-hero__title-accent {
+    white-space: normal;
+  }
+
+  .hero-visual {
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .our-story-hero__paper-text {
+    font-size: 1rem;
+  }
+}
+
+/* =========================================================================
+   REDUCED MOTION — IMMEDIATE, STATIC READABLE STATE
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .our-story-hero__eyebrow,
+  .our-story-hero__title,
+  .our-story-hero__copy,
+  .our-story-hero__cta-wrap,
+  .our-story-hero__ribbon,
+  .our-story-hero__collage-accent,
+  .our-story-hero__babys-breath,
+  .our-story-hero__photo--main,
+  .our-story-hero__photo--polaroid,
+  .our-story-hero__paper-card,
+  .our-story-hero__seal {
+    animation: none;
+    opacity: 1;
+  }
+
+  .our-story-hero__eyebrow,
+  .our-story-hero__title,
+  .our-story-hero__copy,
+  .our-story-hero__cta-wrap,
+  .our-story-hero__ribbon {
+    transform: none;
+  }
+
+  .our-story-hero__collage-accent {
+    opacity: 0.72;
+  }
+
+  .our-story-hero__babys-breath {
+    transform: rotate(-2deg);
+  }
+
+  .our-story-hero__photo--main {
+    transform: rotate(-3.2deg);
+  }
+
+  .our-story-hero__photo--polaroid {
+    transform: rotate(-8.5deg);
+  }
+
+  .our-story-hero__paper-card {
+    transform: rotate(5.2deg);
+  }
+
+  .our-story-hero__seal {
+    transform: none;
+  }
+
+  .our-story-hero__frame,
+  .our-story-hero__img,
+  .our-story-hero__paper-card {
+    transition: none;
+  }
+
+  .our-story-hero__photo--main:hover .our-story-hero__frame--main,
+  .our-story-hero__photo--main:hover .our-story-hero__img,
+  .our-story-hero__photo--polaroid:hover .our-story-hero__frame--polaroid,
+  .our-story-hero__photo--polaroid:hover .our-story-hero__img,
+  .our-story-hero__paper-card:hover {
+    transform: none;
+  }
+}
