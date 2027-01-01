@@ -1,7 +1,7 @@
 import { Reveal } from '../Animations/index.js'
 import GiftingHighlights from './GiftingHighlights.jsx'
 import EnquiryForm from './EnquiryForm.jsx'
-import enquireHamperImg from '../../assets/enquire-hamper.jpg'
+import enquireHamperImg from '../../assets/enquire-hamper.webp'
 import './EnquirySection.css'
 
 function EnquirySection({ visualSrc = enquireHamperImg }) {
@@ -90,7 +90,7 @@ function EnquirySection({ visualSrc = enquireHamperImg }) {
                   src={visualSrc}
                   alt="Blush pink Polka Collective gift hamper tied with a satin gold ribbon, delicate florals, and a warm glowing candle"
                   width="1152"
-                  height="864"
+                  height="683"
                   className="enquire-editorial__image"
                 />
               </figure>

@@ -257,7 +257,7 @@
   }
 }
 
-/* Gifting Visual */
+/* Gifting Visual — borderless seamless blend onto #FAF3EA */
 .enquire-editorial__visual-reveal {
   width: 100%;
 }
@@ -265,20 +265,26 @@
 .enquire-editorial__visual {
   margin: 0;
   width: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(227, 210, 174, 0.72);
-  box-shadow: 0 18px 40px rgba(36, 28, 20, 0.08);
-  background: var(--bg);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .enquire-editorial__image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 70%;
+  object-fit: contain;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* =========================================================================
@@ -1018,8 +1024,8 @@
   }
 
   .enquire-editorial__image {
-    aspect-ratio: 4 / 3;
-    object-position: center 68%;
+    width: 100%;
+    height: auto;
   }
 
   .enquire-form-col {
@@ -1102,12 +1108,11 @@
 
   .enquire-editorial__visual {
     max-width: 440px;
-    border-radius: 16px;
   }
 
   .enquire-editorial__image {
-    aspect-ratio: 4 / 3;
-    object-position: center 68%;
+    width: 100%;
+    height: auto;
     max-height: none;
   }
 

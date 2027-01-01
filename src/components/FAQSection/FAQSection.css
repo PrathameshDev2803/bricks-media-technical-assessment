@@ -267,7 +267,7 @@
   outline-offset: 3px;
 }
 
-/* Gifting Visual */
+/* Gifting Visual — borderless seamless blend onto #FAF3EA */
 .faq-intro__visual-reveal {
   position: relative;
   z-index: 1;
@@ -277,21 +277,27 @@
 .faq-intro__visual {
   margin: 0;
   width: 100%;
-  max-width: 390px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(227, 210, 174, 0.72);
-  box-shadow: 0 18px 38px rgba(36, 28, 20, 0.08);
-  background: var(--bg);
+  max-width: 420px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .faq-intro__image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 72%;
+  object-fit: contain;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* =========================================================================
@@ -599,8 +605,8 @@
   }
 
   .faq-intro__image {
-    aspect-ratio: 4 / 3;
-    object-position: center 70%;
+    width: 100%;
+    height: auto;
   }
 
   .faq-section__accordion-col {
@@ -693,12 +699,11 @@
 
   .faq-intro__visual {
     max-width: 440px;
-    border-radius: 16px;
   }
 
   .faq-intro__image {
-    aspect-ratio: 4 / 3;
-    object-position: center 70%;
+    width: 100%;
+    height: auto;
     max-height: none;
   }
 

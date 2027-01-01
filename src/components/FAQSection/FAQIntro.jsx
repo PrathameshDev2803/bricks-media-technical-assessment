@@ -1,5 +1,5 @@
 import { Reveal } from '../Animations/index.js'
-import faqHamperImg from '../../assets/faq-hamper.jpg'
+import faqHamperImg from '../../assets/faq-hamper.webp'
 
 function BotanicalSprigUpper() {
   return (
@@ -175,7 +175,7 @@ function FAQIntro({ visualSrc = faqHamperImg }) {
             src={visualSrc}
             alt="Blush pink Polka Collective gift box tied with a champagne-gold ribbon on a warm stone plinth with baby's breath and a glowing gold candle"
             width="1152"
-            height="864"
+            height="683"
             loading="lazy"
             className="faq-intro__image"
           />
