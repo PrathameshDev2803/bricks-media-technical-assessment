@@ -1,9 +1,9 @@
 /**
- * Form options and client-side validation helpers for the Enquire Now form.
+ * Client-side validation and normalisation helpers for the Enquire Now form.
  *
- * Dropdown labels match the observed options documented in SITE_STRUCTURE.md.
- * Note: ">100" and "100 - 250" are preserved verbatim from the reference site
- * rather than silently altered; update QUANTITY_OPTIONS once confirmed.
+ * Rules mirror backend/src/validators/enquiryValidator.js strictly.
+ * Only "How can we help?" (message) is optional; every other field including
+ * Company name and Privacy Policy consent is required.
  */
 
 export const OCCASION_OPTIONS = [
@@ -25,42 +25,107 @@ export const QUANTITY_OPTIONS = [
 
 export const INITIAL_ENQUIRY_VALUES = {
   name: '',
-  company: '',
+  companyName: '',
   email: '',
   phone: '',
   occasion: '',
   quantityRequired: '',
   budgetPerHamper: '',
   message: '',
-  consent: false,
+  privacyConsent: false,
+  website: '', // hidden honeypot spam trap
 }
 
 export const FIELD_ORDER = [
   'name',
-  'company',
+  'companyName',
   'email',
   'phone',
   'occasion',
   'quantityRequired',
   'budgetPerHamper',
   'message',
-  'consent',
+  'privacyConsent',
 ]
 
 export const FIELD_ID_MAP = {
   name: 'enquiry-name',
-  company: 'enquiry-company',
+  companyName: 'enquiry-company',
   email: 'enquiry-email',
   phone: 'enquiry-phone',
   occasion: 'enquiry-occasion',
   quantityRequired: 'enquiry-quantity',
   budgetPerHamper: 'enquiry-budget',
   message: 'enquiry-message',
-  consent: 'enquiry-consent',
+  privacyConsent: 'enquiry-consent',
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const PHONE_ALLOWED_CHARS = /^[+\d\s().-]+$/
+const NAME_ALLOWED = /^[\p{L}][\p{L}\s'.-]*$/u
+const COMPANY_ALLOWED = /^[\p{L}\d][\p{L}\d\s&.,'()/-]*$/u
+const PHONE_ALLOWED_CHARS = /^[+\d\s-]+$/
+const MAX_EMAIL_LENGTH = 254
+const MAX_NAME_LENGTH = 150
+const MAX_COMPANY_LENGTH = 200
+const MAX_MESSAGE_LENGTH = 2000
+const MAX_BUDGET = 100000000
+
+export function isValidEmail(raw) {
+  if (typeof raw !== 'string') return false
+  const email = raw.trim()
+  if (!email || email.length > MAX_EMAIL_LENGTH) return false
+  if (/\s/.test(email)) return false
+  if (email.includes('..')) return false
+
+  const parts = email.split('@')
+  if (parts.length !== 2) return false
+
+  const [local, domain] = parts
+  if (!local || !domain) return false
+  if (local.length > 64 || domain.length > 253) return false
+  if (local.startsWith('.') || local.endsWith('.')) return false
+  if (domain.startsWith('.') || domain.endsWith('.')) return false
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false
+
+  const labels = domain.split('.')
+  if (labels.length < 2) return false
+
+  const tld = labels[labels.length - 1]
+  if (!/^[A-Za-z]{2,63}$/.test(tld)) return false
+
+  for (const label of labels) {
+    if (!label || label.length > 63) return false
+    if (label.startsWith('-') || label.endsWith('-')) return false
+    if (!/^[A-Za-z0-9-]+$/.test(label)) return false
+  }
+
+  return true
+}
+
+/**
+ * Validates and normalises a strict Indian mobile number to E.164
+ * (+91XXXXXXXXXX). Returns null when invalid.
+ */
+export function normaliseIndianMobile(raw) {
+  if (typeof raw !== 'string') return null
+  const trimmed = raw.trim()
+  if (!trimmed || !PHONE_ALLOWED_CHARS.test(trimmed)) return null
+  if (trimmed.indexOf('+') > 0) return null
+
+  const compact = trimmed.replace(/[\s-]/g, '')
+
+  let national
+  if (/^\+91[6-9]\d{9}$/.test(compact)) {
+    national = compact.slice(3)
+  } else if (/^91[6-9]\d{9}$/.test(compact)) {
+    national = compact.slice(2)
+  } else if (/^[6-9]\d{9}$/.test(compact)) {
+    national = compact
+  } else {
+    return null
+  }
+
+  return `+91${national}`
+}
 
 export function validateField(fieldName, values) {
   const rawValue = values[fieldName]
@@ -69,15 +134,25 @@ export function validateField(fieldName, values) {
     case 'name': {
       const trimmed = String(rawValue ?? '').trim()
       if (!trimmed) return 'Please enter your name.'
-      if (trimmed.length < 2) return 'Name must be at least 2 characters.'
-      if (trimmed.length > 160) return 'Name must be 160 characters or fewer.'
+      if (
+        trimmed.length < 2 ||
+        trimmed.length > MAX_NAME_LENGTH ||
+        !NAME_ALLOWED.test(trimmed)
+      ) {
+        return 'Please enter a valid name.'
+      }
       return ''
     }
 
-    case 'company': {
+    case 'companyName': {
       const trimmed = String(rawValue ?? '').trim()
-      if (trimmed.length > 180) {
-        return 'Company name must be 180 characters or fewer.'
+      if (!trimmed) return 'Please enter your company name.'
+      if (
+        trimmed.length < 2 ||
+        trimmed.length > MAX_COMPANY_LENGTH ||
+        !COMPANY_ALLOWED.test(trimmed)
+      ) {
+        return 'Please enter a valid company name.'
       }
       return ''
     }
@@ -85,7 +160,7 @@ export function validateField(fieldName, values) {
     case 'email': {
       const trimmed = String(rawValue ?? '').trim()
       if (!trimmed) return 'Please enter your email address.'
-      if (trimmed.length > 255 || !EMAIL_PATTERN.test(trimmed)) {
+      if (!isValidEmail(trimmed)) {
         return 'Please enter a valid email address.'
       }
       return ''
@@ -93,29 +168,22 @@ export function validateField(fieldName, values) {
 
     case 'phone': {
       const trimmed = String(rawValue ?? '').trim()
-      if (!trimmed) return 'Please enter your phone number.'
-      if (!PHONE_ALLOWED_CHARS.test(trimmed)) {
-        return 'Please enter a valid phone number using digits and + / - only.'
-      }
-      const digitsOnly = trimmed.replace(/\D/g, '')
-      if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-        return 'Please enter a valid phone number (10 to 15 digits).'
+      if (!trimmed || !normaliseIndianMobile(trimmed)) {
+        return 'Please enter a valid 10-digit Indian mobile number.'
       }
       return ''
     }
 
     case 'occasion': {
-      if (!rawValue) return 'Please select an occasion.'
-      if (!OCCASION_OPTIONS.includes(rawValue)) {
-        return 'Please select a valid occasion from the list.'
+      if (!rawValue || !OCCASION_OPTIONS.includes(rawValue)) {
+        return 'Please select an occasion.'
       }
       return ''
     }
 
     case 'quantityRequired': {
-      if (!rawValue) return 'Please select the quantity required.'
-      if (!QUANTITY_OPTIONS.includes(rawValue)) {
-        return 'Please select a valid quantity range from the list.'
+      if (!rawValue || !QUANTITY_OPTIONS.includes(rawValue)) {
+        return 'Please select the required quantity.'
       }
       return ''
     }
@@ -123,30 +191,27 @@ export function validateField(fieldName, values) {
     case 'budgetPerHamper': {
       const trimmed = String(rawValue ?? '').trim()
       if (!trimmed) return 'Please enter your budget per hamper.'
-      if (!/^\d+$/.test(trimmed)) {
-        return 'Please enter a positive whole number in INR (for example, 1500).'
+      if (!/^\d+(\.\d{1,2})?$/.test(trimmed)) {
+        return 'Please enter a valid budget greater than zero.'
       }
-      const parsed = Number.parseInt(trimmed, 10)
-      if (!Number.isSafeInteger(parsed) || parsed < 1) {
-        return 'Budget per hamper must be at least ₹1.'
-      }
-      if (parsed > 10000000) {
-        return 'Please enter a realistic budget per hamper.'
+      const parsed = Number(trimmed)
+      if (!Number.isFinite(parsed) || parsed <= 0 || parsed > MAX_BUDGET) {
+        return 'Please enter a valid budget greater than zero.'
       }
       return ''
     }
 
     case 'message': {
       const trimmed = String(rawValue ?? '').trim()
-      if (trimmed.length > 2000) {
+      if (trimmed.length > MAX_MESSAGE_LENGTH) {
         return 'Message must be 2000 characters or fewer.'
       }
       return ''
     }
 
-    case 'consent': {
-      if (!rawValue) {
-        return 'Please accept the Privacy Policy consent before submitting.'
+    case 'privacyConsent': {
+      if (rawValue !== true) {
+        return 'Please agree to the Privacy Policy before submitting your enquiry.'
       }
       return ''
     }
@@ -169,20 +234,23 @@ export function validateEnquiryForm(values) {
 
 /**
  * Builds the normalised JSON payload sent to POST /api/enquiries.
- * Note: The Express backend should always validate input again and enforce
- * initial status "New" (or "new") and consent timestamp server-side.
+ * Status ("New") and consent timestamp are always enforced server-side.
  */
 export function buildEnquiryPayload(values) {
+  const normalisedPhone = normaliseIndianMobile(values.phone)
+  const trimmedMessage = String(values.message ?? '').trim()
+  const numericBudget = Number(String(values.budgetPerHamper).trim())
+
   return {
-    name: values.name.trim(),
-    company: values.company.trim() || null,
-    email: values.email.trim().toLowerCase(),
-    phone: values.phone.trim(),
+    name: String(values.name).trim(),
+    companyName: String(values.companyName).trim(),
+    email: String(values.email).trim().toLowerCase(),
+    phone: normalisedPhone || String(values.phone).trim(),
     occasion: values.occasion,
     quantityRequired: values.quantityRequired,
-    budgetPerHamper: Number.parseInt(String(values.budgetPerHamper).trim(), 10),
-    message: values.message.trim() || null,
-    consent: Boolean(values.consent),
-    status: 'New',
+    budgetPerHamper: numericBudget,
+    message: trimmedMessage || '',
+    privacyConsent: values.privacyConsent === true,
+    website: String(values.website ?? ''),
   }
 }

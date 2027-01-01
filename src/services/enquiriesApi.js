@@ -1,14 +1,13 @@
 /**
  * API client for Polka Collective general enquiries.
  *
- * Expects an Express + PostgreSQL endpoint at POST /api/enquiries following
- * BACKEND_API_SPEC.md conventions:
- *   Success: 201 JSON (e.g. { id, status: "New", createdAt })
- *   Error:   { error: { code, message, fields } }
+ * Expects POST /api/enquiries returning:
+ *   201 Created: { success: true, message, data: { id, status: "New" } }
+ *   400 Bad Req: { success: false, message, errors: { field: message } }
+ *   500 Error:   { success: false, message }
  *
- * Configure VITE_API_BASE_URL (e.g. http://localhost:5000) when the backend
- * runs on a different origin during development or production.
- * No mock success fallback is used here so connectivity issues stay visible.
+ * In development, Vite proxies /api to http://localhost:5000 (see vite.config.js).
+ * Set VITE_API_BASE_URL when the backend is hosted on a separate origin.
  */
 
 const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || '').replace(
@@ -17,6 +16,9 @@ const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || '').replace(
 )
 
 export const ENQUIRIES_ENDPOINT = `${API_BASE_URL}/api/enquiries`
+
+export const GENERIC_SUBMIT_ERROR =
+  'Something went wrong while submitting your enquiry. Please try again.'
 
 export class EnquiryApiError extends Error {
   constructor(
@@ -48,10 +50,10 @@ export async function submitEnquiry(payload, { signal } = {}) {
     if (error?.name === 'AbortError') {
       throw error
     }
-    throw new EnquiryApiError(
-      'We could not reach our enquiry service right now. Your details are still saved above — please try again shortly.',
-      { status: 0, code: 'NETWORK_ERROR' },
-    )
+    throw new EnquiryApiError(GENERIC_SUBMIT_ERROR, {
+      status: 0,
+      code: 'NETWORK_ERROR',
+    })
   }
 
   let data = null
@@ -64,28 +66,22 @@ export async function submitEnquiry(payload, { signal } = {}) {
     }
   }
 
-  if (!response.ok) {
-    const serverError = data?.error || {}
-    const fallbackMessage =
-      response.status === 404
-        ? 'The enquiry service is not connected yet (POST /api/enquiries returned 404). Your details have been kept so you can retry once the backend is running.'
-        : response.status >= 500
-          ? 'Something went wrong on our side while saving your enquiry. Please try again in a moment.'
-          : 'Please check your enquiry details and try again.'
+  if (!response.ok || data?.success === false) {
+    const fieldErrors =
+      data?.errors && typeof data.errors === 'object' ? data.errors : {}
+    const serverMessage =
+      response.status === 400 && data?.message
+        ? data.message
+        : response.status === 429 && data?.message
+          ? data.message
+          : GENERIC_SUBMIT_ERROR
 
-    throw new EnquiryApiError(serverError.message || fallbackMessage, {
+    throw new EnquiryApiError(serverMessage, {
       status: response.status,
-      code: serverError.code || `HTTP_${response.status}`,
-      fieldErrors:
-        serverError.fields && typeof serverError.fields === 'object'
-          ? serverError.fields
-          : {},
+      code: response.status === 400 ? 'VALIDATION_ERROR' : `HTTP_${response.status}`,
+      fieldErrors,
     })
   }
 
-  return (
-    data || {
-      status: 'New',
-    }
-  )
+  return data
 }

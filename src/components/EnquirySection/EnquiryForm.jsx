@@ -10,18 +10,21 @@ import {
   validateEnquiryForm,
   validateField,
 } from '../../utils/enquiryValidation.js'
-import { submitEnquiry } from '../../services/enquiriesApi.js'
+import {
+  GENERIC_SUBMIT_ERROR,
+  submitEnquiry,
+} from '../../services/enquiriesApi.js'
 
 const FIELD_LABELS = {
   name: 'Name',
-  company: 'Company name',
+  companyName: 'Company name',
   email: 'Email',
   phone: 'Phone',
   occasion: 'Occasion',
   quantityRequired: 'Quantity required',
   budgetPerHamper: 'Budget per hamper',
   message: 'How can we help?',
-  consent: 'Privacy Policy consent',
+  privacyConsent: 'Privacy Policy consent',
 }
 
 function CheckSealIcon() {
@@ -73,7 +76,6 @@ function EnquiryForm() {
   const [submittedRecord, setSubmittedRecord] = useState(null)
 
   const inFlightRef = useRef(false)
-  const errorSummaryRef = useRef(null)
   const successRef = useRef(null)
   const abortControllerRef = useRef(null)
 
@@ -86,13 +88,26 @@ function EnquiryForm() {
   }, [])
 
   useEffect(() => {
-    if (status === 'validation_error' && errorSummaryRef.current) {
-      errorSummaryRef.current.focus()
-    }
     if (status === 'success' && successRef.current) {
       successRef.current.focus()
     }
   }, [status])
+
+  function focusFirstInvalidField(validationErrors) {
+    const firstField = FIELD_ORDER.find((field) => validationErrors[field])
+    if (!firstField) return
+    const target = document.getElementById(FIELD_ID_MAP[firstField])
+    if (!target) return
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'center',
+    })
+    target.focus({ preventScroll: true })
+  }
 
   function handleChange(event) {
     const { name, type, checked, value } = event.target
@@ -127,6 +142,8 @@ function EnquiryForm() {
 
   function handleBlur(event) {
     const { name } = event.target
+    if (name === 'website') return
+
     setTouched((prev) => ({ ...prev, [name]: true }))
     const fieldError = validateField(name, values)
     setErrors((prev) => {
@@ -169,9 +186,7 @@ function EnquiryForm() {
 
     if (Object.keys(validationErrors).length > 0) {
       setStatus('validation_error')
-      if (errorSummaryRef.current) {
-        errorSummaryRef.current.focus()
-      }
+      focusFirstInvalidField(validationErrors)
       return
     }
 
@@ -185,15 +200,20 @@ function EnquiryForm() {
       const response = await submitEnquiry(payload, {
         signal: controller.signal,
       })
+
+      const savedData = response?.data || {}
       setSubmittedRecord({
-        id: response?.id || response?.data?.id || null,
-        status: response?.status || response?.data?.status || 'New',
-        name: payload.name,
-        email: payload.email,
+        id: savedData.id || null,
+        status: savedData.status || 'New',
         occasion: payload.occasion,
         quantityRequired: payload.quantityRequired,
         budgetPerHamper: payload.budgetPerHamper,
       })
+
+      // Reset form and consent checkbox ONLY after backend confirms insert
+      setValues(INITIAL_ENQUIRY_VALUES)
+      setErrors({})
+      setTouched({})
       setStatus('success')
     } catch (error) {
       if (error?.name === 'AbortError') {
@@ -201,11 +221,9 @@ function EnquiryForm() {
       }
       if (error?.fieldErrors && Object.keys(error.fieldErrors).length > 0) {
         setErrors((prev) => ({ ...prev, ...error.fieldErrors }))
+        focusFirstInvalidField(error.fieldErrors)
       }
-      setApiErrorMessage(
-        error?.message ||
-          'We could not submit your enquiry right now. Please try again.',
-      )
+      setApiErrorMessage(error?.message || GENERIC_SUBMIT_ERROR)
       setStatus('api_error')
     } finally {
       inFlightRef.current = false
@@ -224,8 +242,6 @@ function EnquiryForm() {
   )
 
   if (status === 'success' && submittedRecord) {
-    const firstName = submittedRecord.name.split(/\s+/)[0] || 'there'
-
     return (
       <div
         ref={successRef}
@@ -240,13 +256,10 @@ function EnquiryForm() {
           </div>
 
           <p className="enquire-success__eyebrow">ENQUIRY RECEIVED</p>
-          <h2 className="enquire-success__heading">
-            Thank you, {firstName}.
-          </h2>
+          <h2 className="enquire-success__heading">Thank you!</h2>
           <p className="enquire-success__copy">
-            We&apos;ve received your gifting enquiry and sent a note to our
-            team. We&apos;ll get back to you within 1–2 business days with
-            curated options tailored to your needs.
+            Thank you for reaching out to Polka Collective! Your enquiry has
+            been submitted successfully. Our team will get back to you.
           </p>
 
           <dl className="enquire-success__details">
@@ -301,12 +314,24 @@ function EnquiryForm() {
         aria-busy={isLoading}
         aria-label="Polka Collective gifting enquiry form"
       >
+        {/* Hidden honeypot field to quietly block basic automated spam */}
+        <div className="enquire-honeypot" aria-hidden="true">
+          <label htmlFor="enquiry-website">Website</label>
+          <input
+            id="enquiry-website"
+            name="website"
+            type="text"
+            value={values.website}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         {status === 'validation_error' && errorEntries.length > 0 && (
           <div
-            ref={errorSummaryRef}
             className="enquire-banner enquire-banner--validation"
             role="alert"
-            tabIndex={-1}
             aria-labelledby="enquire-error-summary-title"
           >
             <AlertIcon />
@@ -339,7 +364,7 @@ function EnquiryForm() {
           </div>
         )}
 
-        {/* Row 1: Name * | Company name */}
+        {/* Row 1: Name * | Company name * */}
         <div className="enquire-form__row enquire-form__row--two">
           <FormField
             id={FIELD_ID_MAP.name}
@@ -353,21 +378,22 @@ function EnquiryForm() {
             required
             placeholder="Your name"
             autoComplete="name"
-            maxLength={160}
+            maxLength={150}
             disabled={isLoading}
           />
           <FormField
-            id={FIELD_ID_MAP.company}
-            name="company"
+            id={FIELD_ID_MAP.companyName}
+            name="companyName"
             label="Company name"
             type="text"
-            value={values.company}
+            value={values.companyName}
             onChange={handleChange}
             onBlur={handleBlur}
-            error={errors.company}
-            placeholder="Your company (optional)"
+            error={errors.companyName}
+            required
+            placeholder="Your company name"
             autoComplete="organization"
-            maxLength={180}
+            maxLength={200}
             disabled={isLoading}
           />
         </div>
@@ -386,7 +412,7 @@ function EnquiryForm() {
             required
             placeholder="you@example.com"
             autoComplete="email"
-            maxLength={255}
+            maxLength={254}
             disabled={isLoading}
           />
           <FormField
@@ -402,7 +428,7 @@ function EnquiryForm() {
             placeholder="+91 98765 43210"
             autoComplete="tel"
             inputMode="tel"
-            maxLength={24}
+            maxLength={20}
             disabled={isLoading}
           />
         </div>
@@ -453,14 +479,14 @@ function EnquiryForm() {
             error={errors.budgetPerHamper}
             required
             placeholder="e.g. 1500"
-            inputMode="numeric"
+            inputMode="decimal"
             min="1"
-            step="1"
+            step="any"
             disabled={isLoading}
           />
         </div>
 
-        {/* Row 5: How can we help? */}
+        {/* Row 5: How can we help? (Optional) */}
         <div className="enquire-form__row">
           <FormField
             id={FIELD_ID_MAP.message}
@@ -481,23 +507,28 @@ function EnquiryForm() {
         {/* Privacy Consent */}
         <div
           className={`enquire-consent${
-            errors.consent ? ' enquire-consent--error' : ''
+            errors.privacyConsent ? ' enquire-consent--error' : ''
           }`}
         >
-          <label className="enquire-consent__label" htmlFor={FIELD_ID_MAP.consent}>
+          <label
+            className="enquire-consent__label"
+            htmlFor={FIELD_ID_MAP.privacyConsent}
+          >
             <input
-              id={FIELD_ID_MAP.consent}
-              name="consent"
+              id={FIELD_ID_MAP.privacyConsent}
+              name="privacyConsent"
               type="checkbox"
-              checked={values.consent}
+              checked={values.privacyConsent}
               onChange={handleChange}
               onBlur={handleBlur}
               disabled={isLoading}
               required
               aria-required="true"
-              aria-invalid={Boolean(errors.consent) || undefined}
+              aria-invalid={Boolean(errors.privacyConsent) || undefined}
               aria-describedby={
-                errors.consent ? `${FIELD_ID_MAP.consent}-error` : undefined
+                errors.privacyConsent
+                  ? `${FIELD_ID_MAP.privacyConsent}-error`
+                  : undefined
               }
               className="enquire-consent__checkbox"
             />
@@ -508,14 +539,14 @@ function EnquiryForm() {
             </span>
           </label>
 
-          {errors.consent && (
+          {errors.privacyConsent && (
             <p
-              id={`${FIELD_ID_MAP.consent}-error`}
+              id={`${FIELD_ID_MAP.privacyConsent}-error`}
               className="enquire-field__error enquire-consent__error"
               role="alert"
             >
               <AlertIcon />
-              <span>{errors.consent}</span>
+              <span>{errors.privacyConsent}</span>
             </p>
           )}
         </div>
@@ -538,7 +569,7 @@ function EnquiryForm() {
           {isLoading ? (
             <>
               <span className="enquire-submit__spinner" aria-hidden="true" />
-              <span>SENDING ENQUIRY…</span>
+              <span>Submitting...</span>
             </>
           ) : (
             <>
