@@ -47,6 +47,12 @@ test('Email validation accepts legitimate addresses and rejects malformed ones',
   assert.equal(isValidEmail('person gmail.com'), false)
   assert.equal(isValidEmail('person@@gmail.com'), false)
   assert.equal(isValidEmail('person..name@gmail.com'), false)
+  // URI delimiters blocked to prevent mailto: parameter injection
+  assert.equal(isValidEmail('user?subject=hi@company.com'), false)
+  assert.equal(isValidEmail('user&cc=evil@company.com'), false)
+  assert.equal(isValidEmail('user#frag@company.com'), false)
+  assert.equal(isValidEmail('user=1@company.com'), false)
+  assert.equal(isValidEmail('user%20@company.com'), false)
   assert.equal(isValidEmail(''), false)
   assert.equal(isValidEmail('a'.repeat(250) + '@x.com'), false)
 })
@@ -125,7 +131,7 @@ test('Test 6 & 7 — Missing or tampered occasion / quantity rejected', () => {
 })
 
 test('Test 8 — Invalid budgets rejected (empty, zero, negative, alpha, Infinity, NaN)', () => {
-  for (const badBudget of ['', 0, -100, 'abc', Number.POSITIVE_INFINITY, Number.NaN]) {
+  for (const badBudget of ['', 0, -100, 'abc', Number.POSITIVE_INFINITY, Number.NaN, 0.001, 1.005]) {
     const res = validateEnquiryBody({
       ...VALID_PAYLOAD,
       budgetPerHamper: badBudget,
@@ -133,6 +139,22 @@ test('Test 8 — Invalid budgets rejected (empty, zero, negative, alpha, Infinit
     assert.equal(res.valid, false, `Expected budget=${String(badBudget)} to fail`)
     assert.ok(res.errors.budgetPerHamper)
   }
+})
+
+test('Message rejects NUL bytes and lone UTF-16 surrogates', () => {
+  const nulRes = validateEnquiryBody({
+    ...VALID_PAYLOAD,
+    message: 'hello\u0000world',
+  })
+  assert.equal(nulRes.valid, false)
+  assert.ok(nulRes.errors.message)
+
+  const loneSurrogate = validateEnquiryBody({
+    ...VALID_PAYLOAD,
+    message: 'bad \uD800 text',
+  })
+  assert.equal(loneSurrogate.valid, false)
+  assert.ok(loneSurrogate.errors.message)
 })
 
 test('Test 9 — Empty optional message is allowed', () => {
@@ -301,11 +323,12 @@ test('Production CORS — POST from allowed origin includes Access-Control-Allow
   })
 })
 
-test('Production CORS — Vercel origin and custom env origin are allowed', async () => {
+test('Production CORS — Vercel origin and custom env origin are allowed when configured', async () => {
   await withProductionServer(
     {
       FRONTEND_URL: 'https://preview.example.com/',
-      CORS_ORIGIN: ' "https://second.example.com" ',
+      CORS_ORIGIN:
+        'https://bricks-media-technical-assessment.vercel.app, "https://second.example.com" ',
     },
     async (baseUrl) => {
       for (const origin of [

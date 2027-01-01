@@ -23,11 +23,12 @@ if (isProduction && !process.env.FRONTEND_URL && !process.env.CORS_ORIGIN) {
 if (
   isProduction &&
   (!process.env.COLLECTION_ACCESS_SECRET ||
-    process.env.COLLECTION_ACCESS_SECRET.length < 16)
+    process.env.COLLECTION_ACCESS_SECRET.length < 32)
 ) {
-  console.warn(
-    '[server] Warning: COLLECTION_ACCESS_SECRET is missing or shorter than 16 characters. Our Collection registrations will fail until configured.',
+  console.error(
+    '[server] Missing required environment variable: COLLECTION_ACCESS_SECRET must be configured (at least 32 random characters) in production.',
   )
+  process.exit(1)
 }
 
 const app = createApp()

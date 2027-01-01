@@ -1,17 +1,69 @@
 import crypto from 'node:crypto'
+import { parseCookies } from './adminCookie.js'
 
+export const COLLECTION_ACCESS_COOKIE = 'polka_collection_access'
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 180 // 180 days
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const MIN_SECRET_LENGTH = 32
 let ephemeralDevSecret = null
 
-function resolveSigningSecret() {
+function isProduction() {
+  return process.env.NODE_ENV === 'production'
+}
+
+export function getCollectionAccessCookie(req) {
+  const cookies = parseCookies(req.get('cookie') || '')
+  const token = cookies[COLLECTION_ACCESS_COOKIE]
+  return typeof token === 'string' && token.trim() ? token.trim() : ''
+}
+
+export function buildCollectionCookieHeader(
+  token,
+  { maxAgeSeconds = TOKEN_TTL_SECONDS } = {},
+) {
+  const parts = [
+    `${COLLECTION_ACCESS_COOKIE}=${encodeURIComponent(token)}`,
+    'Path=/api/collection-requests',
+    `Max-Age=${Math.max(0, Math.floor(maxAgeSeconds))}`,
+    'HttpOnly',
+    isProduction() ? 'SameSite=None' : 'SameSite=Lax',
+  ]
+  if (isProduction()) {
+    parts.push('Secure')
+  }
+  return parts.join('; ')
+}
+
+export function buildClearCollectionCookieHeader() {
+  const parts = [
+    `${COLLECTION_ACCESS_COOKIE}=`,
+    'Path=/api/collection-requests',
+    'Max-Age=0',
+    'Expires=Thu, 01 Jan 1970 00:00:00 GMT',
+    'HttpOnly',
+    isProduction() ? 'SameSite=None' : 'SameSite=Lax',
+  ]
+  if (isProduction()) {
+    parts.push('Secure')
+  }
+  return parts.join('; ')
+}
+
+export function hasValidSigningSecret() {
   const configured = process.env.COLLECTION_ACCESS_SECRET
-  if (configured && configured.length >= 16) {
+  return typeof configured === 'string' && configured.length >= MIN_SECRET_LENGTH
+}
+
+export function resolveSigningSecret() {
+  const configured = process.env.COLLECTION_ACCESS_SECRET
+  if (configured && configured.length >= MIN_SECRET_LENGTH) {
     return configured
   }
 
   if (process.env.NODE_ENV === 'production') {
     throw new Error(
-      'COLLECTION_ACCESS_SECRET environment variable must be configured (at least 16 characters) in production.',
+      `COLLECTION_ACCESS_SECRET environment variable must be configured (at least ${MIN_SECRET_LENGTH} characters) in production.`,
     )
   }
 
@@ -95,10 +147,22 @@ export function verifyCollectionAccessToken(token) {
     !payload ||
     payload.scope !== 'collection_catalogue' ||
     typeof payload.sub !== 'string' ||
+    !UUID_RE.test(payload.sub) ||
+    typeof payload.iat !== 'number' ||
+    !Number.isInteger(payload.iat) ||
+    payload.iat > nowSec + 60 ||
     typeof payload.exp !== 'number' ||
-    payload.exp <= nowSec
+    !Number.isInteger(payload.exp)
   ) {
-    return { valid: false }
+    return { valid: false, reason: 'invalid' }
+  }
+
+  if (payload.exp <= nowSec) {
+    return { valid: false, reason: 'expired' }
+  }
+
+  if (payload.exp - payload.iat > TOKEN_TTL_SECONDS + 60) {
+    return { valid: false, reason: 'invalid' }
   }
 
   return { valid: true, payload }

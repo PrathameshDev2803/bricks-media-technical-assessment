@@ -4,14 +4,22 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
+      - key: TRUST_PROXY
+        value: "1"
       - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL_CA
+        sync: false
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        sync: false
+      - key: COLLECTION_ACCESS_SECRET
         sync: false
       - key: FRONTEND_URL
         sync: false

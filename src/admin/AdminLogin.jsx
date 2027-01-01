@@ -296,6 +296,7 @@ function AdminLogin() {
                   onChange={handlePasswordChange}
                   autoComplete="current-password"
                   placeholder="Enter your password"
+                  maxLength={128}
                   disabled={isSubmitting}
                   required
                   aria-invalid={Boolean(fieldErrors.password) || undefined}

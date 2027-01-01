@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 import { CloseIcon } from './AdminIcons.jsx'
 import { formatAdminDate } from './adminFormatters.js'
 
+function safeMailtoHref(email) {
+  if (typeof email !== 'string') return '#'
+  const trimmed = email.trim()
+  const atIndex = trimmed.lastIndexOf('@')
+  if (atIndex <= 0 || atIndex === trimmed.length - 1) return '#'
+  const local = trimmed.slice(0, atIndex)
+  const domain = trimmed.slice(atIndex + 1)
+  return `mailto:${encodeURIComponent(local)}@${encodeURIComponent(domain)}`
+}
+
 export function EnquiryDetailModal({
   enquiry,
   isUpdating,
@@ -74,7 +84,7 @@ export function EnquiryDetailModal({
             <div>
               <dt>Email</dt>
               <dd>
-                <a href={`mailto:${enquiry.email}`} className="admin-link">
+                <a href={safeMailtoHref(enquiry.email)} className="admin-link">
                   {enquiry.email}
                 </a>
               </dd>
@@ -237,7 +247,7 @@ export function CatalogueDetailModal({ record, onClose }) {
             <div className="admin-detail-span">
               <dt>Email Address</dt>
               <dd>
-                <a href={`mailto:${record.email}`} className="admin-link">
+                <a href={safeMailtoHref(record.email)} className="admin-link">
                   {record.email}
                 </a>
               </dd>

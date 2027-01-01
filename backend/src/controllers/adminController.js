@@ -1,5 +1,6 @@
 import { isValidEmail } from '../validators/enquiryValidator.js'
 import {
+  MAX_PASSWORD_LENGTH,
   hashPassword,
   validatePasswordStrength,
   verifyPassword,
@@ -7,15 +8,15 @@ import {
 import {
   buildAdminSessionCookieHeader,
   buildClearAdminSessionCookieHeader,
+  getAdminSessionCookie,
 } from '../utils/adminCookie.js'
 import {
   createAdminSession,
   findAdminByEmail,
   findAdminById,
   logAdminActivity,
-  revokeOtherSessions,
   revokeSessionByToken,
-  updateAdminPassword,
+  rotateAdminPasswordAndSession,
 } from '../services/adminAuthService.js'
 import {
   getCatalogueAccessById,
@@ -44,7 +45,12 @@ export async function handleAdminLogin(req, res, next) {
     const password =
       typeof req.body?.password === 'string' ? req.body.password : ''
 
-    if (!email || !isValidEmail(email) || !password) {
+    if (
+      !email ||
+      !isValidEmail(email) ||
+      !password ||
+      password.length > MAX_PASSWORD_LENGTH
+    ) {
       return res.status(400).json({
         success: false,
         message: 'Please enter a valid email address and password.',
@@ -58,13 +64,44 @@ export async function handleAdminLogin(req, res, next) {
     )
 
     if (!admin || !passwordOk) {
+      try {
+        await logAdminActivity({
+          adminId: admin?.id || null,
+          entityType: 'auth',
+          action: 'login_failed',
+          summary: 'Failed admin sign-in attempt',
+        })
+      } catch {
+        // Do not block auth responses if activity logging is temporarily unavailable
+      }
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password.',
       })
     }
 
+    // Revoke any pre-existing session cookie before issuing a fresh session (prevents session fixation)
+    const priorToken = getAdminSessionCookie(req)
+    if (priorToken) {
+      try {
+        await revokeSessionByToken(priorToken)
+      } catch {
+        // Safe to proceed; new session token is always freshly generated
+      }
+    }
+
     const session = await createAdminSession(admin.id)
+
+    try {
+      await logAdminActivity({
+        adminId: admin.id,
+        entityType: 'auth',
+        action: 'login_succeeded',
+        summary: `Admin signed in (${admin.name})`,
+      })
+    } catch {
+      // Non-fatal audit write failure
+    }
 
     res.setHeader(
       'Set-Cookie',
@@ -91,6 +128,16 @@ export async function handleAdminLogin(req, res, next) {
 export async function handleAdminLogout(req, res, next) {
   try {
     await revokeSessionByToken(req.admin.token)
+    try {
+      await logAdminActivity({
+        adminId: req.admin.id,
+        entityType: 'auth',
+        action: 'logout',
+        summary: `Admin signed out (${req.admin.name})`,
+      })
+    } catch {
+      // Non-fatal audit write failure
+    }
     res.setHeader('Set-Cookie', buildClearAdminSessionCookieHeader())
     return res.status(200).json({
       success: true,
@@ -159,14 +206,17 @@ export async function handleChangePassword(req, res, next) {
     }
 
     const newHash = hashPassword(newPassword)
-    await updateAdminPassword(admin.id, newHash)
-    await revokeOtherSessions(admin.id, req.admin.token)
-    await logAdminActivity({
+    const freshSession = await rotateAdminPasswordAndSession({
       adminId: admin.id,
-      entityType: 'auth',
-      action: 'password_changed',
-      summary: `Password updated by ${admin.name}`,
+      adminName: admin.name,
+      newPasswordHash: newHash,
     })
+
+    // Rotate the caller's session cookie atomically alongside password update
+    res.setHeader(
+      'Set-Cookie',
+      buildAdminSessionCookieHeader(freshSession.token),
+    )
 
     return res.status(200).json({
       success: true,
@@ -276,25 +326,11 @@ export async function handleUpdateEnquiryStatus(req, res, next) {
       })
     }
 
-    const updated = await updateEnquiryStatus(id, status)
+    const updated = await updateEnquiryStatus(id, status, req.admin.id)
     if (!updated) {
       return res.status(404).json({
         success: false,
         message: 'Enquiry not found.',
-      })
-    }
-
-    if (updated.previousStatus !== status) {
-      const verb =
-        status === 'Resolved'
-          ? `Enquiry resolved for ${updated.enquiry.name}`
-          : `Enquiry for ${updated.enquiry.name} marked as ${status}`
-      await logAdminActivity({
-        adminId: req.admin.id,
-        entityType: 'enquiry',
-        entityId: updated.enquiry.id,
-        action: 'status_changed',
-        summary: verb,
       })
     }
 

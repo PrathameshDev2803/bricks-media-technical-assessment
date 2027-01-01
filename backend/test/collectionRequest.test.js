@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
 import { validateCollectionRequestBody } from '../src/validators/collectionRequestValidator.js'
 import {
+  COLLECTION_ACCESS_COOKIE,
+  buildCollectionCookieHeader,
   signCollectionAccessToken,
   verifyCollectionAccessToken,
 } from '../src/utils/accessToken.js'
@@ -167,11 +170,16 @@ test('Collection validator blocks honeypot spam', () => {
 
 test('Access token signs, verifies, and rejects tampered/malformed tokens', () => {
   process.env.COLLECTION_ACCESS_SECRET = 'test-signing-secret-at-least-32-chars'
-  const token = signCollectionAccessToken({ requestId: 'req-uuid-123' })
+  const token = signCollectionAccessToken({
+    requestId: 'c091676b-4f3d-4b28-960d-c3081a7dceb6',
+  })
   assert.equal(verifyCollectionAccessToken(token).valid, true)
   assert.equal(verifyCollectionAccessToken(`${token}x`).valid, false)
   assert.equal(verifyCollectionAccessToken('not-a-token').valid, false)
   assert.equal(verifyCollectionAccessToken('').valid, false)
+  // Non-UUID subject rejected even when properly signed
+  const badSub = signCollectionAccessToken({ requestId: 'not-a-uuid' })
+  assert.equal(verifyCollectionAccessToken(badSub).valid, false)
 })
 
 test('POST /api/collection-requests rejects invalid body with 400', async () => {
@@ -214,13 +222,16 @@ test('GET /api/collection-requests/verify grants valid token and denies missing/
     })
     assert.equal(bad.status, 401)
 
-    const token = signCollectionAccessToken({ requestId: 'req-uuid-123' })
+    const token = signCollectionAccessToken({
+      requestId: 'c091676b-4f3d-4b28-960d-c3081a7dceb6',
+    })
     const ok = await fetch(`${baseUrl}/api/collection-requests/verify`, {
       headers: { Authorization: `Bearer ${token}` },
     })
     const okBody = await ok.json()
     assert.equal(ok.status, 200)
     assert.equal(okBody.granted, true)
+    assert.ok((ok.headers.get('cache-control') || '').includes('no-store'))
   })
 })
 
@@ -240,4 +251,121 @@ test('Production CORS allows preflight to /api/collection-requests', async () =>
       'https://bricksmedia.prathameshjadhav.com',
     )
   })
+})
+
+function signExpiredToken(secret) {
+  const past = Math.floor(Date.now() / 1000) - 3600
+  const payload = {
+    sub: 'c091676b-4f3d-4b28-960d-c3081a7dceb6',
+    scope: 'collection_catalogue',
+    iat: past - 60,
+    exp: past,
+  }
+  const encoded = Buffer.from(JSON.stringify(payload))
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+  const sig = Buffer.from(
+    crypto.createHmac('sha256', secret).update(encoded).digest(),
+  )
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+  return `${encoded}.${sig}`
+}
+
+test('GET /api/collection-requests/catalogue.pdf blocks unauthorised, tampered, and expired tokens', async () => {
+  const secret = 'test-signing-secret-at-least-32-chars'
+  await withServer({ COLLECTION_ACCESS_SECRET: secret }, async (baseUrl) => {
+    const missing = await fetch(`${baseUrl}/api/collection-requests/catalogue.pdf`)
+    assert.equal(missing.status, 401)
+    assert.equal(
+      (missing.headers.get('content-type') || '').includes('application/pdf'),
+      false,
+    )
+
+    const bad = await fetch(`${baseUrl}/api/collection-requests/catalogue.pdf`, {
+      headers: { Authorization: 'Bearer fake.token' },
+    })
+    assert.equal(bad.status, 401)
+
+    const expired = await fetch(
+      `${baseUrl}/api/collection-requests/catalogue.pdf`,
+      {
+        headers: { Authorization: `Bearer ${signExpiredToken(secret)}` },
+      },
+    )
+    assert.equal(expired.status, 401)
+    const expBody = await expired.json()
+    assert.equal(expBody.expired, true)
+    assert.equal(expBody.code, 'TOKEN_EXPIRED')
+  })
+})
+
+test('GET /api/collection-requests/catalogue.pdf streams private PDF with HttpOnly cookie, Bearer, and Range support', async () => {
+  const secret = 'test-signing-secret-at-least-32-chars'
+  await withServer({ COLLECTION_ACCESS_SECRET: secret }, async (baseUrl) => {
+    const token = signCollectionAccessToken({
+      requestId: 'c091676b-4f3d-4b28-960d-c3081a7dceb6',
+    })
+
+    // Valid Bearer full response
+    const full = await fetch(`${baseUrl}/api/collection-requests/catalogue.pdf`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    assert.equal(full.status, 200)
+    assert.equal(full.headers.get('content-type'), 'application/pdf')
+    assert.ok((full.headers.get('cache-control') || '').includes('no-store'))
+    assert.ok(
+      (full.headers.get('content-disposition') || '').startsWith('inline'),
+    )
+    assert.equal(full.headers.get('x-content-type-options'), 'nosniff')
+    const bytes = new Uint8Array(await full.arrayBuffer())
+    assert.equal(bytes.length, 2575270)
+    assert.equal(Buffer.from(bytes.slice(0, 5)).toString('ascii'), '%PDF-')
+
+    // Valid HttpOnly cookie + HTTP Range request
+    const partial = await fetch(
+      `${baseUrl}/api/collection-requests/catalogue.pdf`,
+      {
+        headers: {
+          Cookie: `${COLLECTION_ACCESS_COOKIE}=${encodeURIComponent(token)}`,
+          Range: 'bytes=0-1023',
+        },
+      },
+    )
+    assert.equal(partial.status, 206)
+    assert.equal(partial.headers.get('content-range'), 'bytes 0-1023/2575270')
+    const slice = new Uint8Array(await partial.arrayBuffer())
+    assert.equal(slice.length, 1024)
+
+    // Unsatisfiable range returns 416
+    const badRange = await fetch(
+      `${baseUrl}/api/collection-requests/catalogue.pdf`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Range: 'bytes=99999999-100000000',
+        },
+      },
+    )
+    assert.equal(badRange.status, 416)
+  })
+})
+
+test('Collection cookie helper sets HttpOnly, Path, SameSite, and Secure in production', () => {
+  const prevEnv = process.env.NODE_ENV
+  try {
+    process.env.NODE_ENV = 'production'
+    const hdr = buildCollectionCookieHeader('tok.sig')
+    assert.ok(hdr.includes(`${COLLECTION_ACCESS_COOKIE}=tok.sig`))
+    assert.ok(hdr.includes('HttpOnly'))
+    assert.ok(hdr.includes('Secure'))
+    assert.ok(hdr.includes('SameSite=None'))
+    assert.ok(hdr.includes('Path=/api/collection-requests'))
+  } finally {
+    process.env.NODE_ENV = prevEnv
+  }
 })

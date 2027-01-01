@@ -1,18 +1,22 @@
 import { getPool } from '../config/database.js'
 
 const VALID_STATUSES = ['New', 'Contacted', 'Resolved']
-const RANGE_DAYS = {
-  '7d': 7,
-  '30d': 30,
-  '90d': 90,
-  all: null,
-}
+const MAX_PAGE = 10000
+const RANGE_DAYS = new Map([
+  ['7d', 7],
+  ['30d', 30],
+  ['90d', 90],
+  ['all', null],
+])
 
 export function resolveRangeStart(rangeKey = '30d') {
-  const days = RANGE_DAYS[rangeKey]
-  if (days === undefined) return { key: '30d', days: 30, start: daysAgo(30) }
+  const keyStr = typeof rangeKey === 'string' ? rangeKey : '30d'
+  if (!RANGE_DAYS.has(keyStr)) {
+    return { key: '30d', days: 30, start: daysAgo(30) }
+  }
+  const days = RANGE_DAYS.get(keyStr)
   if (days === null) return { key: 'all', days: null, start: null }
-  return { key: rangeKey, days, start: daysAgo(days) }
+  return { key: keyStr, days, start: daysAgo(days) }
 }
 
 function daysAgo(days) {
@@ -32,7 +36,31 @@ export function isValidUuid(value) {
 }
 
 export function isValidDateParam(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim())
+  if (typeof value !== 'string') return false
+  const trimmed = value.trim()
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed)
+  if (!match) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const dt = new Date(Date.UTC(year, month - 1, day))
+  return (
+    dt.getUTCFullYear() === year &&
+    dt.getUTCMonth() === month - 1 &&
+    dt.getUTCDate() === day
+  )
+}
+
+export function clampPage(raw) {
+  const parsed = Number.parseInt(raw, 10)
+  if (!Number.isFinite(parsed) || parsed < 1) return 1
+  return Math.min(parsed, MAX_PAGE)
+}
+
+export function clampLimit(raw, fallback = 10, max = 50) {
+  const parsed = Number.parseInt(raw, 10)
+  if (!Number.isFinite(parsed)) return fallback
+  return Math.min(Math.max(parsed, 1), max)
 }
 
 export function escapeLikePattern(value) {
@@ -241,14 +269,14 @@ export async function listEnquiries({
   limit = 10,
 } = {}) {
   const pool = getPool()
-  const safePage = Math.max(Number.parseInt(page, 10) || 1, 1)
-  const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 10, 1), 50)
+  const safePage = clampPage(page)
+  const safeLimit = clampLimit(limit, 10, 50)
   const offset = (safePage - 1) * safeLimit
 
   const conditions = []
   const params = []
 
-  const trimmedQ = String(q || '').trim()
+  const trimmedQ = String(q || '').trim().slice(0, 200)
   if (trimmedQ) {
     params.push(`%${escapeLikePattern(trimmedQ)}%`)
     const idx = params.length
@@ -263,12 +291,12 @@ export async function listEnquiries({
   }
 
   if (isValidDateParam(from)) {
-    params.push(`${from}T00:00:00.000Z`)
+    params.push(`${from.trim()}T00:00:00.000Z`)
     conditions.push(`created_at >= $${params.length}`)
   }
 
   if (isValidDateParam(to)) {
-    params.push(`${to}T23:59:59.999Z`)
+    params.push(`${to.trim()}T23:59:59.999Z`)
     conditions.push(`created_at <= $${params.length}`)
   }
 
@@ -331,28 +359,56 @@ export async function getEnquiryById(id) {
   return rows[0] ? formatEnquiry(rows[0]) : null
 }
 
-export async function updateEnquiryStatus(id, nextStatus) {
+export async function updateEnquiryStatus(id, nextStatus, adminId = null) {
+  if (!VALID_STATUSES.includes(nextStatus)) {
+    throw new Error('Invalid enquiry status.')
+  }
   const pool = getPool()
-  const existing = await pool.query(
-    `SELECT id, name, status FROM enquiries WHERE id = $1 LIMIT 1`,
-    [id],
-  )
-  if (!existing.rows[0]) return null
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const existing = await client.query(
+      `SELECT id, name, status FROM enquiries WHERE id = $1 FOR UPDATE`,
+      [id],
+    )
+    if (!existing.rows[0]) {
+      await client.query('ROLLBACK')
+      return null
+    }
 
-  const previousStatus = existing.rows[0].status
-  const { rows } = await pool.query(
-    `UPDATE enquiries
-     SET status = $1
-     WHERE id = $2
-     RETURNING id, name, company_name, email, phone, occasion,
-               quantity_required, budget_per_hamper, message,
-               privacy_consent, consented_at, status, created_at, updated_at`,
-    [nextStatus, id],
-  )
+    const previousStatus = existing.rows[0].status
+    const { rows } = await client.query(
+      `UPDATE enquiries
+       SET status = $1
+       WHERE id = $2
+       RETURNING id, name, company_name, email, phone, occasion,
+                 quantity_required, budget_per_hamper, message,
+                 privacy_consent, consented_at, status, created_at, updated_at`,
+      [nextStatus, id],
+    )
 
-  return {
-    enquiry: formatEnquiry(rows[0]),
-    previousStatus,
+    if (previousStatus !== nextStatus) {
+      const verb =
+        nextStatus === 'Resolved'
+          ? `Enquiry resolved for ${rows[0].name}`
+          : `Enquiry for ${rows[0].name} marked as ${nextStatus}`
+      await client.query(
+        `INSERT INTO admin_activity_logs (admin_id, entity_type, entity_id, action, summary)
+         VALUES ($1, 'enquiry', $2, 'status_changed', $3)`,
+        [adminId, rows[0].id, verb],
+      )
+    }
+
+    await client.query('COMMIT')
+    return {
+      enquiry: formatEnquiry(rows[0]),
+      previousStatus,
+    }
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
+  } finally {
+    client.release()
   }
 }
 
@@ -364,14 +420,14 @@ export async function listCatalogueAccess({
   limit = 10,
 } = {}) {
   const pool = getPool()
-  const safePage = Math.max(Number.parseInt(page, 10) || 1, 1)
-  const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 10, 1), 50)
+  const safePage = clampPage(page)
+  const safeLimit = clampLimit(limit, 10, 50)
   const offset = (safePage - 1) * safeLimit
 
   const conditions = []
   const params = []
 
-  const trimmedQ = String(q || '').trim()
+  const trimmedQ = String(q || '').trim().slice(0, 200)
   if (trimmedQ) {
     params.push(`%${escapeLikePattern(trimmedQ)}%`)
     const idx = params.length
@@ -381,12 +437,12 @@ export async function listCatalogueAccess({
   }
 
   if (isValidDateParam(from)) {
-    params.push(`${from}T00:00:00.000Z`)
+    params.push(`${from.trim()}T00:00:00.000Z`)
     conditions.push(`created_at >= $${params.length}`)
   }
 
   if (isValidDateParam(to)) {
-    params.push(`${to}T23:59:59.999Z`)
+    params.push(`${to.trim()}T23:59:59.999Z`)
     conditions.push(`created_at <= $${params.length}`)
   }
 

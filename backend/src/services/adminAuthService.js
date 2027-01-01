@@ -88,14 +88,76 @@ export async function revokeOtherSessions(adminId, currentToken) {
   )
 }
 
-export async function updateAdminPassword(adminId, newPasswordHash) {
-  const pool = getPool()
-  await pool.query(
+export async function revokeAllSessionsForAdmin(adminId, client = null) {
+  const executor = client || getPool()
+  await executor.query(
+    `UPDATE admin_sessions
+     SET revoked_at = NOW()
+     WHERE admin_id = $1
+       AND revoked_at IS NULL`,
+    [adminId],
+  )
+}
+
+export async function updateAdminPassword(
+  adminId,
+  newPasswordHash,
+  client = null,
+) {
+  const executor = client || getPool()
+  await executor.query(
     `UPDATE admins
      SET password_hash = $1
      WHERE id = $2`,
     [newPasswordHash, adminId],
   )
+}
+
+export async function rotateAdminPasswordAndSession({
+  adminId,
+  adminName,
+  newPasswordHash,
+}) {
+  const pool = getPool()
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    await client.query(
+      `UPDATE admins
+       SET password_hash = $1
+       WHERE id = $2`,
+      [newPasswordHash, adminId],
+    )
+    await client.query(
+      `UPDATE admin_sessions
+       SET revoked_at = NOW()
+       WHERE admin_id = $1
+         AND revoked_at IS NULL`,
+      [adminId],
+    )
+    const token = generateSessionToken()
+    const tokenHash = hashSessionToken(token)
+    const expiresAt = new Date(
+      Date.now() + SESSION_DURATION_HOURS * 60 * 60 * 1000,
+    ).toISOString()
+    await client.query(
+      `INSERT INTO admin_sessions (admin_id, token_hash, expires_at)
+       VALUES ($1, $2, $3)`,
+      [adminId, tokenHash, expiresAt],
+    )
+    await client.query(
+      `INSERT INTO admin_activity_logs (admin_id, entity_type, entity_id, action, summary)
+       VALUES ($1, 'auth', NULL, 'password_changed', $2)`,
+      [adminId, `Password updated by ${adminName}`],
+    )
+    await client.query('COMMIT')
+    return { token, expiresAt }
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
+  } finally {
+    client.release()
+  }
 }
 
 export async function logAdminActivity({
@@ -104,9 +166,9 @@ export async function logAdminActivity({
   entityId = null,
   action,
   summary,
-}) {
-  const pool = getPool()
-  await pool.query(
+}, client = null) {
+  const executor = client || getPool()
+  await executor.query(
     `INSERT INTO admin_activity_logs (admin_id, entity_type, entity_id, action, summary)
      VALUES ($1, $2, $3, $4, $5)`,
     [adminId, entityType, entityId, action, summary],

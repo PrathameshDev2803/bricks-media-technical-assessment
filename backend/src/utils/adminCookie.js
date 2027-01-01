@@ -25,7 +25,8 @@ export function parseCookies(cookieHeader) {
     if (eqIdx === -1) continue
     const key = part.slice(0, eqIdx).trim()
     const rawValue = part.slice(eqIdx + 1).trim()
-    if (!key) continue
+    // RFC 6265: preserve first occurrence (never allow a trailing duplicate to shadow a session cookie)
+    if (!key || Object.hasOwn(cookies, key)) continue
     try {
       cookies[key] = decodeURIComponent(rawValue)
     } catch {
@@ -34,6 +35,21 @@ export function parseCookies(cookieHeader) {
   }
 
   return cookies
+}
+
+export function hasDuplicateAdminSessionCookie(req) {
+  const cookieHeader = req.get('cookie') || ''
+  if (!cookieHeader) return false
+  let count = 0
+  for (const part of cookieHeader.split(';')) {
+    const eqIdx = part.indexOf('=')
+    if (eqIdx === -1) continue
+    if (part.slice(0, eqIdx).trim() === ADMIN_SESSION_COOKIE) {
+      count += 1
+      if (count > 1) return true
+    }
+  }
+  return false
 }
 
 export function getAdminSessionCookie(req) {

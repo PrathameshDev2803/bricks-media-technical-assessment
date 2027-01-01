@@ -1,0 +1,484 @@
+/* =========================================================================
+   POLKA COLLECTIVE — READ-ONLY PRODUCT CATALOGUE PDF VIEWER
+   Warm cream stationery aesthetic; zero download/print controls.
+   ========================================================================= */
+
+.pdf-viewer {
+  --bg: #faf3ea;
+  --surface: #fcf7ef;
+  --body: #5b5044;
+  --gold: #c9a227;
+  --gold-deep: #8a6a0c;
+  --ink: #241c14;
+  --line: #e3d2ae;
+  --teal: #1b5e63;
+  --teal-hover: #14494d;
+  --sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  min-height: calc(100dvh - 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3.2vw, 36px) clamp(14px, 4vw, 40px) clamp(32px, 5vw, 56px);
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--sans);
+  box-sizing: border-box;
+}
+
+.pdf-viewer *,
+.pdf-viewer *::before,
+.pdf-viewer *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.pdf-viewer__header {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pdf-viewer__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pdf-viewer__logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pdf-viewer__divider {
+  width: 1px;
+  height: 30px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.pdf-viewer__eyebrow {
+  margin: 0 0 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.pdf-viewer__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.pdf-viewer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.pdf-viewer__back svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdf-viewer__back:hover {
+    border-color: var(--gold);
+    background: #fffdf8;
+  }
+}
+
+.pdf-viewer__back:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Toolbar */
+.pdf-viewer__toolbar {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(36, 28, 20, 0.05);
+}
+
+.pdf-viewer__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-viewer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+
+.pdf-viewer__btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.pdf-viewer__btn--icon {
+  width: 44px;
+  padding: 0;
+}
+
+.pdf-viewer__btn--active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdf-viewer__btn:hover:not(:disabled):not(.pdf-viewer__btn--active) {
+    border-color: var(--gold);
+    background: #faf3ea;
+  }
+}
+
+.pdf-viewer__btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.pdf-viewer__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pdf-viewer__page-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-viewer__page-input {
+  width: 52px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pdf-viewer__page-input:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(27, 94, 99, 0.14);
+}
+
+.pdf-viewer__page-total {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--body);
+  padding-right: 4px;
+}
+
+.pdf-viewer__zoom-readout {
+  min-width: 48px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pdf-viewer__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Main viewing stage */
+.pdf-viewer__stage {
+  width: 100%;
+  max-width: 1120px;
+  min-height: clamp(420px, 68dvh, 860px);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #f2e8da;
+  overflow: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pdf-viewer__canvas-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: auto;
+}
+
+.pdf-viewer__canvas {
+  display: block;
+  max-width: none;
+  height: auto;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgba(36, 28, 20, 0.16);
+  transition: opacity 180ms var(--ease);
+}
+
+.pdf-viewer__canvas--rendering {
+  opacity: 0.72;
+}
+
+/* Loading / Denied / Expired / Error States */
+.pdf-viewer__state {
+  margin: auto;
+  max-width: 460px;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 34px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 14px 36px rgba(36, 28, 20, 0.06);
+}
+
+.pdf-viewer__spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(201, 162, 39, 0.28);
+  border-top-color: var(--gold-deep);
+  animation: pdfSpin 750ms linear infinite;
+}
+
+@keyframes pdfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pdf-viewer__state-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.pdf-viewer__state-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.pdf-viewer__state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pdf-viewer__cta,
+.pdf-viewer__cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.pdf-viewer__cta {
+  border: 1.5px solid var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.pdf-viewer__cta-ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdf-viewer__cta:hover {
+    background: var(--teal-hover);
+    transform: translateY(-1px);
+  }
+  .pdf-viewer__cta-ghost:hover {
+    border-color: var(--gold);
+  }
+}
+
+.pdf-viewer__note {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--body);
+}
+
+.pdf-viewer__note a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Polite print restriction for the view-only brochure */
+@media print {
+  .pdf-viewer__stage,
+  .pdf-viewer__toolbar {
+    display: none !important;
+  }
+  .pdf-viewer::after {
+    content: 'The Polka Collective catalogue is available for online viewing only.';
+    display: block;
+    padding: 48px 24px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    color: #241c14;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 720px) {
+  .pdf-viewer__toolbar {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .pdf-viewer__group {
+    justify-content: center;
+  }
+
+  .pdf-viewer__btn-label {
+    display: none;
+  }
+
+  .pdf-viewer__btn--fit {
+    padding: 0 12px;
+  }
+
+  .pdf-viewer__btn--fit .pdf-viewer__btn-label {
+    display: inline;
+  }
+
+  .pdf-viewer__stage {
+    padding: 12px;
+    border-radius: 14px;
+    min-height: 56dvh;
+  }
+
+  .pdf-viewer__header {
+    gap: 10px;
+  }
+
+  .pdf-viewer__divider {
+    display: none;
+  }
+
+  .pdf-viewer__logo {
+    height: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pdf-viewer__btn--fit .pdf-viewer__btn-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-viewer__spinner {
+    animation: none;
+  }
+  .pdf-viewer__back,
+  .pdf-viewer__btn,
+  .pdf-viewer__canvas,
+  .pdf-viewer__cta,
+  .pdf-viewer__cta-ghost {
+    transition: none;
+  }
+}

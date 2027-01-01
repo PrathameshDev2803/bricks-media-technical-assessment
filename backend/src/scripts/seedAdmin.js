@@ -35,18 +35,39 @@ async function seedAdmin() {
 
   try {
     if (resetPassword) {
-      const { rows } = await pool.query(
-        `INSERT INTO admins (name, email, password_hash)
-         VALUES ($1, $2, $3)
-         ON CONFLICT (email)
-         DO UPDATE SET name = EXCLUDED.name, password_hash = EXCLUDED.password_hash
-         RETURNING id, name, email, created_at`,
-        [name, email, passwordHash],
-      )
-      console.log(
-        '[seed:admin] Admin account created/reset:',
-        rows[0].email,
-      )
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        const { rows } = await client.query(
+          `INSERT INTO admins (name, email, password_hash)
+           VALUES ($1, $2, $3)
+           ON CONFLICT (email)
+           DO UPDATE SET name = EXCLUDED.name, password_hash = EXCLUDED.password_hash
+           RETURNING id, name, email, created_at`,
+          [name, email, passwordHash],
+        )
+        const adminRow = rows[0]
+        const revoked = await client.query(
+          `UPDATE admin_sessions
+           SET revoked_at = NOW()
+           WHERE admin_id = $1 AND revoked_at IS NULL`,
+          [adminRow.id],
+        )
+        await client.query(
+          `INSERT INTO admin_activity_logs (admin_id, entity_type, action, summary)
+           VALUES ($1, 'auth', 'password_reset', $2)`,
+          [adminRow.id, `Password reset via CLI for ${adminRow.name}`],
+        )
+        await client.query('COMMIT')
+        console.log(
+          `[seed:admin] Admin account created/reset: ${adminRow.email} (revoked ${revoked.rowCount} active session(s))`,
+        )
+      } catch (err) {
+        await client.query('ROLLBACK')
+        throw err
+      } finally {
+        client.release()
+      }
       return
     }
 

@@ -56,3 +56,18 @@ CREATE TRIGGER trg_enquiries_updated_at
   BEFORE UPDATE ON enquiries
   FOR EACH ROW
   EXECUTE FUNCTION set_enquiries_updated_at();
+
+-- Supabase Row Level Security (blocks anon/authenticated PostgREST access; backend owner role bypasses RLS)
+ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.enquiries FROM anon';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.enquiries FROM authenticated';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'PUBLIC') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.enquiries FROM PUBLIC';
+  END IF;
+END $$;

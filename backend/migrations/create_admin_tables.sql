@@ -61,3 +61,24 @@ CREATE TRIGGER trg_admins_updated_at
   BEFORE UPDATE ON admins
   FOR EACH ROW
   EXECUTE FUNCTION set_admins_updated_at();
+
+-- Supabase Row Level Security (blocks anon/authenticated PostgREST access; backend owner role bypasses RLS)
+ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.admin_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.admin_activity_logs ENABLE ROW LEVEL SECURITY;
+DO $$
+DECLARE
+  tbl text;
+BEGIN
+  FOREACH tbl IN ARRAY ARRAY['admins', 'admin_sessions', 'admin_activity_logs'] LOOP
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+      EXECUTE format('REVOKE ALL ON TABLE public.%I FROM anon', tbl);
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+      EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated', tbl);
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'PUBLIC') THEN
+      EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC', tbl);
+    END IF;
+  END LOOP;
+END $$;

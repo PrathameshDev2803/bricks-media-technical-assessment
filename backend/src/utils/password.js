@@ -2,6 +2,9 @@ import crypto from 'node:crypto'
 
 const SCRYPT_KEYLEN = 64
 const SALT_BYTES = 16
+const SALT_HEX_RE = /^[0-9a-f]{32}$/
+const HASH_HEX_RE = /^[0-9a-f]{128}$/
+export const MAX_PASSWORD_LENGTH = 128
 
 /**
  * Hashes a plaintext password using Node's built-in scrypt with a random salt.
@@ -18,10 +21,14 @@ export function hashPassword(password) {
 
 /**
  * Verifies a plaintext password against a stored scrypt hash using constant-time comparison.
+ * Strictly validates salt and digest hex lengths so malformed DB hashes can never produce
+ * a zero-byte timingSafeEqual match.
  */
 export function verifyPassword(password, storedHash) {
   if (
     typeof password !== 'string' ||
+    password.length === 0 ||
+    password.length > MAX_PASSWORD_LENGTH ||
     typeof storedHash !== 'string' ||
     !storedHash.startsWith('scrypt$')
   ) {
@@ -32,17 +39,15 @@ export function verifyPassword(password, storedHash) {
   if (parts.length !== 3) return false
 
   const [, salt, hashHex] = parts
-  if (!salt || !hashHex) return false
-
-  let expected
-  try {
-    expected = Buffer.from(hashHex, 'hex')
-  } catch {
+  if (!SALT_HEX_RE.test(salt) || !HASH_HEX_RE.test(hashHex)) {
     return false
   }
 
-  const derived = crypto.scryptSync(password, salt, expected.length)
-  if (derived.length !== expected.length) return false
+  const expected = Buffer.from(hashHex, 'hex')
+  if (expected.length !== SCRYPT_KEYLEN) return false
+
+  const derived = crypto.scryptSync(password, salt, SCRYPT_KEYLEN)
+  if (derived.length !== SCRYPT_KEYLEN) return false
 
   return crypto.timingSafeEqual(derived, expected)
 }

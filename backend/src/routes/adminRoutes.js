@@ -1,9 +1,14 @@
 import { Router } from 'express'
 import {
   createRequireAdminCsrf,
+  createRequireLoginCsrf,
+  noStoreHeaders,
   requireAdminAuth,
 } from '../middleware/adminAuth.js'
-import { adminLoginRateLimiter } from '../middleware/rateLimiter.js'
+import {
+  adminChangePasswordRateLimiter,
+  adminLoginRateLimiter,
+} from '../middleware/rateLimiter.js'
 import {
   handleAdminLogin,
   handleAdminLogout,
@@ -22,10 +27,19 @@ import {
 
 export function createAdminRoutes(getAllowedOrigins) {
   const router = Router()
+  const requireLoginCsrf = createRequireLoginCsrf(getAllowedOrigins)
   const requireAdminCsrf = createRequireAdminCsrf(getAllowedOrigins)
 
-  // Public admin auth route (rate-limited)
-  router.post('/login', adminLoginRateLimiter, handleAdminLogin)
+  // Prevent browser/proxy caching of all admin responses
+  router.use(noStoreHeaders)
+
+  // Public admin auth route (rate-limited + origin/CSRF guarded for browsers)
+  router.post(
+    '/login',
+    adminLoginRateLimiter,
+    requireLoginCsrf,
+    handleAdminLogin,
+  )
 
   // All routes below require a verified active session in PostgreSQL
   router.use(requireAdminAuth)
@@ -34,7 +48,11 @@ export function createAdminRoutes(getAllowedOrigins) {
 
   router.post('/logout', handleAdminLogout)
   router.get('/me', handleAdminMe)
-  router.put('/change-password', handleChangePassword)
+  router.put(
+    '/change-password',
+    adminChangePasswordRateLimiter,
+    handleChangePassword,
+  )
 
   router.get('/dashboard/stats', handleDashboardStats)
   router.get('/dashboard/submissions-over-time', handleSubmissionsOverTime)

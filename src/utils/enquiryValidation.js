@@ -84,7 +84,7 @@ export function isValidEmail(raw) {
   if (local.length > 64 || domain.length > 253) return false
   if (local.startsWith('.') || local.endsWith('.')) return false
   if (domain.startsWith('.') || domain.endsWith('.')) return false
-  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false
+  if (!/^[A-Za-z0-9.!$'*+^_`{|}~-]+$/.test(local)) return false
 
   const labels = domain.split('.')
   if (labels.length < 2) return false
@@ -203,6 +203,14 @@ export function validateField(fieldName, values) {
 
     case 'message': {
       const trimmed = String(rawValue ?? '').trim()
+      const hasInvalidUnicode =
+        trimmed.includes('\u0000') ||
+        (typeof trimmed.isWellFormed === 'function'
+          ? !trimmed.isWellFormed()
+          : /[\uD800-\uDFFF]/.test(trimmed))
+      if (hasInvalidUnicode) {
+        return 'Message contains unsupported control characters.'
+      }
       if (trimmed.length > MAX_MESSAGE_LENGTH) {
         return 'Message must be 2000 characters or fewer.'
       }

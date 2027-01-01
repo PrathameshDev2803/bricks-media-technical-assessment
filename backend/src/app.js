@@ -34,7 +34,10 @@ export function getAllowedOrigins() {
     .filter((origin) => origin && origin !== '*')
 
   if (isProduction) {
-    return Array.from(new Set([...PRODUCTION_ORIGINS, ...configured]))
+    // Honour explicit FRONTEND_URL / CORS_ORIGIN when set; fall back to defaults only if empty.
+    return configured.length > 0
+      ? Array.from(new Set(configured))
+      : Array.from(new Set(PRODUCTION_ORIGINS))
   }
 
   return Array.from(
@@ -67,14 +70,32 @@ export function createApp() {
       'Accept',
       'Authorization',
       'X-Polka-Admin-CSRF',
+      'Range',
+    ],
+    exposedHeaders: [
+      'Accept-Ranges',
+      'Content-Range',
+      'Content-Length',
+      'Content-Disposition',
     ],
     credentials: true,
     optionsSuccessStatus: 204,
   }
 
-  // Trust Render's reverse proxy so express-rate-limit uses the real client IP
-  app.set('trust proxy', 1)
+  // Configurable reverse-proxy hop count (default 1 for Render; set TRUST_PROXY=2 behind CDN/proxy)
+  const rawTrustProxy = process.env.TRUST_PROXY
+  let trustProxyValue = 1
+  if (rawTrustProxy === 'false' || rawTrustProxy === '0') {
+    trustProxyValue = false
+  } else if (rawTrustProxy !== undefined && rawTrustProxy !== '') {
+    const parsedHops = Number.parseInt(rawTrustProxy, 10)
+    if (Number.isInteger(parsedHops) && parsedHops > 0) {
+      trustProxyValue = parsedHops
+    }
+  }
+  app.set('trust proxy', trustProxyValue)
   app.disable('x-powered-by')
+  app.disable('etag')
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },

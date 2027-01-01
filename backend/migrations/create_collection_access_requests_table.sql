@@ -46,3 +46,18 @@ CREATE TRIGGER trg_collection_access_updated_at
   BEFORE UPDATE ON collection_access_requests
   FOR EACH ROW
   EXECUTE FUNCTION set_collection_access_updated_at();
+
+-- Supabase Row Level Security (blocks anon/authenticated PostgREST access; backend owner role bypasses RLS)
+ALTER TABLE public.collection_access_requests ENABLE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.collection_access_requests FROM anon';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.collection_access_requests FROM authenticated';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'PUBLIC') THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.collection_access_requests FROM PUBLIC';
+  END IF;
+END $$;

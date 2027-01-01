@@ -8,6 +8,8 @@ import {
   verifyPassword,
 } from '../src/utils/password.js'
 import {
+  clampLimit,
+  clampPage,
   escapeLikePattern,
   isValidDateParam,
   isValidUuid,
@@ -17,13 +19,19 @@ import {
   ADMIN_SESSION_COOKIE,
   buildAdminSessionCookieHeader,
   buildClearAdminSessionCookieHeader,
+  hasDuplicateAdminSessionCookie,
   parseCookies,
 } from '../src/utils/adminCookie.js'
 import {
   ADMIN_CSRF_HEADER,
   ADMIN_CSRF_VALUE,
   createRequireAdminCsrf,
+  createRequireLoginCsrf,
 } from '../src/middleware/adminAuth.js'
+import {
+  isLocalhostDatabaseUrl,
+  resolveDatabaseSslConfig,
+} from '../src/config/database.js'
 import { createApp } from '../src/app.js'
 
 async function withServer(fn) {
@@ -288,4 +296,177 @@ test('POST /api/admin/login enforces brute-force rate limit (429 after 10 failur
 
 test('escapeLikePattern escapes SQL LIKE wildcard characters', () => {
   assert.equal(escapeLikePattern('100%_test\\a'), '100\\%\\_test\\\\a')
+})
+
+test('verifyPassword rejects malformed, non-hex, short, and oversized inputs', () => {
+  assert.equal(verifyPassword('anything', 'scrypt$abc$nothex'), false)
+  assert.equal(
+    verifyPassword('anything', `scrypt$${'a'.repeat(32)}$nothex`),
+    false,
+  )
+  assert.equal(
+    verifyPassword('anything', `scrypt$${'a'.repeat(32)}$${'b'.repeat(16)}`),
+    false,
+  )
+  assert.equal(
+    verifyPassword('anything', `scrypt$short$${'b'.repeat(128)}`),
+    false,
+  )
+  const validHash = hashPassword('PolkaAdmin1')
+  assert.equal(verifyPassword('a'.repeat(129), validHash), false)
+  assert.equal(verifyPassword('PolkaAdmin1', validHash), true)
+})
+
+test('parseCookies keeps first occurrence and detects duplicate admin session cookies', () => {
+  const parsed = parseCookies(
+    `${ADMIN_SESSION_COOKIE}=first; ${ADMIN_SESSION_COOKIE}=second`,
+  )
+  assert.equal(parsed[ADMIN_SESSION_COOKIE], 'first')
+
+  const dupReq = {
+    get: (name) =>
+      name.toLowerCase() === 'cookie'
+        ? `${ADMIN_SESSION_COOKIE}=first; ${ADMIN_SESSION_COOKIE}=`
+        : '',
+  }
+  assert.equal(hasDuplicateAdminSessionCookie(dupReq), true)
+
+  const singleReq = {
+    get: (name) =>
+      name.toLowerCase() === 'cookie' ? `${ADMIN_SESSION_COOKIE}=only` : '',
+  }
+  assert.equal(hasDuplicateAdminSessionCookie(singleReq), false)
+})
+
+test('Duplicate session cookie is rejected with 401 and Cache-Control: no-store header is set', async () => {
+  await withServer(async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/admin/me`, {
+      headers: {
+        Cookie: `${ADMIN_SESSION_COOKIE}=abc; ${ADMIN_SESSION_COOKIE}=`,
+        Authorization: 'Bearer should-not-fallback',
+      },
+    })
+    assert.equal(res.status, 401)
+    assert.ok((res.headers.get('cache-control') || '').includes('no-store'))
+    assert.ok((res.headers.get('vary') || '').includes('Cookie'))
+    assert.equal(res.headers.get('etag'), null)
+  })
+})
+
+test('Login CSRF middleware rejects foreign Origin and missing CSRF header from browser Origin', () => {
+  const mw = createRequireLoginCsrf(() => [
+    'https://bricksmedia.prathameshjadhav.com',
+  ])
+  function run(origin, csrf) {
+    let code = 200
+    let called = false
+    mw(
+      {
+        get(n) {
+          const l = n.toLowerCase()
+          if (l === 'origin') return origin
+          if (l === ADMIN_CSRF_HEADER) return csrf
+          return ''
+        },
+      },
+      {
+        status(c) {
+          code = c
+          return this
+        },
+        json() {
+          return this
+        },
+      },
+      () => {
+        called = true
+      },
+    )
+    return { code, called }
+  }
+  assert.equal(run('https://evil.example', '1').code, 403)
+  assert.equal(run('https://bricksmedia.prathameshjadhav.com', '').code, 403)
+  assert.equal(run('https://bricksmedia.prathameshjadhav.com', '1').called, true)
+  assert.equal(run('', '').called, true)
+})
+
+test('resolveRangeStart resists prototype keys, isValidDateParam checks calendar, and pagination clamps', () => {
+  assert.equal(resolveRangeStart('toString').key, '30d')
+  assert.equal(resolveRangeStart('constructor').days, 30)
+  assert.equal(resolveRangeStart('__proto__').days, 30)
+  assert.equal(isValidDateParam('2025-02-31'), false)
+  assert.equal(isValidDateParam('2025-13-01'), false)
+  assert.equal(isValidDateParam('2024-02-29'), true)
+  assert.equal(isValidDateParam(' 2025-01-15 '), true)
+  assert.equal(clampPage('9007199254740991'), 10000)
+  assert.equal(clampPage('-5'), 1)
+  assert.equal(clampLimit('0', 10, 50), 1)
+  assert.equal(clampLimit('999', 10, 50), 50)
+})
+
+test('Database SSL detection checks strict hostname and verifies TLS certificates by default', () => {
+  assert.equal(isLocalhostDatabaseUrl('postgres://u:p@localhost:5432/db'), true)
+  assert.equal(isLocalhostDatabaseUrl('postgres://u:p@127.0.0.1:5432/db'), true)
+  assert.equal(
+    isLocalhostDatabaseUrl('postgres://localhost:p@remote.supabase.com:5432/db'),
+    false,
+  )
+  assert.equal(
+    isLocalhostDatabaseUrl('postgres://u:p@remote.supabase.com:5432/localhost'),
+    false,
+  )
+  assert.equal(
+    resolveDatabaseSslConfig('postgres://u:p@localhost:5432/db', {}),
+    false,
+  )
+  assert.deepEqual(
+    resolveDatabaseSslConfig('postgres://u:p@remote.supabase.com:5432/db', {}),
+    { rejectUnauthorized: true },
+  )
+  assert.deepEqual(
+    resolveDatabaseSslConfig('postgres://u:p@remote.supabase.com:5432/db', {
+      DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',
+    }),
+    { rejectUnauthorized: false },
+  )
+  const pinned = resolveDatabaseSslConfig(
+    'postgres://u:p@remote.supabase.com:5432/db',
+    {
+      DATABASE_SSL_CA: 'LINE1\\nLINE2',
+      DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',
+    },
+  )
+  assert.equal(pinned.rejectUnauthorized, true)
+  assert.equal(pinned.ca, 'LINE1\nLINE2')
+})
+
+test('Explicit FRONTEND_URL overrides hardcoded PRODUCTION_ORIGINS in production', async () => {
+  const prevEnv = process.env.NODE_ENV
+  const prevFront = process.env.FRONTEND_URL
+  const prevCors = process.env.CORS_ORIGIN
+  process.env.NODE_ENV = 'production'
+  process.env.FRONTEND_URL = 'https://only-this.example.com'
+  delete process.env.CORS_ORIGIN
+  const app = createApp()
+  const server = app.listen(0)
+  await new Promise((resolve) => server.once('listening', resolve))
+  const { port } = server.address()
+  const baseUrl = `http://127.0.0.1:${port}`
+  try {
+    const blocked = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: 'https://bricks-media-technical-assessment.vercel.app' },
+    })
+    assert.equal(blocked.status, 403)
+    const allowed = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: 'https://only-this.example.com' },
+    })
+    assert.equal(allowed.status, 200)
+  } finally {
+    await new Promise((resolve) => server.close(resolve))
+    process.env.NODE_ENV = prevEnv
+    if (prevFront === undefined) delete process.env.FRONTEND_URL
+    else process.env.FRONTEND_URL = prevFront
+    if (prevCors === undefined) delete process.env.CORS_ORIGIN
+    else process.env.CORS_ORIGIN = prevCors
+  }
 })

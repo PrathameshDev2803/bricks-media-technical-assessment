@@ -51,7 +51,7 @@ export function isValidEmail(raw) {
   if (local.length > 64 || domain.length > 253) return false
   if (local.startsWith('.') || local.endsWith('.')) return false
   if (domain.startsWith('.') || domain.endsWith('.')) return false
-  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false
+  if (!/^[A-Za-z0-9.!$'*+^_`{|}~-]+$/.test(local)) return false
 
   const labels = domain.split('.')
   if (labels.length < 2) return false
@@ -186,10 +186,18 @@ export function validateEnquiryBody(body) {
   ) {
     errors.budgetPerHamper = 'Please enter your budget per hamper.'
   } else if (typeof rawBudget === 'number') {
-    if (!Number.isFinite(rawBudget) || rawBudget <= 0 || rawBudget > MAX_BUDGET) {
+    const rounded = Math.round(rawBudget * 100) / 100
+    const hasExcessPrecision =
+      Math.abs(rawBudget * 100 - Math.round(rawBudget * 100)) > 1e-8
+    if (
+      !Number.isFinite(rawBudget) ||
+      hasExcessPrecision ||
+      rounded <= 0 ||
+      rounded > MAX_BUDGET
+    ) {
       errors.budgetPerHamper = 'Please enter a valid budget greater than zero.'
     } else {
-      budgetPerHamper = Math.round(rawBudget * 100) / 100
+      budgetPerHamper = rounded
     }
   } else if (typeof rawBudget === 'string') {
     const trimmedBudget = rawBudget.trim()
@@ -214,7 +222,14 @@ export function validateEnquiryBody(body) {
       errors.message = 'Please enter a valid message.'
     } else {
       const trimmedMessage = body.message.trim()
-      if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+      const hasInvalidUnicode =
+        trimmedMessage.includes('\u0000') ||
+        (typeof trimmedMessage.isWellFormed === 'function'
+          ? !trimmedMessage.isWellFormed()
+          : /[\uD800-\uDFFF]/.test(trimmedMessage))
+      if (hasInvalidUnicode) {
+        errors.message = 'Message contains unsupported control characters.'
+      } else if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
         errors.message = 'Message must be 2000 characters or fewer.'
       } else if (trimmedMessage.length > 0) {
         message = trimmedMessage

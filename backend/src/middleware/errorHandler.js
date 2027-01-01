@@ -5,7 +5,11 @@ export function notFoundHandler(_req, res) {
   })
 }
 
-export function errorHandler(err, _req, res, _next) {
+export function errorHandler(err, _req, res, next) {
+  if (res.headersSent) {
+    return next(err)
+  }
+
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({
       success: false,
@@ -22,17 +26,19 @@ export function errorHandler(err, _req, res, _next) {
     })
   }
 
-  if (err?.code === 'CORS_ORIGIN_DENIED' || err?.status === 403) {
+  if (err?.code === 'CORS_ORIGIN_DENIED') {
     return res.status(403).json({
       success: false,
       message: 'Origin is not allowed by CORS policy.',
     })
   }
 
-  // Never log complete personal data or expose SQL / stack traces to clients
+  // Never log complete personal data or raw SQL error messages (may echo user input / CRLF)
   const summary = err?.code || err?.name || 'INTERNAL_ERROR'
-  if (process.env.NODE_ENV !== 'test') {
-    console.error(`[api] Request failed (${summary}):`, err?.message || 'Error')
+  if (process.env.NODE_ENV === 'production') {
+    console.error(`[api] Request failed (${summary})`)
+  } else if (process.env.NODE_ENV !== 'test') {
+    console.error(`[api] Request failed (${summary})`)
   }
 
   return res.status(500).json({

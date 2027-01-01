@@ -18,6 +18,20 @@ dist-ssr
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.cer
+*.der
+*.sqlite*
+*.db
+*.dump
+*.bak
+credentials*.json
+serviceAccountKey*.json
+.vercel
+.render
 
 # Documentation & notes
 *.md

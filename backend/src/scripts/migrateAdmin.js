@@ -13,16 +13,23 @@ const MIGRATION_PATH = join(
 async function runMigration() {
   const sql = await readFile(MIGRATION_PATH, 'utf8')
   const pool = getPool()
+  const client = await pool.connect()
 
   try {
-    await pool.query(sql)
+    await client.query('BEGIN')
+    await client.query(sql)
+    await client.query('COMMIT')
     console.log('[migrate] Admin tables migration applied successfully.')
+  } catch (error) {
+    await client.query('ROLLBACK')
+    throw error
   } finally {
+    client.release()
     await closePool()
   }
 }
 
 runMigration().catch((error) => {
-  console.error('[migrate] Admin migration failed:', error.code || error.message)
+  console.error('[migrate] Admin migration failed:', error.code || error.name)
   process.exit(1)
 })

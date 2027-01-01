@@ -12,6 +12,7 @@
     "migrate": "node src/scripts/migrate.js",
     "migrate:collection": "node src/scripts/migrateCollection.js",
     "migrate:admin": "node src/scripts/migrateAdmin.js",
+    "migrate:rls": "node src/scripts/migrateRls.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "test": "node --test"
   },
