@@ -221,3 +221,146 @@ test('Health endpoint returns 200 ok', async () => {
     assert.equal(body.status, 'ok')
   })
 })
+
+async function withProductionServer(envOverrides, fn) {
+  const prevNodeEnv = process.env.NODE_ENV
+  const prevFrontend = process.env.FRONTEND_URL
+  const prevCors = process.env.CORS_ORIGIN
+
+  process.env.NODE_ENV = 'production'
+  if (envOverrides.FRONTEND_URL === undefined) {
+    delete process.env.FRONTEND_URL
+  } else {
+    process.env.FRONTEND_URL = envOverrides.FRONTEND_URL
+  }
+  if (envOverrides.CORS_ORIGIN === undefined) {
+    delete process.env.CORS_ORIGIN
+  } else {
+    process.env.CORS_ORIGIN = envOverrides.CORS_ORIGIN
+  }
+
+  const app = createApp()
+  const server = app.listen(0)
+  await new Promise((resolve) => server.once('listening', resolve))
+  const { port } = server.address()
+  const baseUrl = `http://127.0.0.1:${port}`
+
+  try {
+    await fn(baseUrl)
+  } finally {
+    await new Promise((resolve) => server.close(resolve))
+    process.env.NODE_ENV = prevNodeEnv
+    if (prevFrontend === undefined) delete process.env.FRONTEND_URL
+    else process.env.FRONTEND_URL = prevFrontend
+    if (prevCors === undefined) delete process.env.CORS_ORIGIN
+    else process.env.CORS_ORIGIN = prevCors
+  }
+}
+
+test('Production CORS — OPTIONS preflight allows https://bricksmedia.prathameshjadhav.com', async () => {
+  await withProductionServer({}, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://bricksmedia.prathameshjadhav.com',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'Content-Type, Authorization',
+      },
+    })
+    assert.equal(res.status, 204)
+    assert.equal(
+      res.headers.get('access-control-allow-origin'),
+      'https://bricksmedia.prathameshjadhav.com',
+    )
+    const methods = res.headers.get('access-control-allow-methods') || ''
+    assert.ok(methods.includes('POST'))
+    assert.ok(methods.includes('OPTIONS'))
+    const headers = (
+      res.headers.get('access-control-allow-headers') || ''
+    ).toLowerCase()
+    assert.ok(headers.includes('content-type'))
+    assert.ok(headers.includes('authorization'))
+  })
+})
+
+test('Production CORS — POST from allowed origin includes Access-Control-Allow-Origin', async () => {
+  await withProductionServer({}, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'POST',
+      headers: {
+        Origin: 'https://bricksmedia.prathameshjadhav.com',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name: 'Incomplete' }),
+    })
+    assert.equal(res.status, 400)
+    assert.equal(
+      res.headers.get('access-control-allow-origin'),
+      'https://bricksmedia.prathameshjadhav.com',
+    )
+  })
+})
+
+test('Production CORS — Vercel origin and custom env origin are allowed', async () => {
+  await withProductionServer(
+    {
+      FRONTEND_URL: 'https://preview.example.com/',
+      CORS_ORIGIN: ' "https://second.example.com" ',
+    },
+    async (baseUrl) => {
+      for (const origin of [
+        'https://bricks-media-technical-assessment.vercel.app',
+        'https://preview.example.com',
+        'https://second.example.com',
+      ]) {
+        const res = await fetch(`${baseUrl}/api/enquiries`, {
+          method: 'OPTIONS',
+          headers: {
+            Origin: origin,
+            'Access-Control-Request-Method': 'POST',
+            'Access-Control-Request-Headers': 'Content-Type',
+          },
+        })
+        assert.equal(res.status, 204, `Expected ${origin} to be allowed`)
+        assert.equal(res.headers.get('access-control-allow-origin'), origin)
+      }
+    },
+  )
+})
+
+test('Production CORS — Unauthorised origins and wildcard * remain blocked', async () => {
+  await withProductionServer({ CORS_ORIGIN: '*' }, async (baseUrl) => {
+    const optRes = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://evil.example.com',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'Content-Type',
+      },
+    })
+    const optBody = await optRes.json()
+    assert.equal(optRes.status, 403)
+    assert.equal(optBody.success, false)
+    assert.equal(optRes.headers.get('access-control-allow-origin'), null)
+
+    const postRes = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'POST',
+      headers: {
+        Origin: 'https://evil.example.com',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(VALID_PAYLOAD),
+    })
+    assert.equal(postRes.status, 403)
+    assert.equal(postRes.headers.get('access-control-allow-origin'), null)
+  })
+})
+
+test('Production CORS — Health endpoint still returns 200 without Origin header', async () => {
+  await withProductionServer({}, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/health`)
+    const body = await res.json()
+    assert.equal(res.status, 200)
+    assert.deepEqual(body, { status: 'ok' })
+  })
+})

@@ -10,6 +10,9 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "migrate": "node src/scripts/migrate.js",
+    "migrate:collection": "node src/scripts/migrateCollection.js",
+    "migrate:admin": "node src/scripts/migrateAdmin.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
     "test": "node --test"
   },
   "dependencies": {

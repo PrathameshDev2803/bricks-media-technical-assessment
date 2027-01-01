@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import FormField from './FormField.jsx'
 import {
   FIELD_ID_MAP,
@@ -66,6 +66,9 @@ function AlertIcon() {
   )
 }
 
+const SUCCESS_AUTO_DISMISS_MS = 5000
+const SUCCESS_EXIT_MS = 320
+
 function EnquiryForm() {
   const [values, setValues] = useState(INITIAL_ENQUIRY_VALUES)
   const [errors, setErrors] = useState({})
@@ -74,24 +77,106 @@ function EnquiryForm() {
   const [status, setStatus] = useState('idle')
   const [apiErrorMessage, setApiErrorMessage] = useState('')
   const [submittedRecord, setSubmittedRecord] = useState(null)
+  const [isExiting, setIsExiting] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocusedWithin, setIsFocusedWithin] = useState(false)
 
   const inFlightRef = useRef(false)
-  const successRef = useRef(null)
   const abortControllerRef = useRef(null)
+  const dismissTimerRef = useRef(null)
+  const exitTimerRef = useRef(null)
+  const remainingMsRef = useRef(SUCCESS_AUTO_DISMISS_MS)
+  const timerStartedAtRef = useRef(0)
+
+  const clearSuccessTimers = useCallback(() => {
+    if (dismissTimerRef.current !== null) {
+      window.clearTimeout(dismissTimerRef.current)
+      dismissTimerRef.current = null
+    }
+    if (exitTimerRef.current !== null) {
+      window.clearTimeout(exitTimerRef.current)
+      exitTimerRef.current = null
+    }
+    timerStartedAtRef.current = 0
+  }, [])
+
+  const finishDismiss = useCallback(
+    ({ focusName = false } = {}) => {
+      clearSuccessTimers()
+      remainingMsRef.current = SUCCESS_AUTO_DISMISS_MS
+      setIsExiting(false)
+      setIsHovered(false)
+      setIsFocusedWithin(false)
+      setValues(INITIAL_ENQUIRY_VALUES)
+      setErrors({})
+      setTouched({})
+      setApiErrorMessage('')
+      setSubmittedRecord(null)
+      setStatus('idle')
+
+      if (focusName) {
+        window.requestAnimationFrame(() => {
+          document.getElementById(FIELD_ID_MAP.name)?.focus({ preventScroll: true })
+        })
+      }
+    },
+    [clearSuccessTimers],
+  )
 
   useEffect(() => {
     return () => {
       if (abortControllerRef.current) {
         abortControllerRef.current.abort()
       }
+      clearSuccessTimers()
     }
-  }, [])
+  }, [clearSuccessTimers])
+
+  // Auto-dismiss confirmation after 5s; pause on hover or keyboard focus inside
+  // and resume strictly with the remaining time (Strict Mode safe).
+  const isPaused = isHovered || isFocusedWithin
 
   useEffect(() => {
-    if (status === 'success' && successRef.current) {
-      successRef.current.focus()
+    if (status !== 'success' || isExiting || isPaused) {
+      return undefined
     }
-  }, [status])
+
+    const delay = Math.max(0, remainingMsRef.current)
+    timerStartedAtRef.current = Date.now()
+
+    dismissTimerRef.current = window.setTimeout(() => {
+      dismissTimerRef.current = null
+      timerStartedAtRef.current = 0
+      remainingMsRef.current = 0
+
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (prefersReduced) {
+        finishDismiss({ focusName: false })
+        return
+      }
+
+      setIsExiting(true)
+      exitTimerRef.current = window.setTimeout(() => {
+        finishDismiss({ focusName: false })
+      }, SUCCESS_EXIT_MS)
+    }, delay)
+
+    return () => {
+      if (dismissTimerRef.current !== null) {
+        window.clearTimeout(dismissTimerRef.current)
+        dismissTimerRef.current = null
+      }
+      if (timerStartedAtRef.current > 0) {
+        const elapsed = Date.now() - timerStartedAtRef.current
+        remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed)
+        timerStartedAtRef.current = 0
+      }
+    }
+  }, [status, isExiting, isPaused, finishDismiss])
 
   function focusFirstInvalidField(validationErrors) {
     const firstField = FIELD_ORDER.find((field) => validationErrors[field])
@@ -158,12 +243,7 @@ function EnquiryForm() {
   }
 
   function handleResetForNewEnquiry() {
-    setValues(INITIAL_ENQUIRY_VALUES)
-    setErrors({})
-    setTouched({})
-    setApiErrorMessage('')
-    setSubmittedRecord(null)
-    setStatus('idle')
+    finishDismiss({ focusName: true })
   }
 
   async function handleSubmit(event) {
@@ -210,7 +290,12 @@ function EnquiryForm() {
         budgetPerHamper: payload.budgetPerHamper,
       })
 
-      // Reset form and consent checkbox ONLY after backend confirms insert
+      // Reset form, consent checkbox, and countdown ONLY after backend confirms insert
+      clearSuccessTimers()
+      remainingMsRef.current = SUCCESS_AUTO_DISMISS_MS
+      setIsExiting(false)
+      setIsHovered(false)
+      setIsFocusedWithin(false)
       setValues(INITIAL_ENQUIRY_VALUES)
       setErrors({})
       setTouched({})
@@ -244,11 +329,19 @@ function EnquiryForm() {
   if (status === 'success' && submittedRecord) {
     return (
       <div
-        ref={successRef}
-        className="enquire-card enquire-card--success"
+        className={`enquire-card enquire-card--success${
+          isExiting ? ' enquire-card--exiting' : ''
+        }`}
         role="status"
         aria-live="polite"
-        tabIndex={-1}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocusCapture={() => setIsFocusedWithin(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsFocusedWithin(false)
+          }
+        }}
       >
         <div className="enquire-success">
           <div className="enquire-success__seal">

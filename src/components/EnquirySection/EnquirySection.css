@@ -838,6 +838,21 @@
   }
 }
 
+.enquire-card--exiting .enquire-success {
+  animation: enquireFadeOut 320ms var(--ease) forwards;
+}
+
+@keyframes enquireFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 .enquire-success__seal {
   width: 64px;
   height: 64px;
@@ -1234,7 +1249,8 @@
   }
 
   .enquire-submit__spinner,
-  .enquire-success {
+  .enquire-success,
+  .enquire-card--exiting .enquire-success {
     animation: none;
   }
 

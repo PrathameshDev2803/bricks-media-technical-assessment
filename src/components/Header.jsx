@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import polkaLogo from '../assets/polka-logo-color.webp'
+import { useCollectionAccess } from '../context/collectionAccessStore.js'
 import './Header.css'
 
 const NAV_ITEMS = [
@@ -294,6 +295,7 @@ function CtaBow() {
 
 function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
   const { pathname } = useLocation()
+  const { requestCollectionAccess } = useCollectionAccess()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isMenuPinned, setIsMenuPinned] = useState(false)
@@ -622,6 +624,11 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
                       }
                     }}
                     to={to}
+                    onClick={
+                      to === '/our-collection'
+                        ? (event) => requestCollectionAccess(event, to)
+                        : undefined
+                    }
                     className={`polka-header__nav-link${
                       isActive ? ' polka-header__nav-link--active' : ''
                     }`}
@@ -729,7 +736,14 @@ function Header({ logoSrc = polkaLogo, logoAlt = 'Polka Collective' }) {
                       isActive ? ' polka-header__mobile-link--active' : ''
                     }`}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => closeMenu()}
+                    onClick={
+                      to === '/our-collection'
+                        ? (event) => {
+                            closeMenu()
+                            requestCollectionAccess(event, to)
+                          }
+                        : () => closeMenu()
+                    }
                   >
                     <Icon />
                     <span>{label}</span>
